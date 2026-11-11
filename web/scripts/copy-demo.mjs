@@ -10,10 +10,10 @@
 // GF_OUT selects the output directory (default dist).
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const from = join(here, "..", "..", "data", "public-demo");
+const from = process.env.GF_DEMO_DIR ? resolve(here, "..", "..", process.env.GF_DEMO_DIR) : join(here, "..", "..", "data", "public-demo");
 // the data files are not in this repository's history: bundling reads them from the git-ignored build directory (python data/scripts/fetch_demo_data.py fills it)
 const dataDir = join(here, "..", "..", "data", "public-demo-build");
 const to = join(here, "..", process.env.GF_OUT ?? "dist", "demo");
@@ -29,6 +29,12 @@ const remote = mode === "default" && manifest.host?.base_url;
 
 rmSync(to, { recursive: true, force: true });
 mkdirSync(to, { recursive: true });
+if (manifest.datasets && typeof manifest.datasets === "object") {
+  for (const f of ["pack.json", "sources.json", "catalog.json"]) cpSync(join(from, f), join(to, f));
+  if (existsSync(join(from, "partitions"))) cpSync(join(from, "partitions"), join(to, "partitions"), { recursive: true });
+  console.log(`partitioned demo pack -> ${to}; data NOT bundled`);
+  process.exit(0);
+}
 for (const f of ["sources.json", "catalog.json"]) cpSync(join(from, f), join(to, f));
 
 let published = manifest;

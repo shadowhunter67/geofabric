@@ -91,6 +91,38 @@ test("build URLs are exact dataset/id paths and published URLs remain immutable 
   assert.equal(validateDatasetPartitions(fixture()).some((problem) => problem.includes("url")), false);
 });
 
+test("local URLs require loopback http with a port and an immutable version path segment", () => {
+  for (const host of ["127.0.0.1", "localhost"]) {
+    const local = fixture();
+    for (const p of local.partitions) p.url = `http://${host}:8080/data/${local.data_version}/${local.dataset}/${p.id}.parquet`;
+    assert.deepEqual(validateDatasetPartitions(local, { stage: "local" }), []);
+    assert.match(validateDatasetPartitions(local, { stage: "published" }).join("\n"), /https URL pinned/);
+    assert.match(validateDatasetPartitions(local, { stage: "build" }).join("\n"), /build url must be exactly/);
+  }
+});
+
+test("local URLs reject non-loopback, non-http, mutable, or decorated locations", () => {
+  const cases: Array<[string, string, RegExp]> = [
+    ["https", "https://127.0.0.1:8080/data/v2/buildings/q.parquet", /local url must/],
+    ["non-loopback", "http://example.com:80/data/v2/buildings/q.parquet", /local url must/],
+    ["missing port", "http://127.0.0.1/data/v2/buildings/q.parquet", /local url must/],
+    ["parent segment", "http://127.0.0.1:8080/data/../v2/buildings/q.parquet", /local url must/],
+    ["query", "http://127.0.0.1:8080/data/v2/buildings/q.parquet?x=1", /local url must/],
+    ["fragment", "http://127.0.0.1:8080/data/v2/buildings/q.parquet#x", /local url must/],
+    ["missing version", "http://127.0.0.1:8080/data/buildings/q.parquet", /local url must/],
+  ];
+  for (const [name, url, expected] of cases) {
+    const local = fixture();
+    for (const p of local.partitions) p.url = url;
+    assert.match(validateDatasetPartitions(local, { stage: "local" }).join("\n"), expected, name);
+  }
+
+  const latest = fixture();
+  latest.data_version = "latest";
+  for (const p of latest.partitions) p.url = `http://localhost:8080/data/latest/${latest.dataset}/${p.id}.parquet`;
+  assert.match(validateDatasetPartitions(latest, { stage: "local" }).join("\n"), /never 'latest'/);
+});
+
 test("quadtree helpers validate ids and boundaries, and partition statistics use nearest-rank p90", () => {
   assert.deepEqual(cellBBox("q03"), [104, 8, 112, 16]);
   assert.deepEqual(cellBBox("L03"), [104, 8, 112, 16]);

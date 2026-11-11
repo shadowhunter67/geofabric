@@ -1,7 +1,7 @@
 import type { PlanGraph } from "../engine/contract.ts";
 import type { ShardBinding } from "../engine/contract.ts";
 import { buildIndex, selectForView, validateDatasetPartitions } from "./partitions.ts";
-import type { DatasetPartitions, PartitionEntry, PartitionIndex } from "./partitions.ts";
+import type { DatasetPartitions, ManifestStage, PartitionEntry, PartitionIndex } from "./partitions.ts";
 import type { BBox } from "../vietnam.ts";
 
 const RANGE_MIN = 1024 * 1024;
@@ -117,15 +117,17 @@ function forCaller<T>(shared: Promise<T>, signal?: AbortSignal): Promise<T> {
   });
 }
 
-/** Registry and one-fetch cache for published partition manifests. */
+/** Registry and one-fetch cache for partition manifests. */
 export class PartitionCatalog {
   private readonly registrations = new Map<string, { manifest_url: string }>();
   private readonly loaded = new Map<string, LoadedPartitions>();
   private readonly pending = new Map<string, Promise<LoadedPartitions>>();
   private readonly fetchJson: (url: string, signal?: AbortSignal) => Promise<unknown>;
+  private readonly stage: ManifestStage;
 
-  constructor(fetchJson: (url: string, signal?: AbortSignal) => Promise<unknown>) {
+  constructor(fetchJson: (url: string, signal?: AbortSignal) => Promise<unknown>, opts: { stage?: ManifestStage } = {}) {
     this.fetchJson = fetchJson;
+    this.stage = opts.stage ?? "published";
   }
 
   register(datasetId: string, registration: { manifest_url: string }): void {
@@ -154,7 +156,7 @@ export class PartitionCatalog {
             throw new Error("invalid partition manifest: expected an object with a partitions array");
           }
           const manifest = raw as DatasetPartitions;
-          const problems = validateDatasetPartitions(manifest, { stage: "published" });
+          const problems = validateDatasetPartitions(manifest, { stage: this.stage });
           if (problems.length) throw new Error(`invalid partition manifest for ${id}: ${problems.slice(0, 5).join("; ")}`);
           const loaded = { manifest, index: buildIndex(manifest.partitions) };
           this.loaded.set(id, loaded);

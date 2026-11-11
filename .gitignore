@@ -83,3 +83,5 @@ benchmarks/results/postgis-cost/raw/
 
 # Reports stay on the maintainer machine; they are not published
 /REPORT-*.md
+
+data/pilot/stage/

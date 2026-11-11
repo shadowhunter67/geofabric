@@ -35,8 +35,11 @@ class DatasetConfig:
     row_group_size: int = 25_000
     weight_geom_ratio: float = 0.55
     weight_attr_bytes: int = 40
+    dedupe_identical: bool = False
 
     def __post_init__(self) -> None:
+        if not isinstance(self.dedupe_identical, bool):
+            raise ValueError("dedupe_identical must be a boolean")
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", self.dataset_id):
             raise ValueError("dataset_id must be a safe non-empty path component")
         if not self.theme:
@@ -93,6 +96,82 @@ def _source_sql(source: str | Path | Sequence[str | Path]) -> str:
 
 def _read_parquet(source: str | Path | Sequence[str | Path]) -> str:
     return f"read_parquet({_source_sql(source)})"
+
+
+def _prepare_source(
+    connection: duckdb.DuckDBPyConnection,
+    source: str | Path | Sequence[str | Path],
+    *,
+    dedupe_identical: bool,
+) -> tuple[str, dict[str, Any]]:
+    """Create the deterministic source relation used by planning and validation."""
+
+    raw_relation = _read_parquet(source)
+    source_rows = connection.execute(
+        f"SELECT count(*) FROM {raw_relation}"
+    ).fetchone()[0]
+    if not dedupe_identical:
+        return raw_relation, {
+            "source_rows": source_rows,
+            "rows_after": source_rows,
+            "identical_duplicates_removed": 0,
+            "removed_ids": [],
+        }
+
+    connection.execute("DROP TABLE IF EXISTS build_source")
+    connection.execute(
+        f"CREATE TEMP TABLE build_source AS SELECT DISTINCT * FROM {raw_relation}"
+    )
+    rows_after = connection.execute("SELECT count(*) FROM build_source").fetchone()[0]
+
+    removed_ids: list[str] = []
+    if rows_after != source_rows:
+        removed_ids = [
+            row[0]
+            for row in connection.execute(
+                f"""
+                WITH raw_counts AS (
+                  SELECT CAST("id" AS VARCHAR) AS id, count(*) AS rows
+                  FROM {raw_relation} GROUP BY "id"
+                ), prepared_counts AS (
+                  SELECT CAST("id" AS VARCHAR) AS id, count(*) AS rows
+                  FROM build_source GROUP BY "id"
+                )
+                SELECT raw_counts.id
+                FROM raw_counts JOIN prepared_counts USING (id)
+                WHERE raw_counts.rows > prepared_counts.rows
+                ORDER BY raw_counts.id
+                LIMIT 5
+                """
+            ).fetchall()
+        ]
+
+    conflicting_ids = [
+        row[0]
+        for row in connection.execute(
+            """
+            SELECT CAST("id" AS VARCHAR)
+            FROM build_source
+            GROUP BY "id"
+            HAVING count(*) > 1
+            ORDER BY CAST("id" AS VARCHAR)
+            LIMIT 5
+            """
+        ).fetchall()
+    ]
+    if conflicting_ids:
+        names = ", ".join(repr(feature_id) for feature_id in conflicting_ids)
+        raise ValueError(
+            "conflicting duplicate feature ids remain after identical-row "
+            f"deduplication: {names}"
+        )
+
+    return "build_source", {
+        "source_rows": source_rows,
+        "rows_after": rows_after,
+        "identical_duplicates_removed": source_rows - rows_after,
+        "removed_ids": removed_ids,
+    }
 
 
 def _load_spatial(
@@ -157,10 +236,10 @@ def _group_sql(threshold: float | None) -> str:
 
 
 def _source_columns(
-    connection: duckdb.DuckDBPyConnection, source: str | Path | Sequence[str | Path]
+    connection: duckdb.DuckDBPyConnection, source_relation: str
 ) -> tuple[list[str], dict[str, str]]:
     rows = connection.execute(
-        f"DESCRIBE SELECT * FROM {_read_parquet(source)}"
+        f"DESCRIBE SELECT * FROM {source_relation}"
     ).fetchall()
     columns = [row[0] for row in rows]
     types = {row[0]: row[1] for row in rows}
@@ -175,14 +254,14 @@ def _source_columns(
 
 
 def _validate_source(
-    connection: duckdb.DuckDBPyConnection, source: str | Path | Sequence[str | Path]
+    connection: duckdb.DuckDBPyConnection, source_relation: str
 ) -> None:
     cx, cy = _centre_sql()
     west, south, east, north = quadtree.ROOT
     invalid = connection.execute(
         f"""
         SELECT CAST("id" AS VARCHAR)
-        FROM {_read_parquet(source)}
+        FROM {source_relation}
         WHERE "id" IS NULL OR "geometry" IS NULL OR "bbox" IS NULL
            OR "bbox".xmin IS NULL OR "bbox".ymin IS NULL
            OR "bbox".xmax IS NULL OR "bbox".ymax IS NULL
@@ -198,7 +277,7 @@ def _validate_source(
     if invalid:
         raise ValueError(f"feature {invalid[0]!r} has invalid data or a centre outside ROOT")
     count = connection.execute(
-        f"SELECT count(*) FROM {_read_parquet(source)}"
+        f"SELECT count(*) FROM {source_relation}"
     ).fetchone()[0]
     if count == 0:
         raise ValueError("source contains no features")
@@ -206,7 +285,7 @@ def _validate_source(
 
 def _histograms(
     connection: duckdb.DuckDBPyConnection,
-    source: str | Path | Sequence[str | Path],
+    source_relation: str,
     config: DatasetConfig,
     *,
     geometry_is_wkb: bool,
@@ -224,7 +303,7 @@ def _histograms(
         f"""
         SELECT {group} AS feature_group, {ix} AS ix, {iy} AS iy,
                count(*)::BIGINT AS rows, sum({weight})::BIGINT AS bytes
-        FROM {_read_parquet(source)}
+        FROM {source_relation}
         GROUP BY feature_group, ix, iy
         ORDER BY feature_group, ix, iy
         """
@@ -269,7 +348,7 @@ def _owner_for_path(leaves: Sequence[quadtree.Leaf], fine_path: str) -> str:
 
 def _create_partition_table(
     connection: duckdb.DuckDBPyConnection,
-    source: str | Path | Sequence[str | Path],
+    source_relation: str,
     columns: Sequence[str],
     cells: Sequence[tuple[str, int, int]],
     leaves: Sequence[quadtree.Leaf],
@@ -313,7 +392,7 @@ def _create_partition_table(
         WITH s AS (
           SELECT *, {group_sql} AS __feature_group,
                  {ix_sql} AS __ix, {iy_sql} AS __iy
-          FROM {_read_parquet(source)}
+          FROM {source_relation}
         )
         SELECT o.leaf, o.morton, {selected}
         FROM s
@@ -458,6 +537,7 @@ def validate_build(
     config: DatasetConfig,
     *,
     connection: duckdb.DuckDBPyConnection | None = None,
+    source_relation: str | None = None,
 ) -> list[str]:
     """Return all detectable conservation, ownership, metadata, and cap problems."""
 
@@ -467,6 +547,12 @@ def validate_build(
         connection = duckdb.connect()
         _load_spatial(connection)
     try:
+        if source_relation is None:
+            source_relation, _ = _prepare_source(
+                connection,
+                source,
+                dedupe_identical=config.dedupe_identical,
+            )
         partitions = list(manifest.get("partitions", []))
         paths = [dataset_dir / f"{partition.get('id', '')}.parquet" for partition in partitions]
         existing_paths = [path for path in paths if path.is_file()]
@@ -477,7 +563,6 @@ def validate_build(
             problems.append("build has no readable shard files")
             return problems
 
-        source_relation = _read_parquet(source)
         shard_relation = _read_parquet(existing_paths)
         source_rows, source_distinct = connection.execute(
             f'SELECT count(*), count(DISTINCT "id") FROM {source_relation}'
@@ -597,23 +682,26 @@ def build_partitions(
             temp_dir=duckdb_temp_dir,
             threads=threads,
         )
-        columns, types = _source_columns(connection, source)
+        columns, types = _source_columns(connection, _read_parquet(source))
+        source_relation, dedupe_report = _prepare_source(
+            connection, source, dedupe_identical=config.dedupe_identical
+        )
         geometry_type = types["geometry"].upper()
         geometry_is_wkb = geometry_type == "BLOB"
         if not geometry_is_wkb and not geometry_type.startswith("GEOMETRY"):
             raise ValueError(
                 "source geometry must have DuckDB type GEOMETRY or BLOB containing WKB"
             )
-        _validate_source(connection, source)
+        _validate_source(connection, source_relation)
         histograms, cells = _histograms(
-            connection, source, config, geometry_is_wkb=geometry_is_wkb
+            connection, source_relation, config, geometry_is_wkb=geometry_is_wkb
         )
 
         target = config.target_bytes
         leaves, group_counts = _plan(histograms, target)
         _create_partition_table(
             connection,
-            source,
+            source_relation,
             columns,
             cells,
             leaves,
@@ -630,7 +718,7 @@ def build_partitions(
             leaves, group_counts = _plan(histograms, target)
             _create_partition_table(
                 connection,
-                source,
+                source_relation,
                 columns,
                 cells,
                 leaves,
@@ -665,7 +753,12 @@ def build_partitions(
             "partitions": partitions,
         }
         problems = validate_build(
-            source, staging_dir, manifest, config, connection=connection
+            source,
+            staging_dir,
+            manifest,
+            config,
+            connection=connection,
+            source_relation=source_relation,
         )
         if problems:
             raise ValueError("build validation failed: " + "; ".join(problems))
@@ -674,6 +767,7 @@ def build_partitions(
         report = {
             "scheme": quadtree.SCHEME,
             "config": asdict(config),
+            "dedupe": dedupe_report,
             "groups": {
                 "regular": {"leaves": group_counts["q"]},
                 "oversize": {"leaves": group_counts["L"]},
@@ -730,6 +824,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--temp-dir", type=Path)
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--dedupe-identical", action="store_true")
     return parser
 
 
@@ -746,6 +841,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         min_zoom=args.min_zoom,
         geometry_type=args.geometry_type,
         row_group_size=args.row_group_size,
+        dedupe_identical=args.dedupe_identical,
     )
     build_partitions(
         args.source,

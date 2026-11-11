@@ -176,6 +176,19 @@ test("PartitionCatalog reports validation problems", async () => {
   });
 });
 
+test("PartitionCatalog accepts local manifests only when configured for the local stage", async () => {
+  const local = clone(hanoi);
+  for (const part of local.partitions) part.url = `http://127.0.0.1:8080/data/${local.data_version}/${local.dataset}/${part.id}.parquet`;
+
+  const configured = new PartitionCatalog(async () => clone(local), { stage: "local" });
+  configured.register("local", { manifest_url: "local.json" });
+  assert.equal((await configured.load("local")).manifest.dataset, local.dataset);
+
+  const defaultCatalog = new PartitionCatalog(async () => clone(local));
+  defaultCatalog.register("local", { manifest_url: "local.json" });
+  await assert.rejects(defaultCatalog.load("local"), /url must be an https URL pinned/);
+});
+
 test("PartitionCatalog gives each caller abort semantics without poisoning a shared load", async () => {
   let release!: () => void;
   const gate = new Promise<void>((resolve) => { release = resolve; });

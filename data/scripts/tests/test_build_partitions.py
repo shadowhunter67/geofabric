@@ -136,6 +136,31 @@ class BuildPartitionsTest(unittest.TestCase):
         dataset_dir = dataset_dir or self.dataset_dir
         return [dataset_dir / f"{part['id']}.parquet" for part in manifest["partitions"]]
 
+    def duplicate_source(self, name, *, conflict=False):
+        path = self.root / f"{name}.parquet"
+        connection = self.connect()
+        try:
+            connection.execute(
+                "CREATE TABLE duplicated AS SELECT * FROM read_parquet(?) "
+                "WHERE id IN ('sparse-0', 'sparse-1', 'sparse-2')",
+                [str(self.source)],
+            )
+            connection.execute(
+                "INSERT INTO duplicated SELECT * FROM duplicated WHERE id = 'sparse-0'"
+            )
+            if conflict:
+                connection.execute(
+                    "INSERT INTO duplicated "
+                    "SELECT id, 'different-content', geometry, bbox "
+                    "FROM duplicated WHERE id = 'sparse-1' LIMIT 1"
+                )
+            connection.execute(
+                f"COPY duplicated TO {builder._sql_string(path)} (FORMAT parquet)"
+            )
+        finally:
+            connection.close()
+        return path
+
     def assert_exact_dataset_files(self, manifest, dataset_dir):
         expected = {
             *(f"{partition['id']}.parquet" for partition in manifest["partitions"]),
@@ -379,6 +404,74 @@ class BuildPartitionsTest(unittest.TestCase):
             builder.build_partitions(duplicate_source, out, self.config, "v2")
         self.assertFalse((out / self.config.dataset_id).exists())
         self.assertFalse((out / f"{self.config.dataset_id}.building").exists())
+
+    def test_dedupe_identical_is_opt_in_and_reports_removed_rows(self):
+        source = self.duplicate_source("identical-duplicates")
+        strict_config = builder.DatasetConfig(
+            **{**builder.asdict(self.config), "dataset_id": "dedupe-off"}
+        )
+        with self.assertRaisesRegex(ValueError, "feature id conservation failed"):
+            builder.build_partitions(source, self.root / "dedupe-strict", strict_config, "v2")
+
+        config = builder.DatasetConfig(
+            **{
+                **builder.asdict(self.config),
+                "dataset_id": "dedupe-on",
+                "dedupe_identical": True,
+            }
+        )
+        manifest = builder.build_partitions(source, self.root / "dedupe", config, "v2")
+        dataset_dir = self.root / "dedupe" / config.dataset_id
+        report = json.loads(
+            (dataset_dir / "build-report.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            report["dedupe"],
+            {
+                "source_rows": 4,
+                "rows_after": 3,
+                "identical_duplicates_removed": 1,
+                "removed_ids": ["sparse-0"],
+            },
+        )
+        self.assertEqual(manifest["rows"], 3)
+        self.assertEqual(sum(part["rows"] for part in manifest["partitions"]), 3)
+        self.assertEqual(builder.validate_build(source, dataset_dir, manifest, config), [])
+
+        second_config = builder.DatasetConfig(
+            **{**builder.asdict(config), "dataset_id": "dedupe-on-second"}
+        )
+        second = builder.build_partitions(
+            source, self.root / "dedupe-second", second_config, "v2"
+        )
+        self.assertEqual(
+            [(p["id"], p["rows"], p["bbox"], p["sha256"]) for p in manifest["partitions"]],
+            [(p["id"], p["rows"], p["bbox"], p["sha256"]) for p in second["partitions"]],
+        )
+
+    def test_dedupe_identical_rejects_conflicting_duplicate_ids(self):
+        source = self.duplicate_source("conflicting-duplicates", conflict=True)
+        config = builder.DatasetConfig(
+            **{
+                **builder.asdict(self.config),
+                "dataset_id": "dedupe-conflict",
+                "dedupe_identical": True,
+            }
+        )
+        with self.assertRaisesRegex(
+            ValueError, r"conflicting duplicate feature ids.*'sparse-1'"
+        ):
+            builder.build_partitions(source, self.root / "dedupe-conflict", config, "v2")
+
+    def test_dedupe_identical_cli_flag_defaults_off(self):
+        parser = builder._parser()
+        required = [
+            "--source", "source.parquet", "--out", "out", "--dataset-id", "test",
+            "--theme", "test", "--data-version", "v1", "--source-release", "r1",
+            "--license", "test",
+        ]
+        self.assertFalse(parser.parse_args(required).dedupe_identical)
+        self.assertTrue(parser.parse_args([*required, "--dedupe-identical"]).dedupe_identical)
 
     def test_duckdb_resource_options_are_applied(self):
         temp_dir = self.root / "duckdb-options-temp"

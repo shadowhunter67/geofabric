@@ -49,15 +49,23 @@ export function createPlacement(deps: PlacementDeps) {
 
   function bindSources(r: RunResp): Record<string, SourceBinding> {
     const out: Record<string, SourceBinding> = {};
-    for (const [uri, url] of Object.entries(r.source_urls ?? {})) {
+    const uris = new Set([...Object.keys(r.source_urls ?? {}), ...Object.keys(r.source_shards ?? {})]);
+    for (const uri of uris) {
+      const shards = r.source_shards?.[uri];
+      const url = r.source_urls?.[uri] ?? shards?.[0]?.url;
+      if (!url) continue;
       const scan = r.physical.scans.find((x) => x.uri === uri);
-      out[uri] = { url, covering: scan?.covering ?? null, access: r.physical.assessment?.browser_access?.find((a) => a.uri === uri)?.strategy ?? "range" };
+      out[uri] = {
+        url, covering: scan?.covering ?? null,
+        access: shards?.[0]?.access ?? r.physical.assessment?.browser_access?.find((a) => a.uri === uri)?.strategy ?? "range",
+        ...(shards ? { shards } : {}),
+      };
     }
     return out;
   }
 
   /** Fire-and-forget: tell the gateway how a browser run went (health, known incompatibilities, telemetry). */
-  function reportRun(r: RunResp, ok: boolean, rowsOrErr: number | string, ms: number, fallback = false) {
+  function reportRun(r: RunResp, ok: boolean, rowsOrErr: number | string, ms: number, fallback = false, signal?: AbortSignal) {
     const scan = r.physical.scans[0];
     const source = scan ? scan.uri.split(/[\\/]/).pop()!.replace(/\.parquet$/, "") : "";
     const est = r.physical.assessment?.estimate;
@@ -73,17 +81,17 @@ export function createPlacement(deps: PlacementDeps) {
           est_ms: r.physical.candidates?.find((c) => c.engine === r.physical.engine)?.score_ms ?? undefined, actual_ms: ms, fallback, layout: est?.layout,
         }
       : { engine: r.physical.engine, source, ok: false, message: String(rowsOrErr) };
-    void fetch("/api/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).catch(() => {});
+    void fetch("/api/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal }).catch(() => {});
   }
 
   /** If the planner placed the plan in the browser, run it there and return a server-shaped response. */
-  async function resolvePlacement(r: RunResp): Promise<RunResp> {
+  async function resolvePlacement(r: RunResp, signal?: AbortSignal): Promise<RunResp> {
     if (r.placement !== "browser") return r;
     const t0 = performance.now();
     const plan = r.ir as PlanGraph;
     let res;
     try {
-      res = await wasm.execute(plan, { sources: bindSources(r), timeoutMs: r.limits?.timeout_ms ?? 30000, maxRows: r.limits?.max_rows ?? 100000, estimatedInputBytes: r.physical.input_bytes_upper_bound });
+      res = await wasm.execute(plan, { sources: bindSources(r), timeoutMs: r.limits?.timeout_ms ?? 30000, maxRows: r.limits?.max_rows ?? 100000, estimatedInputBytes: r.physical.input_bytes_upper_bound, signal });
     } catch (e) {
       const k = e instanceof EngineError ? `${e.kind}: ` : "";
       throw new Error(`browser engine failed (${k}${e instanceof Error ? e.message : String(e)})`);
@@ -114,8 +122,16 @@ export function createPlacement(deps: PlacementDeps) {
       bytes_read: res.metrics.bytes_read, peak_memory_bytes: m(null, "unknown"),
       notes: ["executed in the browser (DuckDB-Wasm); the server only planned and served authorized Parquet byte ranges", ...res.metrics.notes],
     };
+    const coverage = res.incomplete && r.coverage
+      ? {
+          ...r.coverage,
+          state: "partial" as const,
+          reasons: [...r.coverage.reasons, ...res.incomplete.failed_shards.map((shard) => `shard ${shard.id} failed: ${shard.reason}`)],
+        }
+      : r.coverage;
     return {
       ...r,
+      ...(coverage ? { coverage } : {}),
       columns: res.columns.map((c, i) => ({ name: c.name, type: c.type, geometry: i === geomIdx })),
       rows: objects.slice(0, 1000), rows_total: res.rows.length,
       geojson: features ? { type: "FeatureCollection", features: features.filter((f) => f.geometry) as GeoJSON.Feature[] } : null,
@@ -134,16 +150,16 @@ export function createPlacement(deps: PlacementDeps) {
    * classified, reported (health, known incompatibilities), and the same request is re-planned with the browser disabled
    * (at most ONE fallback, none after a cancellation, no retry on the same engine); the response carries `fallback`.
    */
-  async function placeWithFallback(first: RunResp, retry: (() => Promise<RunResp>) | null): Promise<RunResp> {
+  async function placeWithFallback(first: RunResp, retry: (() => Promise<RunResp>) | null, signal?: AbortSignal): Promise<RunResp> {
     const t0 = performance.now();
     try {
-      const res = await resolvePlacement(first);
-      if (first.placement === "browser") reportRun(first, true, res.rows_total, performance.now() - t0);
+      const res = await resolvePlacement(first, signal);
+      if (first.placement === "browser") reportRun(first, true, res.rows_total, performance.now() - t0, false, signal);
       return res;
     } catch (e) {
       const reason = e instanceof Error ? e.message : String(e);
       const cls = classifyFailure(reason);
-      reportRun(first, false, reason, performance.now() - t0);
+      reportRun(first, false, reason, performance.now() - t0, false, signal);
       if (!fallbackAllowed(cls)) throw e; // cancelled by the user: no fallback
       await wasm.recycle();
       if (!retry) {

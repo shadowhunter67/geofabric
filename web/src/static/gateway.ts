@@ -11,6 +11,9 @@ import { isFresh, usable } from "../engine/probe-model.ts";
 import type { ProbeReport } from "../engine/probe-model.ts";
 import { StaticError, planRequest, prune, serverRequired } from "./adapter.ts";
 import type { QueryReq, StaticSource } from "./adapter.ts";
+import { PartitionCatalog, resolveSources, shardAccess, toBindings } from "./physical.ts";
+import type { ResolvedSource } from "./physical.ts";
+import type { DatasetPartitions } from "./partitions.ts";
 
 export const NOT_IN_DEPLOYMENT = "not available in this deployment (static browser profile: no GeoFabric Server)";
 const COVERING = { xmin: "bbox.xmin", ymin: "bbox.ymin", xmax: "bbox.xmax", ymax: "bbox.ymax", declared: false };
@@ -26,8 +29,11 @@ const WHOLE_FILE_MAX = 32 * 1024 * 1024;
 /** The public data manifest (data/public-demo/pack.json, schema 2): where each layer lives, what it is, and what the host was verified to do. */
 export interface DataManifest {
   version: string;
+  /** Host kind is "local" for a loopback Range-capable data server. */
   host: { kind: string; base_url: string; range: boolean; commit?: string } | null;
   files: Record<string, { file: string; path: string; url?: string; bytes: number; sha256: string }>;
+  /** Logical dataset id -> immutable partition manifest. */
+  datasets?: Record<string, { manifest_url: string; sha256?: string; bytes?: number; rows?: number; partitions?: number; bbox?: [number, number, number, number]; min_zoom?: number }>;
 }
 export interface StaticPack { sources: StaticSource[]; catalog: unknown; manifest: DataManifest }
 export interface GatewayDeps {
@@ -36,6 +42,7 @@ export interface GatewayDeps {
   fileUrl(sourceId: string): string;
   /** resolves when the canonical plan builder (the lowering wasm module) is loaded; the browser install passes the Vite loader, node tests load it themselves */
   ready?(): Promise<void>;
+  partitions?: PartitionCatalog;
 }
 
 export interface GatewayState {
@@ -139,6 +146,88 @@ function buildPhysical(q: QueryReq, src: StaticSource, uri: string, st: GatewayS
   };
 }
 
+const FULL_SHARD_BUDGET = 128 * 1024 * 1024;
+const MAX_SHARDS = 24;
+
+function sumBy<T>(items: readonly T[], value: (item: T) => number): number {
+  return items.reduce((sum, item) => sum + value(item), 0);
+}
+
+function buildPartitionPhysical(
+  q: QueryReq,
+  src: StaticSource,
+  uri: string,
+  st: GatewayState,
+  nodeCount: number,
+  rangeHost: boolean,
+  entries: { resolved: ResolvedSource; manifest: DatasetPartitions }[],
+): Physical {
+  const physical = buildPhysical(q, src, uri, st, nodeCount, rangeHost);
+  const scans: Scan[] = entries.map(({ resolved, manifest }) => {
+    const selectedRows = sumBy(resolved.shards, (shard) => shard.rows);
+    const datasetBytes = sumBy(manifest.partitions, (shard) => shard.bytes);
+    return {
+      uri: resolved.uri, total_bytes: datasetBytes, has_histogram: false, covering: COVERING,
+      prune: {
+        kept: resolved.shards.map((_shard, index) => index),
+        skipped: manifest.partitions.length - resolved.shards.length,
+        total_row_groups: manifest.partitions.length,
+        total_rows: manifest.rows,
+        kept_rows: selectedRows,
+        kept_bytes: resolved.estimatedBytes,
+        total_bytes: datasetBytes,
+        method: "partition_manifest",
+      },
+    };
+  });
+  const access = entries.map(({ resolved, manifest }) => {
+    const selected = resolved.shards.length ? resolved.shards : resolved.probe ? [resolved.probe] : [];
+    const strategies = selected.map((shard) => shardAccess(shard.bytes, rangeHost));
+    const datasetBytes = sumBy(manifest.partitions, (shard) => shard.bytes);
+    const strategy = strategies[0] ?? "full";
+    return {
+      uri: resolved.uri, strategy,
+      file_bytes: datasetBytes,
+      requests_est: sumBy(strategies, (item) => item === "full" ? 1 : 2),
+      fetch_bytes_est: resolved.estimatedBytes,
+      fetch_bytes_upper: resolved.estimatedBytes,
+      row_bytes: manifest.rows ? datasetBytes / manifest.rows : 0,
+    };
+  });
+  const selectedRows = sumBy(scans, (scan) => scan.prune.kept_rows);
+  const selectedBytes = sumBy(entries, ({ resolved }) => resolved.estimatedBytes);
+  const allStrategies = entries.flatMap(({ resolved }) => (resolved.shards.length ? resolved.shards : resolved.probe ? [resolved.probe] : []).map((shard) => shardAccess(shard.bytes, rangeHost)));
+  const accessText = allStrategies.every((item) => item === "full") ? "full-file downloads" : allStrategies.every((item) => item === "range") ? "HTTP range reads" : "full-file downloads and HTTP range reads";
+  physical.scans = scans;
+  physical.partitions = entries.map(({ resolved }) => ({
+    dataset: resolved.dataset, zoom: q.view_zoom ?? null, extent: resolved.extent,
+    selected_ids: resolved.shards.map((shard) => shard.id), estimated_bytes: resolved.estimatedBytes, state: resolved.state,
+  }));
+  physical.decisions = [
+    ...physical.decisions.filter((decision) => decision.rule !== "spatial_prune"),
+    ...entries.map(({ resolved, manifest }) => ({
+      rule: "spatial_prune", subject: resolved.uri, outcome: "info",
+      reason: `${resolved.shards.length} of ${manifest.partitions.length} shards intersect the viewport extent (partition manifest)`,
+    })),
+  ];
+  physical.steps = [
+    { label: "Fetch GeoParquet shards", detail: `the selected shards are fetched using ${accessText} and read as one logical source` },
+    ...physical.steps.filter((step) => !step.label.startsWith("Fetch")),
+  ];
+  physical.assessment.browser_access = access;
+  physical.assessment.estimate = {
+    ...physical.assessment.estimate,
+    rows: selectedRows, high: selectedRows, cardinality: selectedRows, cardinality_high: selectedRows,
+    raw_selected: selectedRows,
+    row_groups_total: sumBy(scans, (scan) => scan.prune.total_row_groups),
+    row_groups_kept: sumBy(scans, (scan) => scan.prune.kept.length),
+    notes: ["upper bound from the shards selected by the partition manifest"],
+  };
+  physical.input_bytes_upper_bound = selectedBytes;
+  physical.result_rows_estimate = selectedRows;
+  return physical;
+}
+
 async function sha256Hex(text: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -146,7 +235,7 @@ async function sha256Hex(text: string): Promise<string> {
 
 const empty = { elapsed_ms: { value: null, source: "unknown" }, rows_returned: { value: null, source: "unknown" }, row_groups_total: { value: null, source: "unknown" }, row_groups_skipped: { value: null, source: "unknown" }, rows_scanned_upper_bound: { value: null, source: "unknown" }, estimated_bytes_upper_bound: { value: null, source: "unknown" }, bytes_read: { value: null, source: "unknown" }, peak_memory_bytes: { value: null, source: "unknown" }, notes: [] as string[] };
 
-async function query(q: QueryReq, deps: GatewayDeps, st: GatewayState): Promise<RunResp> {
+async function query(q: QueryReq, deps: GatewayDeps, st: GatewayState, signal?: AbortSignal): Promise<RunResp> {
   if (q.engine === "duckdb" || q.engine === "postgis") throw new StaticError(422, "server_required", `This analysis requires GeoFabric Server: the ${q.engine} engine is ${NOT_IN_DEPLOYMENT}.`);
   if (q.browser === false) throw new StaticError(422, "server_required", `This analysis requires GeoFabric Server: browser execution was declined and there is no other engine (${NOT_IN_DEPLOYMENT}).`);
   await deps.ready?.();
@@ -156,11 +245,62 @@ async function query(q: QueryReq, deps: GatewayDeps, st: GatewayState): Promise<
   const src = deps.pack.sources.find((s) => s.id === q.source)!;
   const uri = planned.uri;
   const planId = await sha256Hex(JSON.stringify(planned.plan));
-  const physical = buildPhysical(q, src, uri, st, Object.keys(planned.plan.nodes).length, deps.pack.manifest.host?.range === true);
+  const rangeHost = deps.pack.manifest.host?.range === true;
+  const planUris = new Set(Object.values(planned.plan.nodes).filter((node) => node.op === "source").map((node) => node.op === "source" ? node.uri : ""));
+  const partitioned = deps.pack.sources.filter((source) => source.partitioned && planUris.has(source.ir_source.uri));
+  if (partitioned.length === 0) {
+    const physical = buildPhysical(q, src, uri, st, Object.keys(planned.plan.nodes).length, rangeHost);
+    return {
+      placement: "browser", plan_id: planId, ir: planned.plan, physical,
+      lineage: Object.entries(planned.plan.nodes).map(([id, n]) => ({ id, op: n.op })),
+      source_urls: { [uri]: deps.fileUrl(src.id) },
+      limits: { max_rows: 100_000, timeout_ms: 30_000 },
+      columns: [], rows: [], rows_total: 0, geojson: null, metrics: empty as RunResp["metrics"],
+      timing: { plan_and_overhead_ms: { value: 0, source: "derived" }, total_ms: { value: 0, source: "derived" }, boundary_conversion_ms: { value: 0, source: "derived" } },
+    };
+  }
+
+  if (!deps.partitions) throw new Error("partitioned sources require a partition catalog");
+  const datasets = Object.fromEntries(partitioned.map((source) => [source.ir_source.uri, source.partitioned!.dataset]));
+  const resolved = await resolveSources(planned.plan, datasets, deps.partitions, { zoom: q.view_zoom ?? null }, { maxShards: MAX_SHARDS }, signal);
+  if (!rangeHost) {
+    for (const item of Object.values(resolved)) {
+      if (item.state === "ok" && item.estimatedBytes > FULL_SHARD_BUDGET) {
+        item.state = "gated";
+        item.reason = "too much data for this view at this zoom: zoom in";
+        item.shards = [];
+      }
+    }
+  }
+  const gated = Object.values(resolved).find((item) => item.state === "gated");
+  if (gated) {
+    throw new StaticError(422, "zoom_in_required", `Dataset ${gated.dataset} needs zoom ${gated.minZoom} or closer: ${gated.reason ?? "zoom in"}.`);
+  }
+  const entries = await Promise.all(Object.values(resolved).map(async (item) => ({ resolved: item, manifest: (await deps.partitions!.load(item.dataset, signal)).manifest })));
+  const bindings = Object.fromEntries(entries.map(({ resolved: item }) => [item.uri, toBindings(item, rangeHost)]));
+  const sourceUrls: Record<string, string> = {};
+  const sourceShards: NonNullable<RunResp["source_shards"]> = {};
+  for (const [sourceUri, binding] of Object.entries(bindings)) {
+    sourceUrls[sourceUri] = binding.url;
+    sourceShards[sourceUri] = binding.shards;
+  }
+  for (const source of deps.pack.sources) {
+    if (!source.partitioned && planUris.has(source.ir_source.uri)) sourceUrls[source.ir_source.uri] = deps.fileUrl(source.id);
+  }
+  const items = entries.map((entry) => entry.resolved);
+  const state = items.some((item) => item.state === "truncated") ? "partial" : items.some((item) => item.state === "empty") ? "empty" : "complete";
+  const coverage: NonNullable<RunResp["coverage"]> = {
+    state,
+    reasons: items.flatMap((item) => item.reason ? [`${item.dataset}: ${item.reason}`] : []),
+    shards_selected: sumBy(items, (item) => item.shards.length),
+    shards_total: sumBy(entries, (entry) => entry.manifest.partitions.length),
+    estimated_bytes: sumBy(items, (item) => item.estimatedBytes),
+  };
+  const physical = buildPartitionPhysical(q, src, uri, st, Object.keys(planned.plan.nodes).length, rangeHost, entries);
   return {
     placement: "browser", plan_id: planId, ir: planned.plan, physical,
     lineage: Object.entries(planned.plan.nodes).map(([id, n]) => ({ id, op: n.op })),
-    source_urls: { [uri]: deps.fileUrl(src.id) },
+    source_urls: sourceUrls, source_shards: sourceShards, coverage,
     limits: { max_rows: 100_000, timeout_ms: 30_000 },
     columns: [], rows: [], rows_total: 0, geojson: null, metrics: empty as RunResp["metrics"],
     timing: { plan_and_overhead_ms: { value: 0, source: "derived" }, total_ms: { value: 0, source: "derived" }, boundary_conversion_ms: { value: 0, source: "derived" } },
@@ -170,7 +310,7 @@ async function query(q: QueryReq, deps: GatewayDeps, st: GatewayState): Promise<
 export interface Reply { status: number; body: unknown }
 
 /** One `/api/*` call. `path` starts with `/api/`; `body` is the parsed JSON body of a POST (or undefined). */
-export async function handle(method: string, path: string, body: unknown, deps: GatewayDeps, st: GatewayState): Promise<Reply> {
+export async function handle(method: string, path: string, body: unknown, deps: GatewayDeps, st: GatewayState, signal?: AbortSignal): Promise<Reply> {
   const ok = (b: unknown): Reply => ({ status: 200, body: b });
   try {
     if (method === "GET") {
@@ -192,7 +332,7 @@ export async function handle(method: string, path: string, body: unknown, deps: 
       throw new StaticError(404, "not_found", `${method} ${path} (not part of the static browser profile)`);
     }
     if (method === "POST") {
-      if (path === "/api/query") return ok(await query(body as QueryReq, deps, st));
+      if (path === "/api/query") return ok(await query(body as QueryReq, deps, st, signal));
       if (path === "/api/query/capability") {
         // "request -> PlanGraph -> capability evaluation": can this deployment run what the request means? (the UI enables or disables from this, it never guesses)
         await deps.ready?.();
@@ -216,6 +356,7 @@ export async function handle(method: string, path: string, body: unknown, deps: 
     }
     throw new StaticError(404, "not_found", `${method} ${path}`);
   } catch (e) {
+    if (signal?.aborted || (e instanceof Error && e.name === "AbortError")) throw signal?.reason ?? e;
     if (e instanceof StaticError) return { status: e.status, body: { error: e.code, message: e.message, ...(e.planCode ? { code: e.planCode } : {}) } };
     return { status: 500, body: { error: "internal", message: e instanceof Error ? e.message : String(e) } };
   }
@@ -227,6 +368,7 @@ export async function handle(method: string, path: string, body: unknown, deps: 
  */
 export async function installStaticGateway(baseUrl: string): Promise<void> {
   const origin = new URL(baseUrl, location.href);
+  const real = window.fetch.bind(window);
   const [sources, catalog, manifest] = await Promise.all([
     fetch(new URL("demo/sources.json", origin).href).then((r) => r.json() as Promise<{ sources: StaticSource[] }>),
     fetch(new URL("demo/catalog.json", origin).href).then((r) => r.json()),
@@ -237,11 +379,18 @@ export async function installStaticGateway(baseUrl: string): Promise<void> {
     const f = manifest.files[id];
     return f.url ?? new URL(`demo/${f.path}`, origin).href;
   };
+  const partitions = new PartitionCatalog(async (url, signal) => {
+    const response = await real(new URL(url, origin).href, { signal });
+    if (!response.ok) throw new Error(`partition manifest ${url} returned HTTP ${response.status}`);
+    return response.json();
+  }, { stage: manifest.host?.kind === "local" ? "local" : "published" });
+  for (const [dataset, registration] of Object.entries(manifest.datasets ?? {})) {
+    partitions.register(dataset, { manifest_url: new URL(registration.manifest_url, origin).href });
+  }
   // dynamic: the loader imports the wasm asset through Vite (`?url`), which node tests cannot resolve
   const { ensureLowering } = await import("../engine/lowering-loader.ts");
-  const deps: GatewayDeps = { pack: { sources: sources.sources, catalog, manifest }, fileUrl, ready: ensureLowering };
+  const deps: GatewayDeps = { pack: { sources: sources.sources, catalog, manifest }, fileUrl, ready: ensureLowering, partitions };
   const st = newState();
-  const real = window.fetch.bind(window);
   window.fetch = (async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const raw = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     const path = raw.startsWith("/api/") ? raw : raw.startsWith(location.origin + "/api/") ? raw.slice(location.origin.length) : null;
@@ -249,7 +398,10 @@ export async function installStaticGateway(baseUrl: string): Promise<void> {
     const method = (init?.method ?? (typeof input === "object" && "method" in input ? input.method : "GET")).toUpperCase();
     let body: unknown;
     try { body = init?.body ? JSON.parse(String(init.body)) : undefined; } catch { body = undefined; }
-    const reply = await handle(method, path.split("?")[0], body, deps, st);
+    const signal = init?.signal ?? undefined;
+    if (signal?.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
+    const reply = await handle(method, path.split("?")[0], body, deps, st, signal);
+    if (signal?.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
     return new Response(JSON.stringify(reply.body), { status: reply.status, headers: { "content-type": "application/json" } });
   }) as typeof window.fetch;
 }

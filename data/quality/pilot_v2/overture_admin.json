@@ -1,0 +1,121 @@
+{
+  "data_version": "v2",
+  "dataset": "overture_admin",
+  "dataset_extent": [
+    102.14385223388672,
+    8.179065704345703,
+    109.6709976196289,
+    23.39269256591797
+  ],
+  "distinct_ids": 3636,
+  "duplicate_id_samples": [],
+  "duplicate_ids": 0,
+  "empty_geometries": 0,
+  "feature_extent_deg": {
+    "max": 15.213626861572266,
+    "p50": 0.12165546417236328,
+    "p95": 0.2745094299316406,
+    "p99": 1.570965576171875
+  },
+  "features_outside_vietnam_sanity_box": 0,
+  "features_over_5_degrees": 2,
+  "geometry_types": [
+    {
+      "count": 130,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "count": 3506,
+      "type": "POLYGON"
+    }
+  ],
+  "integrity": {
+    "bytes_failed_shards": [],
+    "bytes_ok": true,
+    "sha256_failed_shards": [],
+    "sha256_ok": true
+  },
+  "invalid_geometries": 0,
+  "largest_feature": {
+    "bbox": [
+      102.14385223388672,
+      8.179065704345703,
+      109.6709976196289,
+      23.39269256591797
+    ],
+    "extent_deg": 15.213626861572266,
+    "id": "63fc5682-a9a6-4d48-be2a-566fac7e4704"
+  },
+  "nulls": {
+    "bbox_members": {
+      "by_member": {
+        "xmax": 0,
+        "xmin": 0,
+        "ymax": 0,
+        "ymin": 0
+      },
+      "total": 0
+    },
+    "geometry": 0,
+    "id": 0,
+    "other_columns": [
+      {
+        "column": "admin_level",
+        "count": 3579,
+        "share": 0.9843234323432343
+      },
+      {
+        "column": "class",
+        "count": 0,
+        "share": 0.0
+      },
+      {
+        "column": "division_id",
+        "count": 0,
+        "share": 0.0
+      },
+      {
+        "column": "is_land",
+        "count": 0,
+        "share": 0.0
+      },
+      {
+        "column": "name",
+        "count": 0,
+        "share": 0.0
+      },
+      {
+        "column": "region",
+        "count": 2,
+        "share": 0.00055005500550055
+      },
+      {
+        "column": "source_dataset",
+        "count": 0,
+        "share": 0.0
+      },
+      {
+        "column": "subtype",
+        "count": 0,
+        "share": 0.0
+      },
+      {
+        "column": "version",
+        "count": 0,
+        "share": 0.0
+      }
+    ]
+  },
+  "partition_scheme": "adaptive-quadtree-v1",
+  "partitions": 2,
+  "reasons": [],
+  "rows": 3636,
+  "shard_size_bytes": {
+    "max": 26131557,
+    "median": 16060869.5,
+    "min": 5990182,
+    "p90": 26131557
+  },
+  "total_bytes": 32121739,
+  "verdict": "ok"
+}

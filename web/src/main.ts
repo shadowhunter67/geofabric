@@ -11,6 +11,7 @@ import { createPlacement } from "./placement.ts";
 import { getLang, LANGS, onLangChange, setLang, t } from "./ui/i18n.ts";
 import type { Key, Lang } from "./ui/i18n.ts";
 import { datasetLabel, isPrimaryDataset, fieldLabel, fmtBytes, fmtDate, fmtInt, fmtMs, fmtPct, geometryLabel } from "./ui/labels.ts";
+import { describePartitions, formatShardIds } from "./ui/partitions.ts";
 import { pipelineSteps, summarize } from "./ui/explain.ts";
 import { icon } from "./ui/icons.ts";
 import { extentOf, planFocus } from "./focus.ts";
@@ -29,6 +30,8 @@ import { LayerUnavailable } from "./static/errors.ts";
 import type { DemoSpec } from "./demos.ts";
 import { sampleIfCapped } from "./sampling.ts";
 import { runDeviceCheck } from "./devicecheck.ts";
+import { LatestWins, applyIfCurrent, isAbortError } from "./latest-wins.ts";
+import type { LatestHandle } from "./latest-wins.ts";
 import type { Sampling } from "./sampling.ts";
 import type { DemOverlay } from "./raster.ts";
 import type { Assessment, Candidate, Health, Metric, Metrics, Physical, RunResp, SourceMeta } from "./types.ts";
@@ -126,6 +129,7 @@ const placement = createPlacement({
   onProbe: () => { if (S.tab === "execution") renderTab(); if (DEV()) renderHeader(); },
 });
 const wasm = placement.wasm;
+const latestRun = new LatestWins();
 
 // ---------- layout ----------
 const app = document.getElementById("app")!;
@@ -424,18 +428,18 @@ let moveTimer: number | undefined;
 map.on("moveend", () => {
   window.clearTimeout(moveTimer);
   moveTimer = window.setTimeout(() => {
-    if (S.liveRequery && S.cur && !S.busy) void run();
+    if (S.liveRequery && S.cur) void run();
     void refreshContext();
-  }, 400);
+  }, 250);
 });
 function setData(id: string, data: GeoJSON.FeatureCollection) {
   (map.getSource(id) as maplibregl.GeoJSONSource | undefined)?.setData(data);
 }
 
 // ---------- api ----------
-async function api<T>(path: string, body?: unknown): Promise<T> {
+async function api<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   const t0 = performance.now();
-  const r = await fetch(path, body === undefined ? undefined : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const r = await fetch(path, body === undefined ? { signal } : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal });
   const j = await r.json();
   log(`${body === undefined ? "GET" : "POST"} ${path} -> ${r.status} (${(performance.now() - t0).toFixed(0)} ms)`);
   if (!r.ok) {
@@ -455,7 +459,7 @@ async function loadSources() {
     if (STATIC_PROFILE) void evaluateDemoCapabilities();
     renderLeft();
     // real buildings over the real basemap when the Overture subset is present; else the small synthetic file
-    const first = S.sources.find((s) => s.id === params.get("source") && !s.error) ?? S.sources.find((s) => s.id === "overture_buildings_vn_south" && !s.error) ?? S.sources.find((s) => s.id === "clustered_10mb_spatial") ?? S.sources.find((s) => !s.error);
+    const first = S.sources.find((s) => s.id === params.get("source") && !s.error) ?? S.sources.find((s) => s.id === "overture_buildings_vn_south" && !s.error) ?? S.sources.find((s) => s.id === "overture_buildings" && !s.error) ?? S.sources.find((s) => s.id === "clustered_10mb_spatial") ?? S.sources.find((s) => !s.error);
     if (first) await selectSource(first);
   } catch (e) {
     log(String(e), true);
@@ -482,7 +486,7 @@ async function openSource(s: SourceMeta) {
   if (s.bbox) {
     const [x0, y0, x1, y1] = s.bbox;
     setData("extent", { type: "FeatureCollection", features: [rect(x0, y0, x1, y1, {})] }); // debug overlay only
-    if (STATIC_PROFILE) map.jumpTo(STATIC_START_VIEW);
+    if (STATIC_PROFILE) map.jumpTo(S.catalog?.start_view?.kind === "vietnam" ? startView(mapDiv.clientWidth, mapDiv.clientHeight) : STATIC_START_VIEW);
     else fitLayer([x0, y0, x1, y1], { padding: 40 });
   }
   try {
@@ -505,7 +509,9 @@ async function focusOnResult() {
   if (!f) return;
   log(`result features are ~${f.medianPx.toFixed(2)} px at zoom ${map.getZoom().toFixed(1)}; focusing on the densest area (zoom ${f.zoom.toFixed(1)})`);
   setStatus("status.focusing");
+  const requestId = latestRun.current();
   await new Promise<void>((done) => { map.once("moveend", () => done()); map.jumpTo({ center: f.center, zoom: f.zoom }); });
+  if (latestRun.current() !== requestId) return;
   await run();
 }
 
@@ -519,7 +525,7 @@ function currentRequest() {
   const bbox = [Math.max(-180, b.getWest()), Math.max(-90, b.getSouth()), Math.min(180, b.getEast()), Math.min(90, b.getNorth())];
   const f = S.filter;
   return {
-    source: S.cur!.id, kind: S.kind, bbox, crs: S.cur!.crs, limit: S.limit,
+    source: S.cur!.id, kind: S.kind, bbox, crs: S.cur!.crs, limit: S.limit, view_zoom: map.getZoom(),
     filter: f.column && f.value !== "" ? { column: f.column, op: f.op, value: isNaN(Number(f.value)) ? f.value : Number(f.value) } : undefined,
     group_by: S.kind === "count_by" ? S.groupBy : undefined,
     engine: S.engine === "auto" ? undefined : S.engine,
@@ -529,11 +535,12 @@ function currentRequest() {
 }
 
 /** One query through the planner (browser or server), with the single server fallback. */
-async function placedQuery(req: Record<string, unknown>): Promise<RunResp> {
+async function placedQuery(req: Record<string, unknown>, signal?: AbortSignal): Promise<RunResp> {
   return placement.placeWithFallback(
-    await apiRetryBusy<RunResp>("/api/query", req),
+    await apiRetryBusy<RunResp>("/api/query", req, signal),
     // a browser-only deployment has no server engine to fall back to: the failure is reported as an unreachable layer
-    STATIC_PROFILE ? null : () => apiRetryBusy<RunResp>("/api/query", { ...req, engine: "duckdb", browser: false }),
+    STATIC_PROFILE ? null : () => apiRetryBusy<RunResp>("/api/query", { ...req, engine: "duckdb", browser: false }, signal),
+    signal,
   );
 }
 /** The request that returns the FULL logical count of a row-returning request (no limit, no thinning, no engine hint). */
@@ -546,48 +553,61 @@ function countRequestFor(req: Record<string, unknown>): Record<string, unknown> 
  * Row-returning query for DRAWING. If the answer hits `budget` and representative mode is on, the full count is asked (analytics
  * never see a sample) and the query is repeated thinned to a spatially uniform subset (ADR-012).
  */
-async function placedRepresentative(req: Record<string, unknown>, budget: number): Promise<{ result: RunResp; sampling: Sampling | null }> {
-  const first = await placedQuery(req);
+async function placedRepresentative(req: Record<string, unknown>, budget: number, signal?: AbortSignal): Promise<{ result: RunResp; sampling: Sampling | null }> {
+  const first = await placedQuery(req, signal);
   const countReq = countRequestFor(req);
   if (!S.representative || !countReq || !first.geojson) return { result: first, sampling: null };
   return sampleIfCapped(
     first,
     budget,
-    async () => Number((await placedQuery(countReq)).rows[0]?.count ?? 0),
-    (m) => placedQuery({ ...req, sample_modulus: m }),
+    async () => Number((await placedQuery(countReq, signal)).rows[0]?.count ?? 0),
+    (m) => placedQuery({ ...req, sample_modulus: m }, signal),
   );
 }
 
 async function run() {
-  if (!S.cur || S.busy) return;
+  if (!S.cur) return;
   if (!["EPSG:4326", "OGC:CRS84"].includes(S.cur.crs)) {
     log(`viewport queries need a lon/lat source (EPSG:4326 or OGC:CRS84) in v0; source CRS: ${S.cur.crs}`, true);
     setStatus("status.unsupported_crs");
     return;
   }
   placement.ensureFreshProbe();
+  const runHandle = latestRun.start();
   S.busy = true; setRunDisabled(true); setStatus("status.running");
   try {
     const req = currentRequest();
     S.lastLimit = req.limit;
     S.lastChosen = S.engine !== "auto";
-    const { result, sampling } = await placedRepresentative(req, req.limit);
+    const { result, sampling } = await placedRepresentative(req, req.limit, runHandle.signal);
+    if (!runHandle.isCurrent()) return;
     S.sampling = sampling;
-    await handle(result, `${S.kind} @ ${S.cur.id}`);
+    await applyIfCurrent(runHandle, () => handle(result, `${String(req.kind)} @ ${String(req.source)}`, true, runHandle));
   } catch (e) {
+    if (!runHandle.isCurrent() || isAbortError(e)) return;
+    if (String(e).includes("zoom_in_required")) {
+      setStatus("status.zoom_in");
+      log(String(e));
+      return;
+    }
     log(String(e), true);
     // an unreachable layer is not a crash: say what happened; the other layers and the map keep working
     const noSafePlan = String(e).includes("NO_SAFE_PLAN"); // result-policy-v1: the full result cannot be delivered; the log keeps the planner's own explanation
     setStatus(e instanceof LayerUnavailable ? "status.layer_failed" : noSafePlan ? "status.no_safe_plan" : "status.error");
     if (!(e instanceof LayerUnavailable)) setTab("logs");
-  } finally { S.busy = false; setRunDisabled(false); }
+  } finally {
+    const wasCurrent = runHandle.isCurrent();
+    runHandle.finish();
+    if (wasCurrent) { S.busy = false; setRunDisabled(false); }
+  }
 }
 function setRunDisabled(v: boolean) {
   const b = document.getElementById("run") as HTMLButtonElement | null;
   if (b) b.disabled = v;
 }
 
-async function handle(r: RunResp, label: string, record = true) {
+async function handle(r: RunResp, label: string, record = true, runHandle?: LatestHandle) {
+  if (runHandle && !runHandle.isCurrent()) return;
   S.last = r;
   if (record) {
     S.derived.unshift({ label, resp: r, sampling: S.sampling });
@@ -604,10 +624,12 @@ async function handle(r: RunResp, label: string, record = true) {
   const rg = (map.getSource("rowgroups") as maplibregl.GeoJSONSource | undefined);
   if (rg) {
     const data = await rg.getData() as GeoJSON.FeatureCollection;
+    if (runHandle && !runHandle.isCurrent()) return;
     for (const f of data.features) f.properties!.state = kept.has(f.properties!.index as number) ? "kept" : "skipped";
     rg.setData(data);
   }
-  setStatus(DEV() ? "status.results_dev" : "status.results", { n: fmtInt(r.rows_total), time: fmtMs(r.timing.total_ms.value ?? 0), engine: r.physical.engine });
+  if (r.coverage?.state === "partial") setStatus("status.partial", { n: r.coverage.shards_selected, total: r.coverage.shards_total });
+  else setStatus(DEV() ? "status.results_dev" : "status.results", { n: fmtInt(r.rows_total), time: fmtMs(r.timing.total_ms.value ?? 0), engine: r.physical.engine });
   log(t("log.plan", { plan: r.plan_id.slice(0, 10), engine: r.physical.engine, rows: r.rows_total }) + ` skipped(est.)=${r.metrics.row_groups_skipped.value}/${r.metrics.row_groups_total.value}`);
   syncInspectorVisibility();
   applyActiveVisibility();
@@ -882,11 +904,12 @@ function restyleContext(d: CatalogDataset) {
 }
 
 /** The gateway runs 2 queries at a time and answers "busy" (429) beyond that: wait a moment and ask again. */
-async function apiRetryBusy<T>(path: string, body?: unknown): Promise<T> {
+async function apiRetryBusy<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   for (let attempt = 0; ; attempt++) {
     try {
-      return await api<T>(path, body);
+      return await api<T>(path, body, signal);
     } catch (e) {
+      if (signal?.aborted || isAbortError(e)) throw e;
       if (attempt >= 8 || !String(e).includes("busy")) throw e;
       await new Promise((done) => setTimeout(done, 250 * (attempt + 1)));
     }
@@ -926,7 +949,7 @@ async function refreshContextOnce(): Promise<void> {
     try {
       const b = map.getBounds();
       const filter = d.group === "transport" ? classFilter(map.getZoom()) : null;
-      const req = { source: sourceIdOf(d), kind: "features", bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], crs: d.crs, limit: policy.limit, filter: filter ? { column: "class", op: "in", values: filter } : undefined, browser: STATIC_PROFILE, client: { warm: wasm.isWarm() } };
+      const req = { source: sourceIdOf(d), kind: "features", bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], crs: d.crs, limit: policy.limit, view_zoom: map.getZoom(), filter: filter ? { column: "class", op: "in", values: filter } : undefined, browser: STATIC_PROFILE, client: { warm: wasm.isWarm() } };
       const { result: response, sampling } = await placedRepresentative(req, policy.limit);
       const current = S.context.get(d.id);
       if (!current || current.seq !== seq) continue;
@@ -938,8 +961,10 @@ async function refreshContextOnce(): Promise<void> {
       for (const spec of layerSpecs(d, `ctx-${d.id}`, S.layers[d.id]?.opacity ?? 1)) map.addLayer(spec, stackAnchor(d.group));
       S.context.set(d.id, { ...current, features: fc.features.length, limitHit: !sampling && fc.features.length >= policy.limit, loading: false, sampling });
     } catch (e) {
-      log(String(e), true);
-      if (e instanceof LayerUnavailable) setStatus("status.layer_failed");
+      const zoomRequired = String(e).includes("zoom_in_required");
+      log(String(e), !zoomRequired);
+      if (zoomRequired) setStatus("status.zoom_in");
+      else if (e instanceof LayerUnavailable) setStatus("status.layer_failed");
       S.context.set(d.id, { ...old, loading: false, seq });
     }
     renderLeft();
@@ -990,21 +1015,23 @@ function moveMap(view: DemoSpec["view"]): Promise<void> {
     map.jumpTo({ center: view.center, zoom: view.zoom });
   });
 }
-async function queryPlaced(req: Record<string, unknown>): Promise<RunResp> {
-  const full = { crs: "OGC:CRS84", bbox: viewportBBox(), browser: true, client: { warm: wasm.isWarm() }, ...req };
+async function queryPlaced(req: Record<string, unknown>, signal?: AbortSignal): Promise<RunResp> {
+  const full = { crs: "OGC:CRS84", bbox: viewportBBox(), view_zoom: map.getZoom(), browser: true, client: { warm: wasm.isWarm() }, ...req };
   return placement.placeWithFallback(
-    await apiRetryBusy<RunResp>("/api/query", full),
-    STATIC_PROFILE ? null : () => apiRetryBusy<RunResp>("/api/query", { ...full, engine: "duckdb", browser: false }),
+    await apiRetryBusy<RunResp>("/api/query", full, signal),
+    STATIC_PROFILE ? null : () => apiRetryBusy<RunResp>("/api/query", { ...full, engine: "duckdb", browser: false }, signal),
+    signal,
   );
 }
 /** Demo queries draw through the same representative-sample path as the Run button. */
-async function demoRepresentative(req: Record<string, unknown>, budget: number) {
-  const full = { crs: "OGC:CRS84", browser: true, client: { warm: wasm.isWarm() }, ...req };
-  const result = await placedRepresentative(full, budget);
+async function demoRepresentative(req: Record<string, unknown>, budget: number, signal?: AbortSignal) {
+  const full = { crs: "OGC:CRS84", view_zoom: map.getZoom(), browser: true, client: { warm: wasm.isWarm() }, ...req };
+  const result = await placedRepresentative(full, budget, signal);
   return result;
 }
 async function runDemo(spec: DemoSpec): Promise<void> {
   if (S.busy || !S.catalog) return;
+  const runHandle = latestRun.start();
   S.busy = true; setRunDisabled(true); setStatus("status.running");
   S.demo = { id: spec.id, summary: t("demo.running") };
   renderTab(); renderDemoCard();
@@ -1017,6 +1044,7 @@ async function runDemo(spec: DemoSpec): Promise<void> {
     }
     saveLayerStates(S.layers);
     await moveMap(spec.view);
+    if (!runHandle.isCurrent()) return;
     const bbox = viewportBBox();
     const requests = demoRequests(spec.id).map((r) => ({ ...r, bbox }));
     S.lastLimit = Number((requests[0] as { limit?: number } | undefined)?.limit ?? 20000);
@@ -1030,36 +1058,47 @@ async function runDemo(spec: DemoSpec): Promise<void> {
     if (spec.id === "a") {
       activate(BUILDINGS);
       const budget = Number((requests[0] as { limit?: number }).limit ?? 20000);
-      const { result: r, sampling } = await demoRepresentative(requests[0], budget);
+      const { result: r, sampling } = await demoRepresentative(requests[0], budget, runHandle.signal);
+      if (!runHandle.isCurrent()) return;
       S.sampling = sampling;
-      await handle(r, t(spec.title));
+      await handle(r, t(spec.title), true, runHandle);
+      if (!runHandle.isCurrent()) return;
       summary = sampling ? t("demo.a.sum_sample", { shown: fmtInt(sampling.shown), total: fmtInt(sampling.total) }) : t("demo.a.sum", { n: fmtInt(r.rows_total), limit: "" });
     } else if (spec.id === "b") {
       activate(BUILDINGS);
       const budget = Number((requests[0] as { limit?: number }).limit ?? 20000);
-      const { result: r, sampling } = await demoRepresentative(requests[0], budget);
+      const { result: r, sampling } = await demoRepresentative(requests[0], budget, runHandle.signal);
+      if (!runHandle.isCurrent()) return;
       S.sampling = sampling;
-      await handle(r, t(spec.title));
-      const c = await queryPlaced(requests[1]);
+      await handle(r, t(spec.title), true, runHandle);
+      if (!runHandle.isCurrent()) return;
+      const c = await queryPlaced(requests[1], runHandle.signal);
+      if (!runHandle.isCurrent()) return;
       const metric = (c as unknown as { metric_semantics?: { crs?: string | null } }).metric_semantics;
       summary = t("demo.b.sum", { n: fmtInt(Number(c.rows[0]?.count ?? 0)), d: NEAR_DISTANCE_M, crs: metric?.crs ?? "UTM" });
     } else if (spec.id === "c") {
       activate(BUILDINGS);
-      const r = await queryPlaced(requests[0]);
-      await handle(r, t(spec.title));
+      const r = await queryPlaced(requests[0], runHandle.signal);
+      if (!runHandle.isCurrent()) return;
+      await handle(r, t(spec.title), true, runHandle);
+      if (!runHandle.isCurrent()) return;
       const top = topGroup(r.rows as { count?: unknown }[], "r_name");
       summary = top ? t("demo.c.sum", { name: top.name, n: fmtInt(top.count) }) : t("demo.empty");
       setTab("results");
     } else if (spec.id === "d") {
       activate(PLACES);
-      const { result: r, sampling } = await demoRepresentative(requests[0], 5000);
+      const { result: r, sampling } = await demoRepresentative(requests[0], 5000, runHandle.signal);
+      if (!runHandle.isCurrent()) return;
       S.sampling = sampling;
-      await handle(r, t(spec.title));
-      const counts = await queryPlaced(requests[1]);
+      await handle(r, t(spec.title), true, runHandle);
+      if (!runHandle.isCurrent()) return;
+      const counts = await queryPlaced(requests[1], runHandle.signal);
+      if (!runHandle.isCurrent()) return;
       const { schools, hospitals } = splitPlaces(counts.rows as { category?: unknown; count?: unknown }[]);
       summary = t("demo.d.sum", { n: fmtInt(schools + hospitals), schools: fmtInt(schools), hospitals: fmtInt(hospitals) });
     }
     await refreshContext();
+    if (!runHandle.isCurrent()) return;
     if (spec.id === "e") {
       const overlay = S.raster.get(DEM)?.overlay;
       summary = overlay ? t("demo.e.sum", { min: fmtInt(Math.round(overlay.min)), max: fmtInt(Math.round(overlay.max)) }) : t("catalog.raster_error");
@@ -1068,13 +1107,18 @@ async function runDemo(spec: DemoSpec): Promise<void> {
     S.demo = { id: spec.id, summary };
     renderDemoCard();
   } catch (e) {
+    if (!runHandle.isCurrent() || isAbortError(e)) return;
     log(String(e), true);
     S.demo = { id: spec.id, summary: t("demo.failed") };
     renderDemoCard();
     setStatus("status.error");
   } finally {
-    S.busy = false; setRunDisabled(false);
-    renderLeft(); renderTab();
+    const wasCurrent = runHandle.isCurrent();
+    runHandle.finish();
+    if (wasCurrent) {
+      S.busy = false; setRunDisabled(false);
+      renderLeft(); renderTab();
+    }
   }
 }
 /** Result card of the last sample workflow, on the map so it stays visible when the bottom tab changes. */
@@ -1247,7 +1291,17 @@ function overviewCards(r: RunResp): HTMLElement {
   const ir = r.ir as PlanGraph;
   const kv = (k: string, v: string) => el("tr", {}, el("th", { scope: "row" }, k), el("td", {}, v));
   const lines = S.logs.slice(-3);
+  const partitionCard = r.physical.partitions ? el("section", { class: "ov-card", "data-testid": "partition-diagnostics", "aria-label": t("dev.partitions") },
+    el("div", { class: "ov-head" }, el("span", { class: "ov-title" }, t("dev.partitions"))),
+    el("div", { class: "log" },
+      ...r.physical.partitions.map((partition) => {
+        const description = describePartitions(partition, { total: r.coverage?.shards_total });
+        const ids = formatShardIds(partition.selected_ids);
+        return el("div", { "data-state": description.state }, `${description.text}${ids ? ` · ${ids}` : ""}`);
+      }),
+      ...(r.coverage ? [el("div", { "data-state": r.coverage.state }, `coverage: ${r.coverage.state}`)] : []))) : null;
   return el("div", { class: "overview", "data-testid": "overview" },
+    partitionCard,
     el("section", { class: "ov-card", "data-testid": "ov-results", "aria-label": t("ov.results", { n: fmtInt(r.rows_total) }) },
       head("table", t("ov.results", { n: fmtInt(r.rows_total) }), "results", "ov.all"),
       el("table", { class: "ov-table" },

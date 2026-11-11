@@ -12,7 +12,7 @@ import type { PlanGraph } from "../engine/contract.ts";
 export interface QueryReq {
   source: string; kind: string; bbox: [number, number, number, number]; crs: string;
   limit?: number; filter?: unknown; group_by?: string; sample_modulus?: number; with?: { source: string; [k: string]: unknown };
-  engine?: string; browser?: boolean; client?: unknown;
+  engine?: string; browser?: boolean; client?: unknown; view_zoom?: number;
 }
 
 /** One column as `/api/sources` reports it. */
@@ -22,6 +22,7 @@ export interface RowGroupStat { index: number; rows: number; bytes: number; bbox
 export interface StaticSource {
   id: string; size_bytes: number; rows: number; row_groups: number; crs: string; geometry_column: string; geometry_type: string;
   bbox: [number, number, number, number] | null; columns: ColumnMeta[]; file: string; row_group_stats: RowGroupStat[];
+  partitioned?: { dataset: string; min_zoom: number };
   /** `{"op":"source","uri":"demo/v1/<file>","format":"geo_parquet","schema":{...},"statistics":{...}}`: exactly what the gateway's `open_source` yields */
   ir_source: { uri: string; [k: string]: unknown };
 }
@@ -70,7 +71,9 @@ export function planRequest(q: QueryReq, sources: StaticSource[]): PlannedReques
   if (second) nodes[second.id] = second.ir_source;
   let built;
   try {
-    built = buildPlan(q, nodes);
+    // `view_zoom` controls physical shard selection only. It is deliberately not part of geo-plan::PlanRequest.
+    const { view_zoom: _viewZoom, ...planReq } = q;
+    built = buildPlan(planReq, nodes);
   } catch (e) {
     if (e instanceof PlanBuildError) throw new StaticError(e.status, e.legacy, e.message, e.code);
     throw e;

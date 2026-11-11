@@ -94,8 +94,24 @@ const isBox = (b: unknown): b is BBox => Array.isArray(b) && b.length === 4 && b
 const intersects = (a: BBox, b: BBox) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
 const finiteOptional = (value: number | null | undefined) => value == null || Number.isFinite(value);
 
+export type ManifestStage = "build" | "local" | "published";
+
+function isLocalPartitionUrl(value: string, dataVersion: string): boolean {
+  const match = /^http:\/\/(?:127\.0\.0\.1|localhost):[0-9]+(\/[^?#]*)$/i.exec(value);
+  if (!match) return false;
+  let segments: string[];
+  try {
+    // Decode before checking so encoded dot segments cannot bypass the local-path contract.
+    segments = match[1].split("/").map((segment) => decodeURIComponent(segment));
+    new URL(value);
+  } catch {
+    return false;
+  }
+  return !segments.includes("..") && segments.includes(dataVersion);
+}
+
 /** Every problem found in a dataset manifest (empty = valid). Deterministic and cheap enough for pull-request CI. */
-export function validateDatasetPartitions(m: DatasetPartitions, opts: { stage?: "build" | "published" } = {}): string[] {
+export function validateDatasetPartitions(m: DatasetPartitions, opts: { stage?: ManifestStage } = {}): string[] {
   const out: string[] = [];
   const stage = opts.stage ?? "published";
   if (m.schema !== PARTITION_MANIFEST_SCHEMA) out.push(`schema ${m.schema} is not ${PARTITION_MANIFEST_SCHEMA}`);
@@ -125,6 +141,8 @@ export function validateDatasetPartitions(m: DatasetPartitions, opts: { stage?: 
     }
     if (stage === "build") {
       if (p.url !== `${m.dataset}/${p.id}.parquet`) out.push(`${at}: build url must be exactly ${m.dataset}/${p.id}.parquet`);
+    } else if (stage === "local") {
+      if (!isLocalPartitionUrl(p.url, m.data_version)) out.push(`${at}: local url must be an absolute loopback http URL with an explicit port, no '..', query, or fragment, and a ${m.data_version} path segment`);
     } else if (!/^https:\/\//.test(p.url) || /\/latest\//.test(p.url) || /@latest|@main|@master/.test(p.url)) out.push(`${at}: url must be an https URL pinned to a commit or a content hash`);
     if (!HEX64.test(p.sha256)) out.push(`${at}: sha256 is not 64 lowercase hex characters`);
     if (!Number.isFinite(p.bytes) || !(p.bytes > 0)) out.push(`${at}: bytes must be positive and finite`);

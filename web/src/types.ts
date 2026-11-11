@@ -2,6 +2,12 @@
 
 import type { FailureClass } from "./engine/failure.ts";
 
+declare module "./catalog.ts" {
+  interface Catalog {
+    start_view?: { kind: "vietnam" };
+  }
+}
+
 export interface Column { name: string; type: string }
 export interface SourceMeta {
   id: string; format: string; size_bytes: number; rows: number; row_groups: number; crs: string; crs_known: boolean;
@@ -61,13 +67,14 @@ export interface SemiJoinInfo {
 export interface Scan {
   uri: string; total_bytes?: number; has_histogram?: boolean;
   covering?: { xmin: string; ymin: string; xmax: string; ymax: string; declared: boolean } | null;
-  prune: { kept: number[]; skipped: number; total_row_groups: number; total_rows: number; kept_rows: number; kept_bytes: number; total_bytes: number };
+  prune: { kept: number[]; skipped: number; total_row_groups: number; total_rows: number; kept_rows: number; kept_bytes: number; total_bytes: number; method?: string };
 }
 export interface Physical {
   engine: string; placement?: "server" | "browser"; decisions: Decision[]; steps: { label: string; detail: string }[];
   assessment: Assessment;
   candidates?: Candidate[]; input_bytes_upper_bound?: number; result_rows_estimate?: number;
   scans: Scan[];
+  partitions?: { dataset: string; zoom: number | null; extent: [number, number, number, number] | null; selected_ids: string[]; estimated_bytes: number; state: string }[];
   workload?: { shape?: string; semi_join?: SemiJoinInfo | null };
 }
 export interface Metric<T> { value: T | null; source: string }
@@ -80,7 +87,10 @@ export interface Metrics {
 export interface RunResp {
   fallback?: { from: string; reason: string; class: FailureClass };
   placement?: "server" | "browser"; result_digest?: { count: number; sha256: string };
-  source_urls?: Record<string, string>; limits?: { max_rows: number; timeout_ms: number };
+  source_urls?: Record<string, string>;
+  source_shards?: Record<string, { id: string; url: string; bytes: number; access: "full" | "range" }[]>;
+  coverage?: { state: "complete" | "partial" | "gated" | "empty"; reasons: string[]; shards_selected: number; shards_total: number; estimated_bytes: number };
+  limits?: { max_rows: number; timeout_ms: number };
   plan_id: string; ir: unknown; physical: Physical; lineage: { id: string; op: string }[];
   columns: { name: string; type: string; geometry: boolean }[]; rows: Record<string, unknown>[]; rows_total: number;
   geojson: GeoJSON.FeatureCollection | null; metrics: Metrics;

@@ -1,0 +1,110 @@
+{
+  "data_version": "v2",
+  "dataset": "overture_landuse",
+  "dataset_extent": [
+    105.629638671875,
+    9.907271385192871,
+    108.33865356445312,
+    21.22480583190918
+  ],
+  "distinct_ids": 27035,
+  "duplicate_id_samples": [],
+  "duplicate_ids": 0,
+  "empty_geometries": 0,
+  "feature_extent_deg": {
+    "max": 0.12552642822265625,
+    "p50": 0.00069427490234375,
+    "p95": 0.004533576965332027,
+    "p99": 0.012504272460937493
+  },
+  "features_outside_vietnam_sanity_box": 0,
+  "features_over_5_degrees": 0,
+  "geometry_types": [
+    {
+      "count": 14,
+      "type": "LINESTRING"
+    },
+    {
+      "count": 99,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "count": 26922,
+      "type": "POLYGON"
+    }
+  ],
+  "integrity": {
+    "bytes_failed_shards": [],
+    "bytes_ok": true,
+    "sha256_failed_shards": [],
+    "sha256_ok": true
+  },
+  "invalid_geometries": 0,
+  "largest_feature": {
+    "bbox": [
+      105.90716552734375,
+      21.098031997680664,
+      106.0326919555664,
+      21.184640884399414
+    ],
+    "extent_deg": 0.12552642822265625,
+    "id": "b52cd69e-b1a4-374f-b4a9-24b11db25f7b"
+  },
+  "nulls": {
+    "bbox_members": {
+      "by_member": {
+        "xmax": 0,
+        "xmin": 0,
+        "ymax": 0,
+        "ymin": 0
+      },
+      "total": 0
+    },
+    "geometry": 0,
+    "id": 0,
+    "other_columns": [
+      {
+        "column": "class",
+        "count": 0,
+        "share": 0.0
+      },
+      {
+        "column": "name",
+        "count": 18673,
+        "share": 0.6906972443129277
+      },
+      {
+        "column": "source_dataset",
+        "count": 0,
+        "share": 0.0
+      },
+      {
+        "column": "subtype",
+        "count": 0,
+        "share": 0.0
+      },
+      {
+        "column": "surface",
+        "count": 24441,
+        "share": 0.9040503051599778
+      },
+      {
+        "column": "version",
+        "count": 0,
+        "share": 0.0
+      }
+    ]
+  },
+  "partition_scheme": "adaptive-quadtree-v1",
+  "partitions": 2,
+  "reasons": [],
+  "rows": 27035,
+  "shard_size_bytes": {
+    "max": 5467481,
+    "median": 2786599,
+    "min": 105717,
+    "p90": 5467481
+  },
+  "total_bytes": 5573198,
+  "verdict": "ok"
+}
