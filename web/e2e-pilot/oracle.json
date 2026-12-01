@@ -4,165 +4,93 @@
   "schema": 1,
   "skipped": [
     {
-      "dataset": "overture_buildings",
+      "dataset": "overture_transport",
+      "kind": "single",
+      "reason": "found 0 of 2 valid windows",
+      "region": "da_nang"
+    },
+    {
+      "dataset": "overture_transport",
       "kind": "multi",
+      "reason": "found 0 of 2 valid windows",
+      "region": "da_nang"
+    },
+    {
+      "dataset": "overture_transport",
+      "kind": "straddle",
+      "reason": "found 0 of 2 valid windows",
+      "region": "da_nang"
+    },
+    {
+      "dataset": "overture_transport",
+      "kind": "single",
+      "reason": "found 0 of 2 valid windows",
+      "region": "buon_ma_thuot"
+    },
+    {
+      "dataset": "overture_transport",
+      "kind": "multi",
+      "reason": "found 0 of 2 valid windows",
+      "region": "buon_ma_thuot"
+    },
+    {
+      "dataset": "overture_transport",
+      "kind": "straddle",
+      "reason": "found 0 of 2 valid windows",
+      "region": "buon_ma_thuot"
+    },
+    {
+      "dataset": "overture_transport",
+      "kind": "multi",
+      "reason": "found 0 of 2 valid windows",
+      "region": "mekong_can_tho"
+    },
+    {
+      "dataset": "overture_transport",
+      "kind": "straddle",
+      "reason": "found 0 of 2 valid windows",
+      "region": "mekong_can_tho"
+    },
+    {
+      "dataset": "overture_places",
+      "kind": "multi",
+      "reason": "found 0 of 2 valid windows",
+      "region": "da_nang"
+    },
+    {
+      "dataset": "overture_places",
+      "kind": "straddle",
+      "reason": "found 0 of 2 valid windows",
+      "region": "da_nang"
+    },
+    {
+      "dataset": "overture_places",
+      "kind": "multi",
+      "reason": "found 0 of 2 valid windows",
+      "region": "buon_ma_thuot"
+    },
+    {
+      "dataset": "overture_places",
+      "kind": "straddle",
+      "reason": "found 0 of 2 valid windows",
+      "region": "buon_ma_thuot"
+    },
+    {
+      "dataset": "overture_places",
+      "kind": "multi",
+      "reason": "found 0 of 2 valid windows",
+      "region": "mekong_can_tho"
+    },
+    {
+      "dataset": "overture_places",
+      "kind": "straddle",
+      "reason": "found 0 of 2 valid windows",
+      "region": "mekong_can_tho"
+    },
+    {
+      "dataset": "overture_landuse",
+      "kind": "single",
       "reason": "found 1 of 2 valid windows",
-      "region": "buon_ma_thuot"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "single",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hanoi"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hanoi"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hanoi"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "single",
-      "reason": "found 0 of 2 valid windows",
-      "region": "da_nang"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "da_nang"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "single",
-      "reason": "found 0 of 2 valid windows",
-      "region": "buon_ma_thuot"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "buon_ma_thuot"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "buon_ma_thuot"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "mekong_can_tho"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "mekong_can_tho"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "single",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hcmc"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hcmc"
-    },
-    {
-      "dataset": "overture_transport",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hcmc"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hanoi"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hanoi"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "da_nang"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "da_nang"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "buon_ma_thuot"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "buon_ma_thuot"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "mekong_can_tho"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "mekong_can_tho"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hcmc"
-    },
-    {
-      "dataset": "overture_places",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hcmc"
-    },
-    {
-      "dataset": "overture_landuse",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hanoi"
-    },
-    {
-      "dataset": "overture_landuse",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hanoi"
-    },
-    {
-      "dataset": "overture_landuse",
-      "kind": "single",
-      "reason": "found 0 of 2 valid windows",
       "region": "da_nang"
     },
     {
@@ -200,158 +128,22 @@
       "kind": "straddle",
       "reason": "found 0 of 2 valid windows",
       "region": "mekong_can_tho"
-    },
-    {
-      "dataset": "overture_landuse",
-      "kind": "multi",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hcmc"
-    },
-    {
-      "dataset": "overture_landuse",
-      "kind": "straddle",
-      "reason": "found 0 of 2 valid windows",
-      "region": "hcmc"
     }
   ],
   "windows": [
     {
       "bbox": [
-        105.89850687880859,
-        21.006326435998535,
-        105.9223396788086,
-        21.030159235998536
+        108.23345043550154,
+        16.062724613052808,
+        108.23771045317034,
+        16.066984630721606
       ],
       "dataset": "overture_buildings",
       "expected": {
-        "count": 11917,
-        "ids_sha256": "9b8e812bcc7b889545e5a97f581c97804d51f2d0e98f6abba41bbfe74c0423a2",
+        "count": 1055,
+        "ids_sha256": "29f2799dcc27fa772cd3c8780360cf7653cc76c2f6de7a07a3fa604439ee7737",
         "shards": [
-          "q21203111"
-        ]
-      },
-      "id": "overture_buildings-hanoi-single-1",
-      "kind": "single",
-      "region": "hanoi",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        105.93331753662109,
-        20.910999650268554,
-        105.9717575366211,
-        20.949439650268555
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 16297,
-        "ids_sha256": "54744b954b2a4ad49e95293a281b294d7d5f271f6c2af674db09a174287e0f0b",
-        "shards": [
-          "q21201333"
-        ]
-      },
-      "id": "overture_buildings-hanoi-single-2",
-      "kind": "single",
-      "region": "hanoi",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        105.86309122939453,
-        21.019310711816406,
-        105.88692402939454,
-        21.043143511816407
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 11398,
-        "ids_sha256": "afb120fa222db98ed4503f0bd67a6061f5a299f19b9e38bcc8c6aa80b6bf0267",
-        "shards": [
-          "q212031101",
-          "q21203111"
-        ]
-      },
-      "id": "overture_buildings-hanoi-multi-1",
-      "kind": "multi",
-      "region": "hanoi",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        105.68064724853515,
-        20.98075043609619,
-        105.71908724853516,
-        21.019190436096192
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 15412,
-        "ids_sha256": "f28542904ceb00de7a11137792c76d4cf1481a437303253e475161397619d32e",
-        "shards": [
-          "q2120132",
-          "q2120310"
-        ]
-      },
-      "id": "overture_buildings-hanoi-multi-2",
-      "kind": "multi",
-      "region": "hanoi",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        105.96795654291915,
-        21.124962806652068,
-        105.96805572514725,
-        21.12506198888016
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 3,
-        "ids_sha256": "30211ce5163e2b42c161700e9a741298ca9611c758006aeb56aa4dcac57c3525",
-        "shards": [
-          "q21203111",
-          "q21203113"
-        ]
-      },
-      "id": "overture_buildings-hanoi-straddle-1",
-      "kind": "straddle",
-      "region": "hanoi",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        105.81233978259277,
-        21.034010887023925,
-        105.81258392346191,
-        21.034255027893067
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 5,
-        "ids_sha256": "844efa043320bfb9ac80f2104dad0588fc61a1309b3959d2f0273b35190e88c3",
-        "shards": [
-          "q212031100",
-          "q212031101"
-        ]
-      },
-      "id": "overture_buildings-hanoi-straddle-2",
-      "kind": "straddle",
-      "region": "hanoi",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        108.20169522949219,
-        16.06857660003662,
-        108.23052522949219,
-        16.09740660003662
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 17466,
-        "ids_sha256": "1711d78d1dc17fb3b34930b99977d80d9a5226ff5ac72d0cccc389f7699ef045",
-        "shards": [
-          "q21100001"
+          "q211000013"
         ]
       },
       "id": "overture_buildings-da_nang-single-1",
@@ -361,21 +153,42 @@
     },
     {
       "bbox": [
-        108.14566965891211,
-        16.001252849830077,
-        108.1567519109121,
-        16.01233510183008
+        108.1466919977793,
+        16.047894199622558,
+        108.1577742497793,
+        16.05897645162256
       ],
       "dataset": "overture_buildings",
       "expected": {
-        "count": 1450,
-        "ids_sha256": "2be69f6b961337b1f7fa9851ceda6cfeaa76d17955065d7998100f6ede919683",
+        "count": 4853,
+        "ids_sha256": "1db7c8bd984d46786a9a793f257c6e63dd9864cbe4ca7af4ad89f4e4c80ca4b7",
         "shards": [
-          "q21100001"
+          "q211000010"
         ]
       },
       "id": "overture_buildings-da_nang-single-2",
       "kind": "single",
+      "region": "da_nang",
+      "zoom": 15.5
+    },
+    {
+      "bbox": [
+        108.17308881469727,
+        16.01684310623169,
+        108.20191881469727,
+        16.04567310623169
+      ],
+      "dataset": "overture_buildings",
+      "expected": {
+        "count": 14680,
+        "ids_sha256": "7f7e71a37a861c8862d4d2e54feafdf4301c5aaacb5a9f8c3cb6a05838f86ae7",
+        "shards": [
+          "q211000010",
+          "q211000011"
+        ]
+      },
+      "id": "overture_buildings-da_nang-multi-1",
+      "kind": "multi",
       "region": "da_nang",
       "zoom": 15.5
     },
@@ -395,27 +208,6 @@
           "q21100000"
         ]
       },
-      "id": "overture_buildings-da_nang-multi-1",
-      "kind": "multi",
-      "region": "da_nang",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        108.23553159423828,
-        16.048024918518067,
-        108.26436159423828,
-        16.076854918518066
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 11814,
-        "ids_sha256": "3b71a943e6109c94e1afbb2fe613cc4792bbd4141a7abd1dbc7bba18105a27e6",
-        "shards": [
-          "q21100001",
-          "q2110001"
-        ]
-      },
       "id": "overture_buildings-da_nang-multi-2",
       "kind": "multi",
       "region": "da_nang",
@@ -423,18 +215,18 @@
     },
     {
       "bbox": [
-        108.11403560621929,
-        16.12476539595318,
-        108.11436557786274,
-        16.125095367596625
+        108.23073959329986,
+        16.06217575052643,
+        108.23115158101655,
+        16.062587738243103
       ],
       "dataset": "overture_buildings",
       "expected": {
-        "count": 4,
-        "ids_sha256": "11e63e64b222f952563ac7443956c6d8d12d10237be0e18ab7f1186889cd434d",
+        "count": 7,
+        "ids_sha256": "a5e12393149849bd7fda065a05347be4cca9a4cca034159837c6259e7dc25a21",
         "shards": [
-          "q21100000",
-          "q21100002"
+          "q211000011",
+          "q211000013"
         ]
       },
       "id": "overture_buildings-da_nang-straddle-1",
@@ -444,18 +236,18 @@
     },
     {
       "bbox": [
-        108.24999237054062,
-        16.101701736385344,
-        108.25012207037734,
-        16.101831436222078
+        108.1483488082304,
+        15.999931335391045,
+        108.14846515661336,
+        16.000047683773996
       ],
       "dataset": "overture_buildings",
       "expected": {
         "count": 2,
-        "ids_sha256": "44db14873fb67a50b94577986a3c4e1d223f12cbc8f183ffe7240197d089f3e5",
+        "ids_sha256": "7d75b01360b5b395ecc39610758b9133af47d5541a265c1161cdd2bcdc848216",
         "shards": [
-          "q21100001",
-          "q2110001"
+          "q0332",
+          "q211000010"
         ]
       },
       "id": "overture_buildings-da_nang-straddle-2",
@@ -465,17 +257,17 @@
     },
     {
       "bbox": [
-        108.09934219360352,
-        12.65070852279663,
-        108.13809219360351,
-        12.689458522796631
+        107.98815354368163,
+        12.590261068553467,
+        107.99738875368165,
+        12.599496278553467
       ],
       "dataset": "overture_buildings",
       "expected": {
-        "count": 10384,
-        "ids_sha256": "66e06da4366da2a4d69e487be64f41c20070bead378de4edb7f162ddfcd9548f",
+        "count": 995,
+        "ids_sha256": "6bb721073ac808f445aba2aa1fa95164d6e9736c213b6457bb8059a0d4bbb07e",
         "shards": [
-          "q0330"
+          "q032"
         ]
       },
       "id": "overture_buildings-buon_ma_thuot-single-1",
@@ -485,17 +277,17 @@
     },
     {
       "bbox": [
-        108.00184616088868,
-        12.76884111404419,
-        108.04059616088867,
-        12.80759111404419
+        108.00712583618164,
+        12.671778183746337,
+        108.03115083618164,
+        12.695803183746339
       ],
       "dataset": "overture_buildings",
       "expected": {
-        "count": 3861,
-        "ids_sha256": "c4c247b9c14151ec5a9df6c5dcb7518689572ad47c13205343ad75666593e277",
+        "count": 8327,
+        "ids_sha256": "639c121de875455f93ebcfbfe76b661b3f78e83687783216e2e1776667de8076",
         "shards": [
-          "q0330"
+          "q03300202"
         ]
       },
       "id": "overture_buildings-buon_ma_thuot-single-2",
@@ -505,18 +297,20 @@
     },
     {
       "bbox": [
-        107.98064025878907,
-        12.655633296966553,
-        108.01939025878906,
-        12.694383296966553
+        108.09366226196289,
+        12.593766212463379,
+        108.15616226196289,
+        12.656266212463379
       ],
       "dataset": "overture_buildings",
       "expected": {
-        "count": 8538,
-        "ids_sha256": "6357ccb5c0b429410a4dfa488df7876e32d99d8ada9f59c6b87bc0857f107003",
+        "count": 15872,
+        "ids_sha256": "021aa35bdc259385a5776c7292d5e1693cdcccf433901412e4be17de5169ac3f",
         "shards": [
-          "q032",
-          "q0330"
+          "q03300200",
+          "q03300201",
+          "q03300202",
+          "q03300203"
         ]
       },
       "id": "overture_buildings-buon_ma_thuot-multi-1",
@@ -526,22 +320,24 @@
     },
     {
       "bbox": [
-        107.99993133535385,
-        12.783714294338226,
-        108.00012207040787,
-        12.783905029392242
+        108.1063232421875,
+        12.593751907348633,
+        108.1688232421875,
+        12.656251907348633
       ],
       "dataset": "overture_buildings",
       "expected": {
-        "count": 2,
-        "ids_sha256": "a852cabc0d9e3f7e33735a07b6994f6fb564a76a354f9ada90a4eb7525fa2cd9",
+        "count": 11826,
+        "ids_sha256": "56d694e8fb872cdc4458f17d9012ae72e48dbfc8000bf15ffc6b8dce032ff9dd",
         "shards": [
-          "q032",
-          "q0330"
+          "q03300200",
+          "q03300201",
+          "q03300202",
+          "q03300203"
         ]
       },
-      "id": "overture_buildings-buon_ma_thuot-straddle-1",
-      "kind": "straddle",
+      "id": "overture_buildings-buon_ma_thuot-multi-2",
+      "kind": "multi",
       "region": "buon_ma_thuot",
       "zoom": 15.5
     },
@@ -558,7 +354,28 @@
         "ids_sha256": "2d61ce3887a97d00b5d58ba1584adfae38525232bb9a8be22c74c5323004e152",
         "shards": [
           "q032",
-          "q0330"
+          "q0330022"
+        ]
+      },
+      "id": "overture_buildings-buon_ma_thuot-straddle-1",
+      "kind": "straddle",
+      "region": "buon_ma_thuot",
+      "zoom": 15.5
+    },
+    {
+      "bbox": [
+        108.0390853880806,
+        12.62486553181839,
+        108.03929138193894,
+        12.625071525676727
+      ],
+      "dataset": "overture_buildings",
+      "expected": {
+        "count": 1,
+        "ids_sha256": "30dc28f8231b10ae0ce8a6dd0c80724b945d54b512cb097cbe023487872e3cb4",
+        "shards": [
+          "q03300200",
+          "q03300202"
         ]
       },
       "id": "overture_buildings-buon_ma_thuot-straddle-2",
@@ -568,17 +385,17 @@
     },
     {
       "bbox": [
-        105.79186996459961,
-        10.047495212554931,
-        105.8306199645996,
-        10.086245212554932
+        105.81439971923828,
+        9.872862339019775,
+        105.87689971923828,
+        9.935362339019775
       ],
       "dataset": "overture_buildings",
       "expected": {
-        "count": 15908,
-        "ids_sha256": "c2a8aa2c9aefcf0cda6bd4429ccf3d05c7d1ac67784f6f8bf5ec7e155178a5ca",
+        "count": 7623,
+        "ids_sha256": "2542d5563e2a32981bb19f4346199d334141ae0d59b86998cd98bd44debe24fc",
         "shards": [
-          "q0302111"
+          "q0300"
         ]
       },
       "id": "overture_buildings-mekong_can_tho-single-1",
@@ -588,42 +405,21 @@
     },
     {
       "bbox": [
-        105.686435546875,
-        10.02587875366211,
-        105.725185546875,
-        10.06462875366211
+        105.76495740966797,
+        10.04006097869873,
+        105.78898240966797,
+        10.064085978698731
       ],
       "dataset": "overture_buildings",
       "expected": {
-        "count": 14039,
-        "ids_sha256": "d510648dcf0916a780141493c85a79d5e538db4cc61dd6132d39aebab47b88fa",
+        "count": 15427,
+        "ids_sha256": "b224366f5f538fb988c5cee3738237e9c023ec2789e2f89ce3b47fbe5655a587",
         "shards": [
-          "q0302110"
+          "q0302111"
         ]
       },
       "id": "overture_buildings-mekong_can_tho-single-2",
       "kind": "single",
-      "region": "mekong_can_tho",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        105.805576171875,
-        9.980698909759521,
-        105.844326171875,
-        10.019448909759522
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 5917,
-        "ids_sha256": "7028701eb979522f6797d7539cc162824bc3e177be7645137fbcbc445e523d92",
-        "shards": [
-          "q0300",
-          "q0302111"
-        ]
-      },
-      "id": "overture_buildings-mekong_can_tho-multi-1",
-      "kind": "multi",
       "region": "mekong_can_tho",
       "zoom": 15.5
     },
@@ -641,6 +437,27 @@
         "shards": [
           "q0300",
           "q0302110"
+        ]
+      },
+      "id": "overture_buildings-mekong_can_tho-multi-1",
+      "kind": "multi",
+      "region": "mekong_can_tho",
+      "zoom": 15.5
+    },
+    {
+      "bbox": [
+        105.805576171875,
+        9.980698909759521,
+        105.844326171875,
+        10.019448909759522
+      ],
+      "dataset": "overture_buildings",
+      "expected": {
+        "count": 5917,
+        "ids_sha256": "7028701eb979522f6797d7539cc162824bc3e177be7645137fbcbc445e523d92",
+        "shards": [
+          "q0300",
+          "q0302111"
         ]
       },
       "id": "overture_buildings-mekong_can_tho-multi-2",
@@ -692,185 +509,17 @@
     },
     {
       "bbox": [
-        106.68780667602539,
-        10.715019295806885,
-        106.72144167602539,
-        10.748654295806885
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 18751,
-        "ids_sha256": "af8971ca4e1191c018015e7ee1598272e6862bedd29424360b15c08697cd813d",
-        "shards": [
-          "q0303030"
-        ]
-      },
-      "id": "overture_buildings-hcmc-single-1",
-      "kind": "single",
-      "region": "hcmc",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        106.7738520196289,
-        10.891209750494385,
-        106.79470571962891,
-        10.912063450494385
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 10617,
-        "ids_sha256": "0fc50830db278a572a5a267ae2cb5658687eb4ef0b823cfe5fe7e8b8933e9826",
-        "shards": [
-          "q03030332"
-        ]
-      },
-      "id": "overture_buildings-hcmc-single-2",
-      "kind": "single",
-      "region": "hcmc",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        106.70819345029297,
-        10.739755778631592,
-        106.72904715029297,
-        10.760609478631592
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 12629,
-        "ids_sha256": "75c80c39feec0fc594c3c65aa71a74de82f436a42480bb09c75290a17161b286",
-        "shards": [
-          "q0303030",
-          "q030303211"
-        ]
-      },
-      "id": "overture_buildings-hcmc-multi-1",
-      "kind": "multi",
-      "region": "hcmc",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        106.79546887695312,
-        10.858115265960693,
-        106.82910387695313,
-        10.891750265960694
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 10844,
-        "ids_sha256": "b7dcc3ceb559f55a1b8fec3c9ba4daedfd73d53933c06225763634cbe999b654",
-        "shards": [
-          "q03030330",
-          "q03030332"
-        ]
-      },
-      "id": "overture_buildings-hcmc-multi-2",
-      "kind": "multi",
-      "region": "hcmc",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        106.74981307970428,
-        10.74616813646698,
-        106.75007247937775,
-        10.746427536140441
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 1,
-        "ids_sha256": "789f57959ca88d15abd8dd3924552a384c27be5032e1c3af63520ee115abf3d0",
-        "shards": [
-          "q0303030",
-          "q0303031"
-        ]
-      },
-      "id": "overture_buildings-hcmc-straddle-1",
-      "kind": "straddle",
-      "region": "hcmc",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        106.64624261846018,
-        10.749849319357395,
-        106.64644384394217,
-        10.750050544839382
-      ],
-      "dataset": "overture_buildings",
-      "expected": {
-        "count": 2,
-        "ids_sha256": "7b120b1b1b44b28efc0c85102ab9c56c36c91a50fb2d9bd2ff15fd06c5ae7fd3",
-        "shards": [
-          "q0303030",
-          "q030303210"
-        ]
-      },
-      "id": "overture_buildings-hcmc-straddle-2",
-      "kind": "straddle",
-      "region": "hcmc",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        108.24998474028015,
-        15.999431609176636,
-        108.25184631440735,
-        16.001293183303833
+        105.6503238829957,
+        10.080916896759131,
+        105.6560497131957,
+        10.08664272695913
       ],
       "dataset": "overture_transport",
       "expected": {
-        "count": 23,
-        "ids_sha256": "d040caaf1c187ce64402ba5cddbdea6c48bba8ae7b8480e3b4f49eacf0b4c5da",
+        "count": 17,
+        "ids_sha256": "3ad768f353dc095a9887cac50328e313e438a9ff3887220f22674cb76925f974",
         "shards": [
-          "L",
-          "q0",
-          "q2"
-        ]
-      },
-      "id": "overture_transport-da_nang-straddle-1",
-      "kind": "straddle",
-      "region": "da_nang",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        108.24496459860993,
-        15.999679564430236,
-        108.24696350197601,
-        16.001678467796324
-      ],
-      "dataset": "overture_transport",
-      "expected": {
-        "count": 16,
-        "ids_sha256": "4332932d14fbc8b8f9cf5b3a6c6e7394edae7fbc153f2ec303bf60fcb86d80db",
-        "shards": [
-          "L",
-          "q0",
-          "q2"
-        ]
-      },
-      "id": "overture_transport-da_nang-straddle-2",
-      "kind": "straddle",
-      "region": "da_nang",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        105.83247415232472,
-        9.900052944896748,
-        105.83332022023387,
-        9.900899012805889
-      ],
-      "dataset": "overture_transport",
-      "expected": {
-        "count": 5,
-        "ids_sha256": "43ada0592bcbd726cca61afaec564b0451f5cbf35c107b5acbc4edeb3c152898",
-        "shards": [
-          "q0"
+          "q"
         ]
       },
       "id": "overture_transport-mekong_can_tho-single-1",
@@ -880,17 +529,17 @@
     },
     {
       "bbox": [
-        105.75054971384816,
-        9.899989048717549,
-        105.75139578175731,
-        9.90083511662669
+        105.64574250242187,
+        9.928527918071289,
+        105.65497771242188,
+        9.937763128071289
       ],
       "dataset": "overture_transport",
       "expected": {
-        "count": 5,
-        "ids_sha256": "4c0fb618bdfbe1557aec536221cc6116c14e53e30dcbafc0a72fa87d68e30452",
+        "count": 7,
+        "ids_sha256": "7d5c1d5d0c1bdeb43d1857cfc4d1485ac5a836c9117d7945b108047db4bde3e2",
         "shards": [
-          "q0"
+          "q"
         ]
       },
       "id": "overture_transport-mekong_can_tho-single-2",
@@ -900,57 +549,17 @@
     },
     {
       "bbox": [
-        105.79392713961718,
-        21.040703720427736,
-        105.8087034756172,
-        21.055480056427733
+        108.21371241403907,
+        16.055353840125488,
+        108.22479466603906,
+        16.06643609212549
       ],
       "dataset": "overture_places",
       "expected": {
-        "count": 3394,
-        "ids_sha256": "055728d17d8da7cd3648521aa663e371cc97b09ed9eaaec7a2a8a3f87c9ef02f",
+        "count": 4081,
+        "ids_sha256": "bcf3607fcdc4f93ee01f8adbbc8203498e87f28b8e1f639f8479979e4a4a7991",
         "shards": [
-          "q2"
-        ]
-      },
-      "id": "overture_places-hanoi-single-1",
-      "kind": "single",
-      "region": "hanoi",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        105.80872053561328,
-        21.034757561064943,
-        105.82349687161329,
-        21.04953389706494
-      ],
-      "dataset": "overture_places",
-      "expected": {
-        "count": 4369,
-        "ids_sha256": "28626719777653ed321569a894a3124fa9e8af902fb666078612387546c44d3c",
-        "shards": [
-          "q2"
-        ]
-      },
-      "id": "overture_places-hanoi-single-2",
-      "kind": "single",
-      "region": "hanoi",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        108.21817626953126,
-        15.922871971130371,
-        108.29317626953124,
-        15.99787197113037
-      ],
-      "dataset": "overture_places",
-      "expected": {
-        "count": 1854,
-        "ids_sha256": "858777bf0aae9f355f568a20f2b84300702ab70cb9acb00051fc1a278877b011",
-        "shards": [
-          "q0"
+          "q"
         ]
       },
       "id": "overture_places-da_nang-single-1",
@@ -960,17 +569,17 @@
     },
     {
       "bbox": [
-        108.2033211786875,
-        16.053879459632324,
-        108.2144034306875,
-        16.064961711632325
+        108.17879158183594,
+        16.059928476062012,
+        108.19666618183594,
+        16.07780307606201
       ],
       "dataset": "overture_places",
       "expected": {
-        "count": 2972,
-        "ids_sha256": "64025c3f0d9d16a5d95d128d76f3e70c87aeaa502621339eff79e2032cbeab96",
+        "count": 3186,
+        "ids_sha256": "27f2165623cad32f47c02d1f8f347743b5df0c84af6aa83ae5c4e9464c7b1440",
         "shards": [
-          "q2"
+          "q"
         ]
       },
       "id": "overture_places-da_nang-single-2",
@@ -990,7 +599,7 @@
         "count": 3473,
         "ids_sha256": "1148f9cb15224cbd0ef7f4dd1fed517680d5a27c728e395bcb2f75fa6ea90a99",
         "shards": [
-          "q0"
+          "q"
         ]
       },
       "id": "overture_places-buon_ma_thuot-single-1",
@@ -1010,7 +619,7 @@
         "count": 3361,
         "ids_sha256": "5167ca912cf42dfbdf9933d59f946566955e6c9768e0d10cc7b61c001c5e5914",
         "shards": [
-          "q0"
+          "q"
         ]
       },
       "id": "overture_places-buon_ma_thuot-single-2",
@@ -1020,17 +629,17 @@
     },
     {
       "bbox": [
-        105.77177032470703,
-        9.990965690612793,
-        105.81052032470703,
-        10.029715690612793
+        105.75858160791016,
+        10.035706966491698,
+        105.77347710791015,
+        10.0506024664917
       ],
       "dataset": "overture_places",
       "expected": {
-        "count": 3305,
-        "ids_sha256": "8cf1654abfac7e8e6602f21ba906f500fcfc44d99a2817e484bf455d28232258",
+        "count": 2225,
+        "ids_sha256": "64f296ac87618b69b2b0cd7bf71451f08d55dbe2cba036a8d44ac72947a825e2",
         "shards": [
-          "q0"
+          "q"
         ]
       },
       "id": "overture_places-mekong_can_tho-single-1",
@@ -1040,17 +649,17 @@
     },
     {
       "bbox": [
-        105.7021713256836,
-        9.923248291015625,
-        105.7646713256836,
-        9.985748291015625
+        105.76788183984375,
+        10.027825325103759,
+        105.78277733984375,
+        10.04272082510376
       ],
       "dataset": "overture_places",
       "expected": {
-        "count": 440,
-        "ids_sha256": "8104d37dc629506ef8cf39d35d03a9d1eee36db29ef490793aa230c6cae5a598",
+        "count": 3618,
+        "ids_sha256": "3f9de4b55bef8a93d0b8ec4bfb808cfd6995e7234cbffd11a24b8cd9d6b3f6a2",
         "shards": [
-          "q0"
+          "q"
         ]
       },
       "id": "overture_places-mekong_can_tho-single-2",
@@ -1060,95 +669,35 @@
     },
     {
       "bbox": [
-        106.72362008603515,
-        10.7824837258667,
-        106.74447378603516,
-        10.8033374258667
-      ],
-      "dataset": "overture_places",
-      "expected": {
-        "count": 4743,
-        "ids_sha256": "e407d08b55bc5ce6d4b9f854a16c177fd9838e2a31213bd3cf0d13eef3657ef7",
-        "shards": [
-          "q0"
-        ]
-      },
-      "id": "overture_places-hcmc-single-1",
-      "kind": "single",
-      "region": "hcmc",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        106.63838693839125,
-        10.788370344458144,
-        106.64640310067125,
-        10.796386506738145
-      ],
-      "dataset": "overture_places",
-      "expected": {
-        "count": 2374,
-        "ids_sha256": "be580e4857aeaac50b420700452fb3234ebf35e40e08f7db6359050567d7c3a0",
-        "shards": [
-          "q0"
-        ]
-      },
-      "id": "overture_places-hcmc-single-2",
-      "kind": "single",
-      "region": "hcmc",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        105.72384567260742,
-        21.069071006774905,
-        105.82384567260742,
-        21.1690710067749
+        108.11073742675781,
+        16.166687591552733,
+        108.15723742675782,
+        16.213187591552735
       ],
       "dataset": "overture_landuse",
       "expected": {
-        "count": 501,
-        "ids_sha256": "011a242b220ecea959ffb0a657cfcbff13572e392267d9bfceeb2beb7294b4e0",
+        "count": 2,
+        "ids_sha256": "9c20f901ab37bde6f89bcf0cbd9c9837a610a69c4cce2095f7f6c58eaf0bc624",
         "shards": [
           "q"
         ]
       },
-      "id": "overture_landuse-hanoi-single-1",
+      "id": "overture_landuse-da_nang-single-1",
       "kind": "single",
-      "region": "hanoi",
+      "region": "da_nang",
       "zoom": 15.5
     },
     {
       "bbox": [
-        105.72997589111328,
-        20.92142791748047,
-        105.82997589111328,
-        21.021427917480466
+        107.94517517089844,
+        12.60045337677002,
+        108.00767517089844,
+        12.66295337677002
       ],
       "dataset": "overture_landuse",
       "expected": {
-        "count": 1943,
-        "ids_sha256": "c9db1e318b8c12f1c50fde9da113db57096b6d430b9048969ab2d6c0010db053",
-        "shards": [
-          "q"
-        ]
-      },
-      "id": "overture_landuse-hanoi-single-2",
-      "kind": "single",
-      "region": "hanoi",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        107.97738501367188,
-        12.621718853088378,
-        107.99228051367187,
-        12.63661435308838
-      ],
-      "dataset": "overture_landuse",
-      "expected": {
-        "count": 4,
-        "ids_sha256": "1a731f91e143bb65f778a1d890dc9f572827e56af345d37151ff2810acaec52f",
+        "count": 14,
+        "ids_sha256": "2025c686521cbbc27d5a5e28ed19470d984fbf2c0fec8989391cb96ab3ff4878",
         "shards": [
           "q"
         ]
@@ -1160,15 +709,15 @@
     },
     {
       "bbox": [
-        107.94723508911133,
-        12.612847309875487,
-        107.97126008911133,
-        12.63687230987549
+        107.98493192749024,
+        12.619235020446776,
+        108.00895692749023,
+        12.643260020446778
       ],
       "dataset": "overture_landuse",
       "expected": {
-        "count": 4,
-        "ids_sha256": "e1a75c9fb2c546efe177c676a03c012f7f3ac858d096754756df568d809a683d",
+        "count": 9,
+        "ids_sha256": "2bdad4d1f25a9cb36f3d01a7f5e79288978b9bbfb751ec8ee77cad849305c6e8",
         "shards": [
           "q"
         ]
@@ -1216,46 +765,6 @@
       "id": "overture_landuse-mekong_can_tho-single-2",
       "kind": "single",
       "region": "mekong_can_tho",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        106.64996795654297,
-        10.731314945220946,
-        106.73746795654297,
-        10.818814945220948
-      ],
-      "dataset": "overture_landuse",
-      "expected": {
-        "count": 2358,
-        "ids_sha256": "a2df80c670f4dbb1f6bdbf010bfff95eec0e38da55d88cc4720b364dfe770f07",
-        "shards": [
-          "q"
-        ]
-      },
-      "id": "overture_landuse-hcmc-single-1",
-      "kind": "single",
-      "region": "hcmc",
-      "zoom": 15.5
-    },
-    {
-      "bbox": [
-        106.65607147216797,
-        10.689248371124267,
-        106.74357147216797,
-        10.776748371124269
-      ],
-      "dataset": "overture_landuse",
-      "expected": {
-        "count": 1930,
-        "ids_sha256": "a9f16468378f086741f8a677f11e1355d051afae53dacac88e4dead85d0d5b46",
-        "shards": [
-          "q"
-        ]
-      },
-      "id": "overture_landuse-hcmc-single-2",
-      "kind": "single",
-      "region": "hcmc",
       "zoom": 15.5
     }
   ]

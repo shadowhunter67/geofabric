@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "overture_release": "2026-09-23.1",
+  "note": "The published pilot: three windows small enough for the data host's default limits. These are pilot windows, not coverage claims.",
+  "coverage_name": "Pilot regions: Da Nang, Buon Ma Thuot, Can Tho (Mekong Delta)",
+  "regions": {
+    "da_nang": [108.05, 15.95, 108.35, 16.2],
+    "buon_ma_thuot": [107.95, 12.55, 108.15, 12.8],
+    "mekong_can_tho": [105.65, 9.9, 105.9, 10.15]
+  }
+}

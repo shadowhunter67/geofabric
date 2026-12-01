@@ -14,7 +14,6 @@ import duckdb
 import quadtree_partition as quadtree
 
 
-REGIONS = ("hanoi", "da_nang", "buon_ma_thuot", "mekong_can_tho", "hcmc")
 DATASETS = {
     "overture_buildings": "buildings",
     "overture_transport": "roads",
@@ -265,6 +264,7 @@ def generate_oracle(
     region_document = _read_json(regions_path)
     region_boxes = region_document["regions"]
     release = region_document["overture_release"]
+    regions = tuple(region_boxes)  # the regions file decides which pilot this is
     limits = dict(DEFAULT_MAX_COUNTS if max_counts is None else max_counts)
     manifests = {
         dataset: _read_json(build / dataset / "partitions.json") for dataset in DATASETS
@@ -279,10 +279,10 @@ def generate_oracle(
     connection = duckdb.connect()
     try:
         for dataset, theme in DATASETS.items():
-            all_paths = [raw / theme / f"{region}.parquet" for region in REGIONS]
+            all_paths = [raw / theme / f"{region}.parquet" for region in regions]
             relation = _raw_relation(all_paths, dedupe=dataset == "overture_transport")
             partitions = manifests[dataset]["partitions"]
-            for region in REGIONS:
+            for region in regions:
                 region_relation = _raw_relation(
                     [raw / theme / f"{region}.parquet"], dedupe=False
                 )
@@ -348,7 +348,7 @@ def generate_oracle(
                     building_parts, region_boxes[region]
                 ),
             }
-            for region in REGIONS
+            for region in regions
         },
     }
     _write_json(out / "oracle.json", oracle)

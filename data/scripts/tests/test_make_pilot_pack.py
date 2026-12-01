@@ -118,6 +118,7 @@ class MakePilotPackTests(unittest.TestCase):
             "built_at": None,
             "overwrite": False,
             "no_rust": False,
+            "bundle_manifests": False,
         }
         values.update(changes)
         return argparse.Namespace(**values)
@@ -176,6 +177,16 @@ class MakePilotPackTests(unittest.TestCase):
         self.run_pack()
         catalog = json.loads((self.out / "catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["start_view"], {"kind": "vietnam"})
+
+    def test_bundled_manifests_travel_with_the_pack(self):
+        commit = "a" * 40
+        pack = self.run_pack(mode="published", base_url=f"https://cdn.example.test/repository@{commit}/", commit=commit, bundle_manifests=True)
+        for dataset, registration in pack["datasets"].items():
+            self.assertEqual(registration["manifest_url"], f"demo/partitions/{dataset}.json")
+            bundled = self.out / "partitions" / f"{dataset}.json"
+            self.assertEqual(hashlib.sha256(bundled.read_bytes()).hexdigest(), registration["sha256"])
+            urls = [p["url"] for p in json.loads(bundled.read_text(encoding="utf-8"))["partitions"]]
+            self.assertTrue(all(commit in url for url in urls))
 
     def test_mode_validation(self):
         for url in ("https://example.test/pilot/", "http://127.0.0.1/pilot/"):

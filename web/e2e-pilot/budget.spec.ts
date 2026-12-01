@@ -60,7 +60,7 @@ test("startup, first city view, repeat view, and the country view", async ({ pag
   await page.screenshot({ path: "test-results/pilot-startup.png" });
   expect(startup.by_dataset.overture_buildings?.file_list.filter((f) => f.endsWith(".parquet.zip")) ?? [], "the opening view opens no building shard").toEqual([]);
 
-  const views: [string, [number, number], number][] = [["hanoi", [105.85, 21.028], 15.5], ["da_nang", [108.22, 16.065], 15.5]];
+  const views: [string, [number, number], number][] = [["da_nang", [108.22, 16.065], 15.5], ["can_tho", [105.783, 10.035], 15.5]];
   for (const [name, center, zoom] of views) {
     await reset(page);
     await look(page, center, zoom);
@@ -74,9 +74,9 @@ test("startup, first city view, repeat view, and the country view", async ({ pag
   }
 
   await reset(page);
-  await look(page, [105.85, 21.028], 15.5);
+  await look(page, views[0][1], 15.5);
   const again = await stats(page);
-  report.hanoi_repeat = { ...again, view: await snapshot(page) };
+  report.first_city_repeat = { ...again, view: await snapshot(page) };
 
   await reset(page);
   await look(page, [106.5, 16.0], 5);

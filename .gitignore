@@ -88,3 +88,9 @@ data/pilot/stage/
 
 # generated local pilot pack (make_pilot_pack.py)
 data/public-demo-pilot/
+
+# published pilot: inputs and build output (regions.json is tracked)
+data/pilot/public/raw/
+data/pilot/public/build/
+data/pilot/public/stage/
+data/pilot/public/pack-local/

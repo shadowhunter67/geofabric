@@ -102,7 +102,7 @@ test("truncation is partial and selects the nearest 24 shards", async () => {
 });
 
 test("the whole-file byte budget gates a view that a range host allows", async () => {
-  const large = manifest("hcmc-large", 106.68, 10.76, 4, 40_000_000);
+  const large = manifest("hcmc-large", 106.68, 10.76, 8, 19_000_000);
   const q = req("large", large.bbox);
   const blocked = await handle("POST", "/api/query", q, deps([source("large", large.dataset)], { [large.dataset]: large }, false), newState());
   assert.equal(blocked.status, 422);

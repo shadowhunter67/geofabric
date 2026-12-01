@@ -16,7 +16,7 @@ from make_public_demo import GEOMETRY_NAMES, column_type
 
 
 ROOT = Path(__file__).resolve().parents[2]
-MAX_SHARD_BYTES = 50_000_000
+MAX_SHARD_BYTES = 20_000_000  # jsDelivr's default single-file limit for GitHub (ADR-017)
 OVERVIEW_TOLERANCE_DEG = 0.004  # about 400 m: under a pixel below zoom 8
 CELL_ID = re.compile(r"^[qL][0-3]{0,13}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -268,7 +268,7 @@ def describe_dataset(dataset: str, manifest: dict, files: list[Path], ir_source_
     }
 
 
-def catalog_entry(dataset: str, old: dict, manifest: dict, version: str, coverage_bbox: list[float]) -> dict:
+def catalog_entry(dataset: str, old: dict, manifest: dict, version: str, coverage_bbox: list[float], coverage_name: str = COVERAGE_NAME) -> dict:
     note = "The pilot data are spatially partitioned shards of the Overture release."
     old_notes = old.get("notes") or ""
     return {
@@ -277,7 +277,7 @@ def catalog_entry(dataset: str, old: dict, manifest: dict, version: str, coverag
         "group": old["group"],
         "provider": old["provider"],
         "license": old["license"],
-        "coverage": {"name": COVERAGE_NAME, "bbox": coverage_bbox},
+        "coverage": {"name": coverage_name, "bbox": coverage_bbox},
         "crs": old["crs"],
         "geometry_type": old["geometry_type"],
         "format_normalized": old["format_normalized"],
@@ -386,7 +386,7 @@ def make_pack(args: argparse.Namespace, ir_source_fn=None) -> dict:
     catalog_datasets = []
     for dataset, (manifest, _) in sorted(source_inputs.items()):
         old = json.loads((args.repo / "data/manifests" / f"{OLD_MANIFESTS[dataset]}.json").read_text(encoding="utf-8"))
-        catalog_datasets.append(catalog_entry(dataset, old, manifest, version, coverage_bbox))
+        catalog_datasets.append(catalog_entry(dataset, old, manifest, version, coverage_bbox, regions.get("coverage_name", COVERAGE_NAME)))
     write_json(
         args.out / "catalog.json",
         {"datasets": catalog_datasets, "attributions": existing_catalog["attributions"], "errors": [], "start_view": {"kind": "vietnam"}},
@@ -397,8 +397,15 @@ def make_pack(args: argparse.Namespace, ir_source_fn=None) -> dict:
     for manifest in sorted(staged_manifests, key=lambda value: value["dataset"]):
         dataset = manifest["dataset"]
         path = args.stage / version / dataset / "partitions.json"
+        manifest_url = f"{base_url}{version}/{dataset}/partitions.json"
+        if args.bundle_manifests:
+            # the manifests travel with the app: they name commit-pinned data URLs, so they cannot live in that same commit
+            bundled = args.out / "partitions" / f"{dataset}.json"
+            bundled.parent.mkdir(parents=True, exist_ok=True)
+            bundled.write_bytes(path.read_bytes())
+            manifest_url = f"demo/partitions/{dataset}.json"
         datasets[dataset] = {
-            "manifest_url": f"{base_url}{version}/{dataset}/partitions.json",
+            "manifest_url": manifest_url,
             "sha256": sha256(path),
             "bytes": path.stat().st_size,
             "rows": manifest["rows"],
@@ -457,6 +464,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--built-at")
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--no-rust", action="store_true")
+    parser.add_argument("--bundle-manifests", action="store_true", help="write the partition manifests next to the pack and point it at them")
     return parser
 
 

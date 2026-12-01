@@ -7,7 +7,7 @@
     "range_requests": 0,
     "whole_file_gets": 2,
     "head_requests": 0,
-    "bytes_sent": 235061,
+    "bytes_sent": 224807,
     "by_dataset": {
       "overview": {
         "requests": 1,
@@ -23,7 +23,7 @@
         "requests": 1,
         "range_requests": 0,
         "whole_file_gets": 1,
-        "bytes_sent": 20761,
+        "bytes_sent": 10507,
         "files": 1,
         "file_list": [
           "/v2/overture_buildings/partitions.json"
@@ -39,59 +39,30 @@
       "context": {}
     }
   },
-  "hanoi_first": {
-    "requests": 20,
-    "by_status": {
-      "206": 20
-    },
-    "range_requests": 20,
-    "whole_file_gets": 0,
-    "head_requests": 2,
-    "bytes_sent": 3127583,
-    "by_dataset": {
-      "overture_buildings": {
-        "requests": 20,
-        "range_requests": 20,
-        "whole_file_gets": 0,
-        "bytes_sent": 3127583,
-        "files": 1,
-        "file_list": [
-          "/v2/overture_buildings/q212031101.parquet.zip"
-        ]
-      }
-    },
-    "view": {
-      "status": "3,046 results · 184 ms · duckdb-wasm",
-      "source": "overture_buildings",
-      "rows": 3046,
-      "coverage": "complete",
-      "zoom": 15.5,
-      "context": {}
-    }
-  },
   "da_nang_first": {
-    "requests": 34,
+    "requests": 30,
     "by_status": {
-      "206": 34
+      "206": 30
     },
-    "range_requests": 34,
+    "range_requests": 30,
     "whole_file_gets": 0,
-    "head_requests": 2,
-    "bytes_sent": 5066029,
+    "head_requests": 4,
+    "bytes_sent": 6007971,
     "by_dataset": {
       "overture_buildings": {
-        "requests": 34,
-        "range_requests": 34,
+        "requests": 30,
+        "range_requests": 30,
         "whole_file_gets": 0,
-        "bytes_sent": 5066029,
-        "files": 1,
+        "bytes_sent": 6007971,
+        "files": 2,
         "file_list": [
-          "/v2/overture_buildings/q21100001.parquet.zip"
+          "/v2/overture_buildings/q211000011.parquet.zip",
+          "/v2/overture_buildings/q211000013.parquet.zip"
         ]
       }
     },
     "view": {
-      "status": "4,779 results · 257 ms · duckdb-wasm",
+      "status": "4,779 results · 232 ms · duckdb-wasm",
       "source": "overture_buildings",
       "rows": 4779,
       "coverage": "complete",
@@ -99,31 +70,62 @@
       "context": {}
     }
   },
-  "hanoi_repeat": {
-    "requests": 20,
+  "can_tho_first": {
+    "requests": 26,
     "by_status": {
-      "206": 20
+      "206": 26
     },
-    "range_requests": 20,
+    "range_requests": 26,
     "whole_file_gets": 0,
     "head_requests": 2,
-    "bytes_sent": 3127583,
+    "bytes_sent": 3883418,
     "by_dataset": {
       "overture_buildings": {
-        "requests": 20,
-        "range_requests": 20,
+        "requests": 26,
+        "range_requests": 26,
         "whole_file_gets": 0,
-        "bytes_sent": 3127583,
+        "bytes_sent": 3883418,
         "files": 1,
         "file_list": [
-          "/v2/overture_buildings/q212031101.parquet.zip"
+          "/v2/overture_buildings/q0302111.parquet.zip"
         ]
       }
     },
     "view": {
-      "status": "3,046 results · 141 ms · duckdb-wasm",
+      "status": "3,714 results · 139 ms · duckdb-wasm",
       "source": "overture_buildings",
-      "rows": 3046,
+      "rows": 3714,
+      "coverage": "complete",
+      "zoom": 15.5,
+      "context": {}
+    }
+  },
+  "first_city_repeat": {
+    "requests": 30,
+    "by_status": {
+      "206": 30
+    },
+    "range_requests": 30,
+    "whole_file_gets": 0,
+    "head_requests": 4,
+    "bytes_sent": 6007971,
+    "by_dataset": {
+      "overture_buildings": {
+        "requests": 30,
+        "range_requests": 30,
+        "whole_file_gets": 0,
+        "bytes_sent": 6007971,
+        "files": 2,
+        "file_list": [
+          "/v2/overture_buildings/q211000011.parquet.zip",
+          "/v2/overture_buildings/q211000013.parquet.zip"
+        ]
+      }
+    },
+    "view": {
+      "status": "4,779 results · 141 ms · duckdb-wasm",
+      "source": "overture_buildings",
+      "rows": 4779,
       "coverage": "complete",
       "zoom": 15.5,
       "context": {}
@@ -140,7 +142,7 @@
     "view": {
       "status": "Zoom in to load detailed data",
       "source": "overture_buildings",
-      "rows": 3046,
+      "rows": 4779,
       "coverage": "complete",
       "zoom": 5,
       "context": {}
