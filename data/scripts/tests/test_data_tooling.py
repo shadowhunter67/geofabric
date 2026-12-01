@@ -81,7 +81,7 @@ class ManifestAndBootstrapTest(unittest.TestCase):
     def test_committed_manifests_are_sealed_and_pinned(self) -> None:
         """Committed manifests remain complete provenance records."""
 
-        manifests = sorted((manifest.ROOT / "data" / "manifests").glob("*.json"))
+        manifests = geo_data.manifest_paths()
         self.assertTrue(manifests)
         for path in manifests:
             with self.subTest(path=path.name):
