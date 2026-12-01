@@ -85,3 +85,6 @@ benchmarks/results/postgis-cost/raw/
 /REPORT-*.md
 
 data/pilot/stage/
+
+# generated local pilot pack (make_pilot_pack.py)
+data/public-demo-pilot/

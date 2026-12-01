@@ -43,3 +43,18 @@ Uniform grids cannot be balanced: the same cell is 0 MB in the sea and 100+ MB i
 * Pilot first (Hanoi, Ho Chi Minh City, Da Nang, Buon Ma Thuot, a Mekong Delta area), then national generation.
 * The national feature counts and sizes per dataset are unknown until a metadata-only count against the Overture release is run.
 * The existing admin file has only four land-province polygons; national administrative coverage must be re-extracted before it can be claimed.
+
+## Pilot end-to-end evidence (2026-12-01)
+
+Static bundle, pilot pack (5 datasets, 45 shards, 484.54 MB), local Range server, system Chrome, one machine. Specs: `web/e2e-pilot/` (`web/playwright.pilot.config.ts`); raw numbers in `data/quality/pilot_v2/`.
+
+| item | result |
+|---|---|
+| viewport lookup | 51/51 oracle windows: selected shards, row count and id hash equal the unpartitioned oracle (21 windows span several shards, up to 3); no unselected shard fetched |
+| zoom gate | country-scale buildings view refused (`zoom_in_required`), no shard opened; a window outside the pilot is `empty` |
+| startup data | 20.8 KB (one partition manifest), no shard |
+| first city view (buildings, zoom 15.5) | Hanoi 7.05 MB of an 8.8 MB shard; Da Nang 12.5 MB of a 20.8 MB shard (range reads) |
+| repeat view | `no-store`: downloaded again (7.05 MB); `immutable`: 0 bytes |
+| query time in the oracle run | median 182 ms, P90 394 ms, max 1.7 s (loopback network, so not a WAN figure) |
+
+Open before this ADR can be Accepted: hosting (a published, commit-pinned host has not been exercised), national size, national admin coverage, a country view that shows a data layer (the opening view draws none), and read efficiency of the first view (row groups of 26,624 rows make a neighbourhood window read most of a shard).

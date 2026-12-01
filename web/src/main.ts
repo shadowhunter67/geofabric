@@ -106,6 +106,8 @@ const S = {
   tab: "query",
   selected: null as GeoJSON.Feature | null,
   liveRequery: false,
+  /** The last run of the active layer was refused with "zoom in": the next camera move runs it again, live re-query or not. */
+  zoomGated: false,
   limit: 20000,
   kind: "features",
   filter: { column: "", op: "eq", value: "" },
@@ -428,7 +430,7 @@ let moveTimer: number | undefined;
 map.on("moveend", () => {
   window.clearTimeout(moveTimer);
   moveTimer = window.setTimeout(() => {
-    if (S.liveRequery && S.cur) void run();
+    if ((S.liveRequery || S.zoomGated) && S.cur) void run();
     void refreshContext();
   }, 250);
 });
@@ -574,7 +576,7 @@ async function run() {
   }
   placement.ensureFreshProbe();
   const runHandle = latestRun.start();
-  S.busy = true; setRunDisabled(true); setStatus("status.running");
+  S.busy = true; S.zoomGated = false; setRunDisabled(true); setStatus("status.running");
   try {
     const req = currentRequest();
     S.lastLimit = req.limit;
@@ -586,6 +588,7 @@ async function run() {
   } catch (e) {
     if (!runHandle.isCurrent() || isAbortError(e)) return;
     if (String(e).includes("zoom_in_required")) {
+      S.zoomGated = true;
       setStatus("status.zoom_in");
       log(String(e));
       return;

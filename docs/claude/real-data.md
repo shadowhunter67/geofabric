@@ -19,3 +19,11 @@ Report: `REPORT-GEOFABRIC-REAL-DATA-INTEGRATION.md`. Licences: `docs/DATA-LICENS
 - Gateway runs 2 queries at once and answers 429 `busy`; the UI retries and refreshes layers single-flight.
 - Codex (gpt-5.6-terra via `codex exec -s read-only`, delivery mode): its sandbox cannot write files on this machine; it returns FILE/EDIT blocks, applied by a script (scratchpad `apply_delivery.py`, not in the repo). Its shell mangles non-ASCII (so Vietnamese strings and diacritics are written by Claude), and it truncates long answers (check that every promised file arrived; unit tests and some wiring edits were missing twice). Verify its test expectations by hand: three fixture expectations were wrong.
 - npm: `geotiff@3.0.5` added to web/ (COG reading in the browser, range requests). Install note per the "document installs" rule.
+
+## Pilot Việt Nam đầu-cuối (2026-12-01)
+
+- Chạy: `npm run lowering` → `vite build --mode static --base /geofabric/ --outDir dist-pilot` → `GF_OUT=dist-pilot GF_DEMO_DIR=data/public-demo-pilot node scripts/copy-demo.mjs` → `npx playwright test -c playwright.pilot.config.ts` (cần `data/pilot/stage`, không chạy trong CI; cổng 8890 cố định).
+- Gói pilot cục bộ có thể CŨ hơn script: `catalog.json` thiếu `start_view` làm bản đồ mở ở TP.HCM. Sinh lại bằng `make_pilot_pack.py` (đặt `CARGO_TARGET_DIR=C:/gf-target`).
+- Mở ở toàn quốc thì lần chạy đầu bị chặn zoom; `S.zoomGated` khiến lần di chuyển bản đồ kế tiếp tự chạy lại (kể cả khi tắt live re-query).
+- Đo cache: `page.route` của Playwright TẮT HTTP cache; chặn basemap bằng `--host-resolver-rules`.
+- Bằng chứng: ADR-017 mục "Pilot end-to-end evidence".
