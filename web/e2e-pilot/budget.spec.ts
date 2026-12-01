@@ -42,7 +42,7 @@ test.use({ launchOptions: { args: ["--host-resolver-rules=MAP tiles.openfreemap.
 test.afterAll(() => {
   const out = new URL("../../data/quality/pilot_v2/", import.meta.url);
   mkdirSync(out, { recursive: true });
-  writeFileSync(new URL(process.env.GF_CACHE === "immutable" ? "budget-immutable.json" : "budget.json", out), JSON.stringify(report, null, 2) + "\n");
+  writeFileSync(new URL(`budget${process.env.GF_CACHE === "immutable" ? "-immutable" : ""}${process.env.GF_TAG ? `-${process.env.GF_TAG}` : ""}.json`, out), JSON.stringify(report, null, 2) + "\n");
 });
 
 test("startup, first city view, repeat view, and the country view", async ({ page }) => {
@@ -53,6 +53,10 @@ test("startup, first city view, repeat view, and the country view", async ({ pag
   await settled(page);
   const startup = await stats(page);
   report.startup = { ...startup, view: await snapshot(page) };
+  // the country view draws the province outlines and credits them
+  await expect.poll(() => page.evaluate(() => (window as any).__gf.map.queryRenderedFeatures({ layers: ["overview-fill"] }).length)).toBeGreaterThanOrEqual(34);
+  await expect(page.locator(".map-attribution")).toContainText("Overture");
+  expect(startup.by_dataset.overview?.bytes_sent ?? 0, "the outlines are a small file").toBeLessThan(1_500_000);
   await page.screenshot({ path: "test-results/pilot-startup.png" });
   expect(startup.by_dataset.overture_buildings?.file_list.filter((f) => f.endsWith(".parquet.zip")) ?? [], "the opening view opens no building shard").toEqual([]);
 
@@ -60,19 +64,17 @@ test("startup, first city view, repeat view, and the country view", async ({ pag
   for (const [name, center, zoom] of views) {
     await reset(page);
     await look(page, center, zoom);
-    // the first city loads by itself (below); after that live re-query is off by default, so the next look is an explicit run
-    if (name !== views[0][0]) { await page.locator("#run").click(); await settled(page); }
     const first = await stats(page);
     report[`${name}_first`] = { ...first, view: await snapshot(page) };
     await page.screenshot({ path: `test-results/pilot-${name}.png` });
-    // opening on the whole country gates the first run; zooming in must load the layer without a click on "Run"
-    expect((await snapshot(page)).rows ?? 0, `buildings appear after zooming into ${name}`).toBeGreaterThan(0);
+    // no click on "Run": the first city follows a gated country view, the second leaves the view that was asked for
+    const shown = await snapshot(page);
+    expect(shown.rows ?? 0, `buildings appear after moving to ${name}`).toBeGreaterThan(0);
+    expect(first.by_dataset.overture_buildings?.bytes_sent ?? 0, `${name} was really queried`).toBeGreaterThan(100_000);
   }
 
   await reset(page);
   await look(page, [105.85, 21.028], 15.5);
-  await page.locator("#run").click();
-  await settled(page);
   const again = await stats(page);
   report.hanoi_repeat = { ...again, view: await snapshot(page) };
 

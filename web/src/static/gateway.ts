@@ -32,6 +32,8 @@ export interface DataManifest {
   /** Host kind is "local" for a loopback Range-capable data server. */
   host: { kind: string; base_url: string; range: boolean; commit?: string } | null;
   files: Record<string, { file: string; path: string; url?: string; bytes: number; sha256: string }>;
+  /** Render-only province outlines (see make_pilot_pack.py). */
+  overview?: { url: string; dataset: string; max_zoom: number };
   /** Logical dataset id -> immutable partition manifest. */
   datasets?: Record<string, { manifest_url: string; sha256?: string; bytes?: number; rows?: number; partitions?: number; bbox?: [number, number, number, number]; min_zoom?: number }>;
 }
@@ -389,7 +391,9 @@ export async function installStaticGateway(baseUrl: string): Promise<void> {
   }
   // dynamic: the loader imports the wasm asset through Vite (`?url`), which node tests cannot resolve
   const { ensureLowering } = await import("../engine/lowering-loader.ts");
-  const deps: GatewayDeps = { pack: { sources: sources.sources, catalog, manifest }, fileUrl, ready: ensureLowering, partitions };
+  const overview = manifest.overview;
+  const shown = overview ? { ...(catalog as object), overview: { url: new URL(overview.url, origin).href, dataset: overview.dataset, max_zoom: overview.max_zoom } } : catalog;
+  const deps: GatewayDeps = { pack: { sources: sources.sources, catalog: shown, manifest }, fileUrl, ready: ensureLowering, partitions };
   const st = newState();
   window.fetch = (async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const raw = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;

@@ -1,14 +1,24 @@
 {
   "startup": {
-    "requests": 1,
+    "requests": 2,
     "by_status": {
-      "200": 1
+      "200": 2
     },
     "range_requests": 0,
-    "whole_file_gets": 1,
+    "whole_file_gets": 2,
     "head_requests": 0,
-    "bytes_sent": 20761,
+    "bytes_sent": 235061,
     "by_dataset": {
+      "overview": {
+        "requests": 1,
+        "range_requests": 0,
+        "whole_file_gets": 1,
+        "bytes_sent": 214300,
+        "files": 1,
+        "file_list": [
+          "/v2/overview/provinces.geojson"
+        ]
+      },
       "overture_buildings": {
         "requests": 1,
         "range_requests": 0,
@@ -30,20 +40,20 @@
     }
   },
   "hanoi_first": {
-    "requests": 23,
+    "requests": 24,
     "by_status": {
-      "206": 23
+      "206": 24
     },
-    "range_requests": 23,
+    "range_requests": 24,
     "whole_file_gets": 0,
     "head_requests": 2,
-    "bytes_sent": 6687388,
+    "bytes_sent": 2997751,
     "by_dataset": {
       "overture_buildings": {
-        "requests": 23,
-        "range_requests": 23,
+        "requests": 24,
+        "range_requests": 24,
         "whole_file_gets": 0,
-        "bytes_sent": 6687388,
+        "bytes_sent": 2997751,
         "files": 1,
         "file_list": [
           "/v2/overture_buildings/q212031101.parquet.zip"
@@ -51,7 +61,7 @@
       }
     },
     "view": {
-      "status": "3,046 results · 152 ms · duckdb-wasm",
+      "status": "3,046 results · 116 ms · duckdb-wasm",
       "source": "overture_buildings",
       "rows": 3046,
       "coverage": "complete",
@@ -60,20 +70,20 @@
     }
   },
   "da_nang_first": {
-    "requests": 24,
+    "requests": 42,
     "by_status": {
-      "206": 24
+      "206": 42
     },
-    "range_requests": 24,
+    "range_requests": 42,
     "whole_file_gets": 0,
     "head_requests": 2,
-    "bytes_sent": 11957463,
+    "bytes_sent": 4810747,
     "by_dataset": {
       "overture_buildings": {
-        "requests": 24,
-        "range_requests": 24,
+        "requests": 42,
+        "range_requests": 42,
         "whole_file_gets": 0,
-        "bytes_sent": 11957463,
+        "bytes_sent": 4810747,
         "files": 1,
         "file_list": [
           "/v2/overture_buildings/q21100001.parquet.zip"
@@ -81,7 +91,7 @@
       }
     },
     "view": {
-      "status": "4,779 results · 219 ms · duckdb-wasm",
+      "status": "4,779 results · 256 ms · duckdb-wasm",
       "source": "overture_buildings",
       "rows": 4779,
       "coverage": "complete",
@@ -90,20 +100,20 @@
     }
   },
   "hanoi_repeat": {
-    "requests": 2,
+    "requests": 3,
     "by_status": {
-      "206": 2
+      "206": 3
     },
-    "range_requests": 2,
+    "range_requests": 3,
     "whole_file_gets": 0,
     "head_requests": 2,
-    "bytes_sent": 0,
+    "bytes_sent": 8,
     "by_dataset": {
       "overture_buildings": {
-        "requests": 2,
-        "range_requests": 2,
+        "requests": 3,
+        "range_requests": 3,
         "whole_file_gets": 0,
-        "bytes_sent": 0,
+        "bytes_sent": 8,
         "files": 1,
         "file_list": [
           "/v2/overture_buildings/q212031101.parquet.zip"
@@ -111,7 +121,7 @@
       }
     },
     "view": {
-      "status": "3,046 results · 120 ms · duckdb-wasm",
+      "status": "3,046 results · 101 ms · duckdb-wasm",
       "source": "overture_buildings",
       "rows": 3046,
       "coverage": "complete",
@@ -128,7 +138,7 @@
     "bytes_sent": 0,
     "by_dataset": {},
     "view": {
-      "status": "3,046 results · 120 ms · duckdb-wasm",
+      "status": "Zoom in to load detailed data",
       "source": "overture_buildings",
       "rows": 3046,
       "coverage": "complete",

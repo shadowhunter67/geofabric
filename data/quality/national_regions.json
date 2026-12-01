@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "overture_release": "2026-09-23.1",
+  "note": "Coarse boxes that together follow the mainland of Vietnam. Row groups are counted once per box set; the boxes also take in border areas of neighbouring countries, so the result is an upper bound.",
+  "regions": {
+    "north_west": [102.1, 20.9, 105.0, 22.8],
+    "north_east": [105.0, 20.0, 108.1, 23.4],
+    "north_central": [104.0, 17.9, 106.6, 20.0],
+    "central": [106.0, 15.4, 108.8, 17.9],
+    "south_central_highlands": [107.3, 11.3, 109.5, 15.4],
+    "south_east": [105.8, 10.3, 108.0, 12.3],
+    "mekong": [104.4, 8.5, 106.8, 10.9]
+  }
+}

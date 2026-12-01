@@ -58,3 +58,27 @@ Static bundle, pilot pack (5 datasets, 45 shards, 484.54 MB), local Range server
 | query time in the oracle run | median 182 ms, P90 394 ms, max 1.7 s (loopback network, so not a WAN figure) |
 
 Open before this ADR can be Accepted: hosting (a published, commit-pinned host has not been exercised), national size, national admin coverage, a country view that shows a data layer (the opening view draws none), and read efficiency of the first view (row groups of 26,624 rows make a neighbourhood window read most of a shard).
+
+## Pilot, second pass (2026-12-01)
+
+Supersedes the open items of the first pass where it says so. Same machine and method.
+
+**Country view.** The pack now carries `overview`: the 34 land provinces of the admin shards, simplified to about 400 m (214 KB GeoJSON), drawn only below the admin layer's `min_zoom` (decision 6: render only, analytics never read it). Startup data is 235 KB. The pilot admin source is national, so the earlier remark that only four land-province polygons exist applies to the old Ho Chi Minh City file, not to the pilot.
+
+**Following the camera.** A partitioned source re-runs when the camera leaves the view it was asked for (a gated country view counts), so moving between cities needs no click.
+
+**Row-group size** (buildings, same 36 shards, ids and rows; all 51 oracle windows passed for every size):
+
+| rows per group | layer MB | Hanoi first view | Da Nang first view | median query, building windows |
+|---|---|---|---|---|
+| 25,000 | 352.9 | 7.05 MB, 18 requests | 12.54 MB, 18 requests | 284 ms |
+| **5,000** | 361.5 | 3.13 MB, 20 requests | 5.07 MB, 34 requests | 211 ms |
+| 2,048 | 337.2 | 1.92 MB, 27 requests | 3.33 MB, 51 requests | 427 ms |
+
+5,000 is chosen for the pilot buildings (`--row-group-size 5000`): most of the byte saving with far fewer requests than 2,048, which was also slower locally. Network latency was not emulated; the other layers keep 25,000. Repeat view with an `immutable` cache header: 0 bytes.
+
+**National size (upper bound).** `data/quality/national_estimate.json`: compressed Overture row groups meeting seven coarse boxes over the mainland, release 2026-11-18.0, footers only: buildings 5.16 GB, roads 0.78 GB, places 0.21 GB, land use 0.09 GB, **6.24 GB** in total. It counts whole row groups and border areas of neighbouring countries, so the built layers will be smaller; how much smaller is not measured. Either way this is far above a GitHub repository (< 1 GB recommended).
+
+**Release retention.** Overture release 2026-09-23.1, used by the pilot, is no longer in the public bucket (only 2026-10-21.0 and 2026-11-18.0 on 2026-12-01). `data/pilot/raw` cannot be fetched again; a national build means a new pinned release and a new data version.
+
+Still open for Accepted: the hosting decision and one exercise against the published host.

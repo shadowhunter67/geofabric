@@ -19,12 +19,12 @@
         "selected": [
           "q21203111"
         ],
-        "estimated_bytes": 16072932,
+        "estimated_bytes": 16494002,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q21203111.parquet.zip"
         ],
-        "ms": 1735.2999999523163
+        "ms": 1560.6000000238419
       }
     },
     {
@@ -45,12 +45,12 @@
         "selected": [
           "q21201333"
         ],
-        "estimated_bytes": 11648911,
+        "estimated_bytes": 11920911,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q21201333.parquet.zip"
         ],
-        "ms": 268.3000000715256
+        "ms": 287.89999997615814
       }
     },
     {
@@ -73,13 +73,13 @@
           "q212031101",
           "q21203111"
         ],
-        "estimated_bytes": 24887108,
+        "estimated_bytes": 25560791,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q212031101.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q21203111.parquet.zip"
         ],
-        "ms": 262.90000009536743
+        "ms": 238.5
       }
     },
     {
@@ -102,13 +102,13 @@
           "q2120132",
           "q2120310"
         ],
-        "estimated_bytes": 27767042,
+        "estimated_bytes": 28390981,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q2120132.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q2120310.parquet.zip"
         ],
-        "ms": 316.8000000715256
+        "ms": 297.7999999523163
       }
     },
     {
@@ -131,13 +131,13 @@
           "q21203111",
           "q21203113"
         ],
-        "estimated_bytes": 24056894,
+        "estimated_bytes": 24672563,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q21203111.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q21203113.parquet.zip"
         ],
-        "ms": 173.70000004768372
+        "ms": 163
       }
     },
     {
@@ -160,13 +160,13 @@
           "q212031100",
           "q212031101"
         ],
-        "estimated_bytes": 15508052,
+        "estimated_bytes": 15942447,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q212031100.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q212031101.parquet.zip"
         ],
-        "ms": 156.89999997615814
+        "ms": 146.60000002384186
       }
     },
     {
@@ -187,12 +187,12 @@
         "selected": [
           "q21100001"
         ],
-        "estimated_bytes": 20817168,
+        "estimated_bytes": 21351148,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q21100001.parquet.zip"
         ],
-        "ms": 321.59999990463257
+        "ms": 356.39999997615814
       }
     },
     {
@@ -213,12 +213,12 @@
         "selected": [
           "q21100001"
         ],
-        "estimated_bytes": 20817168,
+        "estimated_bytes": 21351148,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q21100001.parquet.zip"
         ],
-        "ms": 75.5
+        "ms": 103.40000009536743
       }
     },
     {
@@ -241,13 +241,13 @@
           "q0332",
           "q21100000"
         ],
-        "estimated_bytes": 14930347,
+        "estimated_bytes": 15290139,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0332.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q21100000.parquet.zip"
         ],
-        "ms": 220.5
+        "ms": 250.20000004768372
       }
     },
     {
@@ -270,13 +270,13 @@
           "q21100001",
           "q2110001"
         ],
-        "estimated_bytes": 21855077,
+        "estimated_bytes": 22414932,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q21100001.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q2110001.parquet.zip"
         ],
-        "ms": 357.10000002384186
+        "ms": 1649.7999999523163
       }
     },
     {
@@ -299,13 +299,13 @@
           "q21100000",
           "q21100002"
         ],
-        "estimated_bytes": 4900097,
+        "estimated_bytes": 5010313,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q21100000.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q21100002.parquet.zip"
         ],
-        "ms": 1360.6000000238419
+        "ms": 76.40000009536743
       }
     },
     {
@@ -328,13 +328,13 @@
           "q21100001",
           "q2110001"
         ],
-        "estimated_bytes": 21855077,
+        "estimated_bytes": 22414932,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q21100001.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q2110001.parquet.zip"
         ],
-        "ms": 57.800000071525574
+        "ms": 108.40000009536743
       }
     },
     {
@@ -355,12 +355,12 @@
         "selected": [
           "q0330"
         ],
-        "estimated_bytes": 17608258,
+        "estimated_bytes": 17993153,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0330.parquet.zip"
         ],
-        "ms": 329
+        "ms": 364.10000002384186
       }
     },
     {
@@ -381,12 +381,12 @@
         "selected": [
           "q0330"
         ],
-        "estimated_bytes": 17608258,
+        "estimated_bytes": 17993153,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0330.parquet.zip"
         ],
-        "ms": 105.89999997615814
+        "ms": 127
       }
     },
     {
@@ -409,13 +409,13 @@
           "q032",
           "q0330"
         ],
-        "estimated_bytes": 22118582,
+        "estimated_bytes": 22599020,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q032.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q0330.parquet.zip"
         ],
-        "ms": 366.89999997615814
+        "ms": 380.90000009536743
       }
     },
     {
@@ -438,13 +438,13 @@
           "q032",
           "q0330"
         ],
-        "estimated_bytes": 22118582,
+        "estimated_bytes": 22599020,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q032.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q0330.parquet.zip"
         ],
-        "ms": 117.5
+        "ms": 102.70000004768372
       }
     },
     {
@@ -467,13 +467,13 @@
           "q032",
           "q0330"
         ],
-        "estimated_bytes": 22118582,
+        "estimated_bytes": 22599020,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q032.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q0330.parquet.zip"
         ],
-        "ms": 121.5
+        "ms": 126.10000002384186
       }
     },
     {
@@ -494,12 +494,12 @@
         "selected": [
           "q0302111"
         ],
-        "estimated_bytes": 14017940,
+        "estimated_bytes": 14357988,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0302111.parquet.zip"
         ],
-        "ms": 308.2000000476837
+        "ms": 373.60000002384186
       }
     },
     {
@@ -520,12 +520,12 @@
         "selected": [
           "q0302110"
         ],
-        "estimated_bytes": 10844029,
+        "estimated_bytes": 11087377,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0302110.parquet.zip"
         ],
-        "ms": 298.10000002384186
+        "ms": 336.7000000476837
       }
     },
     {
@@ -548,13 +548,13 @@
           "q0300",
           "q0302111"
         ],
-        "estimated_bytes": 25408460,
+        "estimated_bytes": 25977173,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0300.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q0302111.parquet.zip"
         ],
-        "ms": 391.1999999284744
+        "ms": 1706.1000000238419
       }
     },
     {
@@ -577,13 +577,13 @@
           "q0300",
           "q0302110"
         ],
-        "estimated_bytes": 22234549,
+        "estimated_bytes": 22706562,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0300.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q0302110.parquet.zip"
         ],
-        "ms": 377.60000002384186
+        "ms": 372.5
       }
     },
     {
@@ -606,13 +606,13 @@
           "q0300",
           "q0302111"
         ],
-        "estimated_bytes": 25408460,
+        "estimated_bytes": 25977173,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0300.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q0302111.parquet.zip"
         ],
-        "ms": 1562.3999999761581
+        "ms": 125.10000002384186
       }
     },
     {
@@ -635,13 +635,13 @@
           "q0302110",
           "q0302111"
         ],
-        "estimated_bytes": 24861969,
+        "estimated_bytes": 25445365,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0302110.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q0302111.parquet.zip"
         ],
-        "ms": 82.5
+        "ms": 105
       }
     },
     {
@@ -662,12 +662,12 @@
         "selected": [
           "q0303030"
         ],
-        "estimated_bytes": 21393881,
+        "estimated_bytes": 21905142,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0303030.parquet.zip"
         ],
-        "ms": 374.7999999523163
+        "ms": 368.10000002384186
       }
     },
     {
@@ -688,12 +688,12 @@
         "selected": [
           "q03030332"
         ],
-        "estimated_bytes": 13620251,
+        "estimated_bytes": 13964568,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q03030332.parquet.zip"
         ],
-        "ms": 288.7999999523163
+        "ms": 292.2999999523163
       }
     },
     {
@@ -716,13 +716,13 @@
           "q0303030",
           "q030303211"
         ],
-        "estimated_bytes": 28242623,
+        "estimated_bytes": 28925019,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0303030.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q030303211.parquet.zip"
         ],
-        "ms": 327.6999999284744
+        "ms": 389.89999997615814
       }
     },
     {
@@ -745,13 +745,13 @@
           "q03030330",
           "q03030332"
         ],
-        "estimated_bytes": 28218913,
+        "estimated_bytes": 28936969,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q03030330.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q03030332.parquet.zip"
         ],
-        "ms": 393.7999999523163
+        "ms": 379
       }
     },
     {
@@ -774,13 +774,13 @@
           "q0303030",
           "q0303031"
         ],
-        "estimated_bytes": 27128899,
+        "estimated_bytes": 27759455,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0303030.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q0303031.parquet.zip"
         ],
-        "ms": 124.79999995231628
+        "ms": 1413.2999999523163
       }
     },
     {
@@ -803,13 +803,13 @@
           "q0303030",
           "q030303210"
         ],
-        "estimated_bytes": 33296110,
+        "estimated_bytes": 34145853,
         "coverage": "complete",
         "urls": [
           "http://127.0.0.1:8890/v2/overture_buildings/q0303030.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_buildings/q030303210.parquet.zip"
         ],
-        "ms": 1541.8999999761581
+        "ms": 169.20000004768372
       }
     },
     {
@@ -841,7 +841,7 @@
           "http://127.0.0.1:8890/v2/overture_transport/q0.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_transport/q2.parquet.zip"
         ],
-        "ms": 245.10000002384186
+        "ms": 235
       }
     },
     {
@@ -873,7 +873,7 @@
           "http://127.0.0.1:8890/v2/overture_transport/q0.parquet.zip",
           "http://127.0.0.1:8890/v2/overture_transport/q2.parquet.zip"
         ],
-        "ms": 144.5
+        "ms": 150.39999997615814
       }
     },
     {
@@ -899,7 +899,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_transport/q0.parquet.zip"
         ],
-        "ms": 108.10000002384186
+        "ms": 119.20000004768372
       }
     },
     {
@@ -925,7 +925,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_transport/q0.parquet.zip"
         ],
-        "ms": 115.60000002384186
+        "ms": 120.5
       }
     },
     {
@@ -951,7 +951,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q2.parquet.zip"
         ],
-        "ms": 236.79999995231628
+        "ms": 1515.5
       }
     },
     {
@@ -977,7 +977,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q2.parquet.zip"
         ],
-        "ms": 1554.8999999761581
+        "ms": 281.7999999523163
       }
     },
     {
@@ -1003,7 +1003,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q0.parquet.zip"
         ],
-        "ms": 100.60000002384186
+        "ms": 93.19999992847443
       }
     },
     {
@@ -1029,7 +1029,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q2.parquet.zip"
         ],
-        "ms": 181.5
+        "ms": 186.60000002384186
       }
     },
     {
@@ -1055,7 +1055,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q0.parquet.zip"
         ],
-        "ms": 94.80000007152557
+        "ms": 100
       }
     },
     {
@@ -1081,7 +1081,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q0.parquet.zip"
         ],
-        "ms": 95.80000007152557
+        "ms": 94.5
       }
     },
     {
@@ -1107,7 +1107,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q0.parquet.zip"
         ],
-        "ms": 105
+        "ms": 104.29999995231628
       }
     },
     {
@@ -1133,7 +1133,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q0.parquet.zip"
         ],
-        "ms": 74.5
+        "ms": 1426.6000000238419
       }
     },
     {
@@ -1159,7 +1159,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q0.parquet.zip"
         ],
-        "ms": 1515.5
+        "ms": 258.10000002384186
       }
     },
     {
@@ -1185,7 +1185,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_places/q0.parquet.zip"
         ],
-        "ms": 222.39999997615814
+        "ms": 227
       }
     },
     {
@@ -1211,7 +1211,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
         ],
-        "ms": 115.29999995231628
+        "ms": 115.70000004768372
       }
     },
     {
@@ -1237,7 +1237,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
         ],
-        "ms": 129.20000004768372
+        "ms": 134.60000002384186
       }
     },
     {
@@ -1263,7 +1263,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
         ],
-        "ms": 95.29999995231628
+        "ms": 84.30000007152557
       }
     },
     {
@@ -1289,7 +1289,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
         ],
-        "ms": 90.5
+        "ms": 92.79999995231628
       }
     },
     {
@@ -1315,7 +1315,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
         ],
-        "ms": 102.39999997615814
+        "ms": 100.5
       }
     },
     {
@@ -1341,7 +1341,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
         ],
-        "ms": 91
+        "ms": 97.09999990463257
       }
     },
     {
@@ -1367,7 +1367,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
         ],
-        "ms": 138.09999990463257
+        "ms": 143.5
       }
     },
     {
@@ -1393,7 +1393,7 @@
         "urls": [
           "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
         ],
-        "ms": 126.80000007152557
+        "ms": 133.39999997615814
       }
     }
   ]

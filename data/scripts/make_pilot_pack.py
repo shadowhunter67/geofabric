@@ -17,6 +17,7 @@ from make_public_demo import GEOMETRY_NAMES, column_type
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_SHARD_BYTES = 50_000_000
+OVERVIEW_TOLERANCE_DEG = 0.004  # about 400 m: under a pixel below zoom 8
 CELL_ID = re.compile(r"^[qL][0-3]{0,13}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 COMMIT = re.compile(r"^[0-9a-fA-F]{40}$")
@@ -289,6 +290,40 @@ def catalog_entry(dataset: str, old: dict, manifest: dict, version: str, coverag
     }
 
 
+def province_overview(files: list[Path]) -> dict | None:
+    """Render-only country view: the land provinces of the admin shards, simplified. ``None`` when the shards hold none.
+
+    Analytics never read this file (ADR-017 decision 6); it only draws the zoom levels where the admin layer itself is gated.
+    """
+
+    features = []
+    for path in files:
+        schema = pq.ParquetFile(path).schema_arrow
+        if not {"id", "name", "subtype", "is_land", "geometry"} <= set(schema.names):
+            continue
+        table = pq.read_table(path, columns=["id", "name", "subtype", "is_land", "geometry"])
+        for row in table.to_pylist():
+            if row["subtype"] != "region" or not row["is_land"]:
+                continue
+            from shapely import from_wkb  # only needed when there is something to draw
+            from shapely.geometry import mapping
+
+            shape = from_wkb(bytes(row["geometry"])).simplify(OVERVIEW_TOLERANCE_DEG, preserve_topology=True)
+            geometry = mapping(shape)
+            geometry["coordinates"] = _rounded(geometry["coordinates"])
+            features.append({"type": "Feature", "properties": {"id": row["id"], "name": row["name"]}, "geometry": geometry})
+    if not features:
+        return None
+    features.sort(key=lambda feature: feature["properties"]["id"])
+    return {"type": "FeatureCollection", "features": features}
+
+
+def _rounded(value):
+    if isinstance(value, (int, float)):
+        return round(value, 4)
+    return [_rounded(item) for item in value]
+
+
 def make_pack(args: argparse.Namespace, ir_source_fn=None) -> dict:
     base_url = validate_base_url(args.mode, args.base_url, args.commit)
     regions = json.loads(args.regions.read_text(encoding="utf-8"))
@@ -389,6 +424,20 @@ def make_pack(args: argparse.Namespace, ir_source_fn=None) -> dict:
     }
     if args.built_at:
         pack["built_at"] = args.built_at
+    if "overture_admin" in source_inputs:
+        overview = province_overview(source_inputs["overture_admin"][1])
+        if overview is not None:
+            relative = f"{version}/overview/provinces.geojson"
+            content = (json.dumps(overview, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+            immutable_write(args.stage / relative, content, args.overwrite)
+            pack["overview"] = {
+                "url": base_url + relative,
+                "dataset": "overture_admin",
+                "max_zoom": datasets["overture_admin"]["min_zoom"],
+                "features": len(overview["features"]),
+                "bytes": len(content),
+                "sha256": hashlib.sha256(content).hexdigest(),
+            }
     write_json(args.out / "pack.json", pack)
     write_json(args.out / "_validate_manifests.json", {"stage": args.mode, "manifests": staged_manifests})
     print(f"datasets={len(staged_manifests)} shards={total_shards} rows={total_rows} total_mb={total_bytes / 1_000_000:.2f} base_url={base_url} mode={args.mode}")

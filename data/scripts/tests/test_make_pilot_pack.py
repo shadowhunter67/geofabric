@@ -148,6 +148,30 @@ class MakePilotPackTests(unittest.TestCase):
             self.assertEqual(source["row_group_stats"], [])
             self.assertEqual(source["ir_source"]["uri"], f"gf://dataset/{source['id']}")
 
+    def test_province_overview_keeps_land_provinces_only(self):
+        path = self.root / "admin.parquet"
+        connection = duckdb.connect()
+        try:
+            connection.execute("LOAD spatial")
+            connection.execute(
+                "COPY (SELECT * FROM (VALUES "
+                "('b', 'B', 'region', true, ST_GeomFromText('POLYGON((105 10,106 10,106 11,105.5 11.000001,105 11,105 10))')), "
+                "('a', 'A', 'region', true, ST_GeomFromText('POLYGON((107 12,108.123456 12,108 13,107 12))')), "
+                "('sea', 'Sea', 'region', false, ST_GeomFromText('POLYGON((109 12,110 12,110 13,109 12))')), "
+                "('town', 'Town', 'locality', true, ST_GeomFromText('POLYGON((105 10,105.1 10,105.1 10.1,105 10))'))"
+                f") t(id, name, subtype, is_land, geometry)) TO '{path.as_posix()}' (FORMAT parquet)"
+            )
+        finally:
+            connection.close()
+        overview = pilot.province_overview([path])
+        self.assertEqual([f["properties"]["id"] for f in overview["features"]], ["a", "b"])
+        self.assertEqual(len(overview["features"][1]["geometry"]["coordinates"][0]), 5, "the near-collinear vertex is simplified away")
+        self.assertIn([108.1235, 12.0], [list(point) for point in overview["features"][0]["geometry"]["coordinates"][0]])
+
+    def test_province_overview_is_absent_without_province_columns(self):
+        files = sorted(self.build.glob("*/*.parquet"))
+        self.assertIsNone(pilot.province_overview(files))
+
     def test_catalog_requests_the_reviewed_vietnam_start_view(self):
         self.run_pack()
         catalog = json.loads((self.out / "catalog.json").read_text(encoding="utf-8"))

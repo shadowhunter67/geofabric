@@ -27,3 +27,6 @@ Report: `REPORT-GEOFABRIC-REAL-DATA-INTEGRATION.md`. Licences: `docs/DATA-LICENS
 - Mở ở toàn quốc thì lần chạy đầu bị chặn zoom; `S.zoomGated` khiến lần di chuyển bản đồ kế tiếp tự chạy lại (kể cả khi tắt live re-query).
 - Đo cache: `page.route` của Playwright TẮT HTTP cache; chặn basemap bằng `--host-resolver-rules`.
 - Bằng chứng: ADR-017 mục "Pilot end-to-end evidence".
+- Gói pilot hiện dùng buildings `--row-group-size 5000` (các lớp khác 25.000). `make_pilot_pack.py` sinh thêm `v2/overview/provinces.geojson` (34 tỉnh, chỉ để vẽ dưới zoom 8; cần shapely).
+- Overture 2026-09-23.1 đã bị gỡ khỏi bucket: `data/pilot/raw` là bản duy nhất, đừng xoá. Làm toàn quốc = release mới + data version mới.
+- File cục bộ trong `data/manifests/` (postgis-sources.json) phải khai trong `geo_data.LOCAL_FILES`, nếu không `validate`/bootstrap lỗi.
