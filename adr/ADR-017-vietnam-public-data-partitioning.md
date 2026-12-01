@@ -82,3 +82,7 @@ Supersedes the open items of the first pass where it says so. Same machine and m
 **Release retention.** Overture release 2026-09-23.1, used by the pilot, is no longer in the public bucket (only 2026-10-21.0 and 2026-11-18.0 on 2026-12-01). `data/pilot/raw` cannot be fetched again; a national build means a new pinned release and a new data version.
 
 Still open for Accepted: the hosting decision and one exercise against the published host.
+
+## Correction: jsDelivr limits (2026-12-01)
+
+The 50 MB figure in "Hosting constraints" is not the documented limit. The jsDelivr README, section "Restrictions" (https://github.com/jsdelivr/jsdelivr#restrictions, read 2026-12-01): "Packages larger than 150 MB or single files larger than 20 MB (in the case of GitHub) are not supported by default"; a higher limit is requested by opening an issue there. The pilot as built is 493 MB with 7 files over 20 MB (largest 29.1 MB), so it **cannot be published on GitHub + jsDelivr under the default limits** and was not published. The 25 MB leaf budget (decision 1) and `MAX_SHARD_BYTES` in `make_pilot_pack.py` are both above that file limit and have to follow whichever host is chosen. Splitting the data over several repositories to stay under the package limit was not done.
