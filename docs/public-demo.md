@@ -30,3 +30,7 @@ Validation checks every file's size, SHA-256, Parquet framing and licence/CRS/re
 ## Licence and attribution
 
 The files are a derived database of ODbL (OpenStreetMap-derived) data: offered under the ODbL with the attributions in `docs/DATA-LICENSES.md`, `attribution.html` (published with the site) and the data repository's `ATTRIBUTION.md`. The places layer keeps per-record source licences. Not legal advice; see the notes in DATA-LICENSES.md.
+
+## The pilot pack (the deployed demo since 2026-12-02)
+
+`pages.yml` builds the site with `GF_DEMO_DIR=data/public-pilot`: `pack.json`, `sources.json`, `catalog.json` and the partition manifests (`partitions/*.json`, bundled because they name the data commit). The shards are in [`shadowhunter67/geofabric-pilot-data`](https://github.com/shadowhunter67/geofabric-pilot-data) (120.7 MB, within jsDelivr's default 150 MB per package and 20 MB per file). The workflow runs `data/scripts/verify_pilot_host.py` on every shard before deploying. Producing a new version: `subset_pilot.py` -> `build_partitions.py` -> `make_pilot_pack.py --mode published --bundle-manifests` against the new commit (see `docs/claude/real-data.md`). The Ho Chi Minh City pack described above is no longer deployed; CI still tests against it.

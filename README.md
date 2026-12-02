@@ -8,7 +8,7 @@
 
 ## What can I try right now?
 
-Open the **public demo** (no install, no account, nothing runs on a server): a real map of central Ho Chi Minh City with **real Overture buildings, roads, places and boundaries**, queried by **DuckDB-Wasm in your own browser**, reading GeoParquet by HTTP Range requests (only the parts a view needs).
+Open the **public demo** (no install, no account, nothing runs on a server): a real map of Vietnam with **real Overture buildings, roads, places and boundaries** in three pilot windows (Da Nang, Buon Ma Thuot, Can Tho), queried by **DuckDB-Wasm in your own browser**, reading GeoParquet by HTTP Range requests (only the parts a view needs).
 
 - pan/zoom: the visible buildings are queried live (a spatially representative sample is drawn when a view holds more than the draw budget; counts are always the full logical count),
 - click a feature to inspect it, filter by an attribute, count by a category,
@@ -104,8 +104,8 @@ cd web && npx playwright test -c playwright.static.config.ts   # static-mode bro
 
 * The browser engine runs a subset of the plan (scan, filter, bbox, aggregate, project, sort, limit). Metric distance, spatial joins and exact intersection need a server engine.
 * The planner's cost model is calibrated for DuckDB; PostGIS has no calibrated cost model (the planner never picks it on predicted cost).
-* One development machine produced all measurements; the public demo's pack is a single roughly 9 km × 8 km window of central Ho Chi Minh City.
-* **Vietnam-wide coverage is not deployed.** The demo still opens on that one window. A Vietnam-wide demo is being built on spatially partitioned shards (adaptive quadtree, shards of about 25 MB, the browser reads only the shards the view needs; see `adr/ADR-017-vietnam-public-data-partitioning.md`, status *Proposed* until validated on real multi-region data). Until it is verified the catalog does not claim national coverage.
+* One development machine produced all measurements; the public demo's pack is three pilot windows (Da Nang, Buon Ma Thuot, Can Tho; 120 MB).
+* **Vietnam-wide coverage is not deployed.** The demo opens on the whole country, but only draws province outlines there; detailed data exists in three pilot windows (Da Nang, Buon Ma Thuot, Can Tho), on spatially partitioned shards (adaptive quadtree, shards under 20 MB, the browser reads only the shards the view needs; see `adr/ADR-017-vietnam-public-data-partitioning.md`, status *Proposed*). A national build is estimated at up to about 6 GB of source data and has no host yet; the catalog does not claim national coverage.
 * Not production-ready, not a distributed system, not a universal GIS: it is a runtime for studying one plan on several engines with evidence.
 
 ## Contributing and security
