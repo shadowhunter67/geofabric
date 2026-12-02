@@ -5,6 +5,8 @@ import type { FailureClass } from "./engine/failure.ts";
 declare module "./catalog.ts" {
   interface Catalog {
     start_view?: { kind: "vietnam" };
+    /** Render-only province outlines for the zoom levels below the admin layer's own gate (partitioned packs). */
+    overview?: { url: string; dataset: string; max_zoom: number };
   }
 }
 
@@ -14,6 +16,8 @@ export interface SourceMeta {
   geometry_column: string; geometry_type: string; bbox: [number, number, number, number] | null; has_covering: boolean;
   covering_inferred?: boolean; modified?: string | null;
   columns: Column[]; error?: string;
+  /** Set when the source is split into spatial shards: a result only covers the view it was asked for. */
+  partitioned?: { dataset: string; min_zoom: number };
 }
 export interface Decision { rule: string; subject: string; outcome: string; reason: string }
 export interface Factor { name: string; value: number; weight: number; detail: string }

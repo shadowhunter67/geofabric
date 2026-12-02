@@ -1,0 +1,358 @@
+{
+  "bbox": [
+    105.6495132446289,
+    9.89901065826416,
+    108.33399200439453,
+    16.19695472717285
+  ],
+  "data_version": "v2",
+  "dataset": "overture_buildings",
+  "min_zoom": 14,
+  "partition_scheme": "adaptive-quadtree-v1",
+  "partitions": [
+    {
+      "bbox": [
+        105.64978790283203,
+        9.89901065826416,
+        105.9002456665039,
+        10.00040054321289
+      ],
+      "bytes": 11619185,
+      "crs": "OGC:CRS84",
+      "density": 4894013.092575496,
+      "format": "GeoParquet",
+      "id": "q0300",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 124278,
+      "sha256": "364bf54c22779ef3a3c66f255b7873e220006be8aa72fb3b584616eb54c6d125",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q0300.parquet.zip"
+    },
+    {
+      "bbox": [
+        105.6495132446289,
+        9.99968147277832,
+        105.7501449584961,
+        10.150528907775879
+      ],
+      "bytes": 11087377,
+      "crs": "OGC:CRS84",
+      "density": 8017569.963027967,
+      "format": "GeoParquet",
+      "id": "q0302110",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 121707,
+      "sha256": "80b0a601726305a36ed18c2b90fd9e0502ad0760a55d177f7b5163c461330c7c",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q0302110.parquet.zip"
+    },
+    {
+      "bbox": [
+        105.74967193603516,
+        9.999747276306152,
+        105.90023040771484,
+        10.150242805480957
+      ],
+      "bytes": 14357988,
+      "crs": "OGC:CRS84",
+      "density": 6815536.73968835,
+      "format": "GeoParquet",
+      "id": "q0302111",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 154429,
+      "sha256": "1b9a564d9857867dbd097c7877d8c7102680e7fd3860484f42bf50b76ebf5295",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q0302111.parquet.zip"
+    },
+    {
+      "bbox": [
+        107.94967651367188,
+        12.549884796142578,
+        108.00020599365234,
+        12.800090789794922
+      ],
+      "bytes": 4605867,
+      "crs": "OGC:CRS84",
+      "density": 3987968.231348613,
+      "format": "GeoParquet",
+      "id": "q032",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 50419,
+      "sha256": "31dad176241c4c59a93d3e7049b5cc5974f4b49fd7f43b36b7b8e982fc9845b0",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q032.parquet.zip"
+    },
+    {
+      "bbox": [
+        107.99982452392578,
+        12.549925804138184,
+        108.1251449584961,
+        12.625079154968262
+      ],
+      "bytes": 2047413,
+      "crs": "OGC:CRS84",
+      "density": 2358824.4757835595,
+      "format": "GeoParquet",
+      "id": "q03300200",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 22216,
+      "sha256": "8f2bb186890de5a78c340178ef5f69364a8c4e51b1eb18660bbd91e41851cba3",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q03300200.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.1249008178711,
+        12.550064086914062,
+        108.1502456665039,
+        12.62505054473877
+      ],
+      "bytes": 870299,
+      "crs": "OGC:CRS84",
+      "density": 4824994.190353805,
+      "format": "GeoParquet",
+      "id": "q03300201",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 9170,
+      "sha256": "705842ed06f2f858ce206e70df40856d6c9eb781cba85de04fb1ab89a7e8e838",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q03300201.parquet.zip"
+    },
+    {
+      "bbox": [
+        107.99986267089844,
+        12.624920845031738,
+        108.1252212524414,
+        12.75004768371582
+      ],
+      "bytes": 11881402,
+      "crs": "OGC:CRS84",
+      "density": 7957618.524648261,
+      "format": "GeoParquet",
+      "id": "q03300202",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 124821,
+      "sha256": "502618a5939f6ff49456ad9408080f31b5ec4469d26ba01a2fcf817f603fbeaa",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q03300202.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.12467956542969,
+        12.624953269958496,
+        108.15068054199219,
+        12.750012397766113
+      ],
+      "bytes": 1056909,
+      "crs": "OGC:CRS84",
+      "density": 3527429.6625027005,
+      "format": "GeoParquet",
+      "id": "q03300203",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 11470,
+      "sha256": "c9cc063f03f29318256c9dbcf9fd0b10f0497b2a1d4f86d4fe6b3fd1f298449e",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q03300203.parquet.zip"
+    },
+    {
+      "bbox": [
+        107.99992370605469,
+        12.749908447265625,
+        108.15013885498047,
+        12.800146102905273
+      ],
+      "bytes": 2120469,
+      "crs": "OGC:CRS84",
+      "density": 3053088.3874751646,
+      "format": "GeoParquet",
+      "id": "q0330022",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 23040,
+      "sha256": "fbf98b4b6c037a33af1dad484170773f27ea055d92503af4932db3c52f4a5069",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q0330022.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.0499038696289,
+        15.949729919433594,
+        108.3001480102539,
+        16.000112533569336
+      ],
+      "bytes": 10918991,
+      "crs": "OGC:CRS84",
+      "density": 9750194.220713101,
+      "format": "GeoParquet",
+      "id": "q0332",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 122930,
+      "sha256": "b285d7bb5926e9b6868d98383deec5466ed0b20033de8897b7ddc3c59cbf7528",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q0332.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.04967498779297,
+        15.999932289123535,
+        108.12547302246094,
+        16.12509536743164
+      ],
+      "bytes": 4371148,
+      "crs": "OGC:CRS84",
+      "density": 5206113.57450406,
+      "format": "GeoParquet",
+      "id": "q21100000",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 49391,
+      "sha256": "96dd08e6384a7499b50f45e871aa3f2d56e0b56ea52bc2a4e0eb7819f2172157",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q21100000.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.1248779296875,
+        15.999882698059082,
+        108.18769073486328,
+        16.062637329101562
+      ],
+      "bytes": 5014561,
+      "crs": "OGC:CRS84",
+      "density": 14426424.626442004,
+      "format": "GeoParquet",
+      "id": "q211000010",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 56866,
+      "sha256": "66d5b95775be955107dc116452f216c798fe740b10ce2eabc075032757d58643",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q211000010.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.18731689453125,
+        15.999890327453613,
+        108.25016784667969,
+        16.062625885009766
+      ],
+      "bytes": 7694316,
+      "crs": "OGC:CRS84",
+      "density": 21990674.697196644,
+      "format": "GeoParquet",
+      "id": "q211000011",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 86709,
+      "sha256": "53290f51b0320b27ef8fbd79939f25ea77938d7530b81b88147d5787ac545eee",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q211000011.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.1243667602539,
+        16.0622615814209,
+        108.18757629394531,
+        16.120935440063477
+      ],
+      "bytes": 3734468,
+      "crs": "OGC:CRS84",
+      "density": 11185717.78100759,
+      "format": "GeoParquet",
+      "id": "q211000012",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 41485,
+      "sha256": "e97f680e3257be7aa55a9021e33f42d6300ea8b0e304280a51d84e89b1205e6c",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q211000012.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.18740844726562,
+        16.062284469604492,
+        108.25012969970703,
+        16.124990463256836
+      ],
+      "bytes": 4901370,
+      "crs": "OGC:CRS84",
+      "density": 13851264.013770225,
+      "format": "GeoParquet",
+      "id": "q211000013",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 54477,
+      "sha256": "3522ce6be19da5c99823aa34d92659222d118e5e195c7a4cb4bcbdbf943b1178",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q211000013.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.04985809326172,
+        16.124492645263672,
+        108.12505340576172,
+        16.193464279174805
+      ],
+      "bytes": 639165,
+      "crs": "OGC:CRS84",
+      "density": 1368979.8815326982,
+      "format": "GeoParquet",
+      "id": "q21100002",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 7100,
+      "sha256": "6214f0e92a63d7cac6036c8ca2b8b0a04b9b38af06f255772ee181d1c9842c1d",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q21100002.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.12493896484375,
+        16.12501335144043,
+        108.24795532226562,
+        16.19695472717285
+      ],
+      "bytes": 34095,
+      "crs": "OGC:CRS84",
+      "density": 36384.32061150139,
+      "format": "GeoParquet",
+      "id": "q21100003",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 322,
+      "sha256": "5c1ccbe705904d3d7d750e2939d7e0ba35ebba2ed0fa7f89c99a5666be18ceb5",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q21100003.parquet.zip"
+    },
+    {
+      "bbox": [
+        108.24972534179688,
+        15.999889373779297,
+        108.33399200439453,
+        16.139684677124023
+      ],
+      "bytes": 1063784,
+      "crs": "OGC:CRS84",
+      "density": 989381.7681350489,
+      "format": "GeoParquet",
+      "id": "q2110001",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 11655,
+      "sha256": "1c0e23d8c32929aeb4c9f64f15361fff7b2f0efe633953ed49f3bd203430cca5",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_buildings/q2110001.parquet.zip"
+    }
+  ],
+  "rows": 1072485,
+  "schema": 3
+}

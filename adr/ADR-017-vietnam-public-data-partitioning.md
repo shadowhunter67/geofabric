@@ -43,3 +43,58 @@ Uniform grids cannot be balanced: the same cell is 0 MB in the sea and 100+ MB i
 * Pilot first (Hanoi, Ho Chi Minh City, Da Nang, Buon Ma Thuot, a Mekong Delta area), then national generation.
 * The national feature counts and sizes per dataset are unknown until a metadata-only count against the Overture release is run.
 * The existing admin file has only four land-province polygons; national administrative coverage must be re-extracted before it can be claimed.
+
+## Pilot end-to-end evidence (2026-12-01)
+
+Static bundle, pilot pack (5 datasets, 45 shards, 484.54 MB), local Range server, system Chrome, one machine. Specs: `web/e2e-pilot/` (`web/playwright.pilot.config.ts`); raw numbers in `data/quality/pilot_v2/`.
+
+| item | result |
+|---|---|
+| viewport lookup | 51/51 oracle windows: selected shards, row count and id hash equal the unpartitioned oracle (21 windows span several shards, up to 3); no unselected shard fetched |
+| zoom gate | country-scale buildings view refused (`zoom_in_required`), no shard opened; a window outside the pilot is `empty` |
+| startup data | 20.8 KB (one partition manifest), no shard |
+| first city view (buildings, zoom 15.5) | Hanoi 7.05 MB of an 8.8 MB shard; Da Nang 12.5 MB of a 20.8 MB shard (range reads) |
+| repeat view | `no-store`: downloaded again (7.05 MB); `immutable`: 0 bytes |
+| query time in the oracle run | median 182 ms, P90 394 ms, max 1.7 s (loopback network, so not a WAN figure) |
+
+Open before this ADR can be Accepted: hosting (a published, commit-pinned host has not been exercised), national size, national admin coverage, a country view that shows a data layer (the opening view draws none), and read efficiency of the first view (row groups of 26,624 rows make a neighbourhood window read most of a shard).
+
+## Pilot, second pass (2026-12-01)
+
+Supersedes the open items of the first pass where it says so. Same machine and method.
+
+**Country view.** The pack now carries `overview`: the 34 land provinces of the admin shards, simplified to about 400 m (214 KB GeoJSON), drawn only below the admin layer's `min_zoom` (decision 6: render only, analytics never read it). Startup data is 235 KB. The pilot admin source is national, so the earlier remark that only four land-province polygons exist applies to the old Ho Chi Minh City file, not to the pilot.
+
+**Following the camera.** A partitioned source re-runs when the camera leaves the view it was asked for (a gated country view counts), so moving between cities needs no click.
+
+**Row-group size** (buildings, same 36 shards, ids and rows; all 51 oracle windows passed for every size):
+
+| rows per group | layer MB | Hanoi first view | Da Nang first view | median query, building windows |
+|---|---|---|---|---|
+| 25,000 | 352.9 | 7.05 MB, 18 requests | 12.54 MB, 18 requests | 284 ms |
+| **5,000** | 361.5 | 3.13 MB, 20 requests | 5.07 MB, 34 requests | 211 ms |
+| 2,048 | 337.2 | 1.92 MB, 27 requests | 3.33 MB, 51 requests | 427 ms |
+
+5,000 is chosen for the pilot buildings (`--row-group-size 5000`): most of the byte saving with far fewer requests than 2,048, which was also slower locally. Network latency was not emulated; the other layers keep 25,000. Repeat view with an `immutable` cache header: 0 bytes.
+
+**National size (upper bound).** `data/quality/national_estimate.json`: compressed Overture row groups meeting seven coarse boxes over the mainland, release 2026-11-18.0, footers only: buildings 5.16 GB, roads 0.78 GB, places 0.21 GB, land use 0.09 GB, **6.24 GB** in total. It counts whole row groups and border areas of neighbouring countries, so the built layers will be smaller; how much smaller is not measured. Either way this is far above a GitHub repository (< 1 GB recommended).
+
+**Release retention.** Overture release 2026-09-23.1, used by the pilot, is no longer in the public bucket (only 2026-10-21.0 and 2026-11-18.0 on 2026-12-01). `data/pilot/raw` cannot be fetched again; a national build means a new pinned release and a new data version.
+
+Still open for Accepted: the hosting decision and one exercise against the published host.
+
+## Correction: jsDelivr limits (2026-12-01)
+
+The 50 MB figure in "Hosting constraints" is not the documented limit. The jsDelivr README, section "Restrictions" (https://github.com/jsdelivr/jsdelivr#restrictions, read 2026-12-01): "Packages larger than 150 MB or single files larger than 20 MB (in the case of GitHub) are not supported by default"; a higher limit is requested by opening an issue there. The pilot as built is 493 MB with 7 files over 20 MB (largest 29.1 MB), so it **cannot be published on GitHub + jsDelivr under the default limits** and was not published. The 25 MB leaf budget (decision 1) and `MAX_SHARD_BYTES` in `make_pilot_pack.py` are both above that file limit and have to follow whichever host is chosen. Splitting the data over several repositories to stay under the package limit was not done.
+
+## Pilot published (2026-12-02)
+
+Chosen after the correction above: a three-window pilot (Da Nang, Buon Ma Thuot, Can Tho) that fits GitHub + jsDelivr's default limits.
+
+* **Data:** https://github.com/shadowhunter67/geofabric-pilot-data, commit `275e198bd9fc461c246a86dac93859b445e59994` (tag `v2`), ODbL 1.0, 26 data files, 120.7 MB in the package, largest file 14.4 MB. Served at `https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@<commit>/v2/...`.
+* **App side:** `data/public-pilot/` (`pack.json`, `sources.json`, `catalog.json`, `partitions/*.json`). The partition manifests name the data commit, so they ship with the app rather than in that commit. Reproduce: `subset_pilot.py` -> `build_partitions.py` (target 15 MB, hard cap 19.5 MB; buildings with 5,000-row groups) -> `make_pilot_pack.py --mode published --bundle-manifests`.
+* **Host check:** all 26 files on the pinned URLs: ranged HEAD and GET answer 206 with a matching `Content-Range`, no `Content-Encoding`, CORS allows the Pages origin, Parquet magic at both ends, SHA-256 of the served bytes equals the manifest (`data/quality/pilot_v2/host_verification.json`). A cold edge needed about two minutes for the last files.
+* **End to end over the CDN:** the app served locally with its data read from jsDelivr: 33/33 (31 oracle windows from the three regions, the zoom gate and the empty window). Query time over the real network: median 1.18 s, P90 2.7 s, max 3.7 s (a single machine; the first read of a cold edge is included).
+* **Not done:** the public Pages site still shows the Ho Chi Minh City demo. Switching it to the pilot is a separate decision (`pages.yml`, `GF_DEMO_DIR=data/public-pilot`).
+
+ADR-017 stays Proposed: one host exercised, 120 MB is a pilot, not the country.

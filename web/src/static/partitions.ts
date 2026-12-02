@@ -9,7 +9,7 @@ import { VIETNAM_SANE_BOUNDS, type BBox } from "../vietnam.ts";
 
 export const PARTITION_MANIFEST_SCHEMA = 3;
 export const ALLOWED_CRS = ["OGC:CRS84"] as const;
-export const MAX_SHARD_BYTES = 50_000_000;
+export const MAX_SHARD_BYTES = 20_000_000; // jsDelivr's default single-file limit for GitHub (ADR-017)
 export const QUADTREE_ROOT: BBox = [96, 0, 128, 32];
 export const QUADTREE_MAX_DEPTH = 13;
 

@@ -16,7 +16,8 @@ from make_public_demo import GEOMETRY_NAMES, column_type
 
 
 ROOT = Path(__file__).resolve().parents[2]
-MAX_SHARD_BYTES = 50_000_000
+MAX_SHARD_BYTES = 20_000_000  # jsDelivr's default single-file limit for GitHub (ADR-017)
+OVERVIEW_TOLERANCE_DEG = 0.004  # about 400 m: under a pixel below zoom 8
 CELL_ID = re.compile(r"^[qL][0-3]{0,13}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 COMMIT = re.compile(r"^[0-9a-fA-F]{40}$")
@@ -267,7 +268,7 @@ def describe_dataset(dataset: str, manifest: dict, files: list[Path], ir_source_
     }
 
 
-def catalog_entry(dataset: str, old: dict, manifest: dict, version: str, coverage_bbox: list[float]) -> dict:
+def catalog_entry(dataset: str, old: dict, manifest: dict, version: str, coverage_bbox: list[float], coverage_name: str = COVERAGE_NAME) -> dict:
     note = "The pilot data are spatially partitioned shards of the Overture release."
     old_notes = old.get("notes") or ""
     return {
@@ -276,7 +277,7 @@ def catalog_entry(dataset: str, old: dict, manifest: dict, version: str, coverag
         "group": old["group"],
         "provider": old["provider"],
         "license": old["license"],
-        "coverage": {"name": COVERAGE_NAME, "bbox": coverage_bbox},
+        "coverage": {"name": coverage_name, "bbox": coverage_bbox},
         "crs": old["crs"],
         "geometry_type": old["geometry_type"],
         "format_normalized": old["format_normalized"],
@@ -287,6 +288,40 @@ def catalog_entry(dataset: str, old: dict, manifest: dict, version: str, coverag
         "quality": {"rows": manifest["rows"]},
         "notes": (old_notes + " " + note).strip(),
     }
+
+
+def province_overview(files: list[Path]) -> dict | None:
+    """Render-only country view: the land provinces of the admin shards, simplified. ``None`` when the shards hold none.
+
+    Analytics never read this file (ADR-017 decision 6); it only draws the zoom levels where the admin layer itself is gated.
+    """
+
+    features = []
+    for path in files:
+        schema = pq.ParquetFile(path).schema_arrow
+        if not {"id", "name", "subtype", "is_land", "geometry"} <= set(schema.names):
+            continue
+        table = pq.read_table(path, columns=["id", "name", "subtype", "is_land", "geometry"])
+        for row in table.to_pylist():
+            if row["subtype"] != "region" or not row["is_land"]:
+                continue
+            from shapely import from_wkb  # only needed when there is something to draw
+            from shapely.geometry import mapping
+
+            shape = from_wkb(bytes(row["geometry"])).simplify(OVERVIEW_TOLERANCE_DEG, preserve_topology=True)
+            geometry = mapping(shape)
+            geometry["coordinates"] = _rounded(geometry["coordinates"])
+            features.append({"type": "Feature", "properties": {"id": row["id"], "name": row["name"]}, "geometry": geometry})
+    if not features:
+        return None
+    features.sort(key=lambda feature: feature["properties"]["id"])
+    return {"type": "FeatureCollection", "features": features}
+
+
+def _rounded(value):
+    if isinstance(value, (int, float)):
+        return round(value, 4)
+    return [_rounded(item) for item in value]
 
 
 def make_pack(args: argparse.Namespace, ir_source_fn=None) -> dict:
@@ -351,7 +386,7 @@ def make_pack(args: argparse.Namespace, ir_source_fn=None) -> dict:
     catalog_datasets = []
     for dataset, (manifest, _) in sorted(source_inputs.items()):
         old = json.loads((args.repo / "data/manifests" / f"{OLD_MANIFESTS[dataset]}.json").read_text(encoding="utf-8"))
-        catalog_datasets.append(catalog_entry(dataset, old, manifest, version, coverage_bbox))
+        catalog_datasets.append(catalog_entry(dataset, old, manifest, version, coverage_bbox, regions.get("coverage_name", COVERAGE_NAME)))
     write_json(
         args.out / "catalog.json",
         {"datasets": catalog_datasets, "attributions": existing_catalog["attributions"], "errors": [], "start_view": {"kind": "vietnam"}},
@@ -362,8 +397,15 @@ def make_pack(args: argparse.Namespace, ir_source_fn=None) -> dict:
     for manifest in sorted(staged_manifests, key=lambda value: value["dataset"]):
         dataset = manifest["dataset"]
         path = args.stage / version / dataset / "partitions.json"
+        manifest_url = f"{base_url}{version}/{dataset}/partitions.json"
+        if args.bundle_manifests:
+            # the manifests travel with the app: they name commit-pinned data URLs, so they cannot live in that same commit
+            bundled = args.out / "partitions" / f"{dataset}.json"
+            bundled.parent.mkdir(parents=True, exist_ok=True)
+            bundled.write_bytes(path.read_bytes())
+            manifest_url = f"demo/partitions/{dataset}.json"
         datasets[dataset] = {
-            "manifest_url": f"{base_url}{version}/{dataset}/partitions.json",
+            "manifest_url": manifest_url,
             "sha256": sha256(path),
             "bytes": path.stat().st_size,
             "rows": manifest["rows"],
@@ -389,6 +431,20 @@ def make_pack(args: argparse.Namespace, ir_source_fn=None) -> dict:
     }
     if args.built_at:
         pack["built_at"] = args.built_at
+    if "overture_admin" in source_inputs:
+        overview = province_overview(source_inputs["overture_admin"][1])
+        if overview is not None:
+            relative = f"{version}/overview/provinces.geojson"
+            content = (json.dumps(overview, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+            immutable_write(args.stage / relative, content, args.overwrite)
+            pack["overview"] = {
+                "url": base_url + relative,
+                "dataset": "overture_admin",
+                "max_zoom": datasets["overture_admin"]["min_zoom"],
+                "features": len(overview["features"]),
+                "bytes": len(content),
+                "sha256": hashlib.sha256(content).hexdigest(),
+            }
     write_json(args.out / "pack.json", pack)
     write_json(args.out / "_validate_manifests.json", {"stage": args.mode, "manifests": staged_manifests})
     print(f"datasets={len(staged_manifests)} shards={total_shards} rows={total_rows} total_mb={total_bytes / 1_000_000:.2f} base_url={base_url} mode={args.mode}")
@@ -408,6 +464,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--built-at")
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--no-rust", action="store_true")
+    parser.add_argument("--bundle-manifests", action="store_true", help="write the partition manifests next to the pack and point it at them")
     return parser
 
 

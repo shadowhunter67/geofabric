@@ -1,0 +1,33 @@
+{
+  "base_url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/",
+  "origin": "https://shadowhunter67.github.io",
+  "checked_at": "2026-12-02T00:43:22Z",
+  "problems": {
+    "overture_admin/L": [],
+    "overture_admin/q": [],
+    "overture_buildings/q0300": [],
+    "overture_buildings/q0302110": [],
+    "overture_buildings/q0302111": [],
+    "overture_buildings/q032": [],
+    "overture_buildings/q03300200": [],
+    "overture_buildings/q03300201": [],
+    "overture_buildings/q03300202": [],
+    "overture_buildings/q03300203": [],
+    "overture_buildings/q0330022": [],
+    "overture_buildings/q0332": [],
+    "overture_buildings/q21100000": [],
+    "overture_buildings/q211000010": [],
+    "overture_buildings/q211000011": [],
+    "overture_buildings/q211000012": [],
+    "overture_buildings/q211000013": [],
+    "overture_buildings/q21100002": [],
+    "overture_buildings/q21100003": [],
+    "overture_buildings/q2110001": [],
+    "overture_landuse/L": [],
+    "overture_landuse/q": [],
+    "overture_places/q": [],
+    "overture_transport/L": [],
+    "overture_transport/q": [],
+    "overview": []
+  }
+}

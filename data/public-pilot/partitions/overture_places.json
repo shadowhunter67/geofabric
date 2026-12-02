@@ -1,0 +1,36 @@
+{
+  "bbox": [
+    105.64998626708984,
+    9.900408744812012,
+    108.33174896240234,
+    16.200000762939453
+  ],
+  "data_version": "v2",
+  "dataset": "overture_places",
+  "min_zoom": 12,
+  "partition_scheme": "adaptive-quadtree-v1",
+  "partitions": [
+    {
+      "bbox": [
+        105.64998626708984,
+        9.900408744812012,
+        108.33174896240234,
+        16.200000762939453
+      ],
+      "bytes": 7321357,
+      "crs": "OGC:CRS84",
+      "density": 6313.598400130259,
+      "format": "GeoParquet",
+      "geometry_type": "Point",
+      "id": "q",
+      "kind": "regular",
+      "license": "Per-source: CDLA-Permissive-2.0, Apache-2.0, CC0-1.0 (see attribution)",
+      "rows": 106662,
+      "sha256": "d092ea38aa40a7cab8bafb6d026517ac8ab34ead2defc847b322f8e92ad8ac51",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_places/q.parquet.zip"
+    }
+  ],
+  "rows": 106662,
+  "schema": 3
+}

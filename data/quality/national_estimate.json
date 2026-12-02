@@ -1,0 +1,319 @@
+{
+  "download_gate_bytes": 3000000000,
+  "estimated_pilot_download_bytes": 6239132485,
+  "explanations": {
+    "buildings": "An upper bound from Parquet row groups whose bbox statistics intersect the five pilot regions, conservatively including groups without usable statistics.",
+    "land_use": "An upper bound from Parquet row groups whose bbox statistics intersect the five pilot regions, conservatively including groups without usable statistics.",
+    "places": "An upper bound from Parquet row groups whose bbox statistics intersect the five pilot regions, conservatively including groups without usable statistics.",
+    "roads": "An upper bound from Parquet row groups whose bbox statistics intersect the five pilot regions, conservatively including groups without usable statistics."
+  },
+  "partial": false,
+  "regions": {
+    "central": {
+      "buildings": {
+        "compressed_bytes": 377178496,
+        "files_touched": 1,
+        "row_groups_total": 80384,
+        "row_groups_touched": 98,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 3810024,
+        "uncompressed_bytes": 704032586
+      },
+      "land_use": {
+        "compressed_bytes": 41119562,
+        "files_touched": 4,
+        "row_groups_total": 3968,
+        "row_groups_touched": 8,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 113143,
+        "uncompressed_bytes": 60788505
+      },
+      "places": {
+        "compressed_bytes": 35250853,
+        "files_touched": 2,
+        "row_groups_total": 6912,
+        "row_groups_touched": 15,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 343066,
+        "uncompressed_bytes": 76027325
+      },
+      "roads": {
+        "compressed_bytes": 78198497,
+        "files_touched": 1,
+        "row_groups_total": 16384,
+        "row_groups_touched": 24,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 539321,
+        "uncompressed_bytes": 126010873
+      }
+    },
+    "mekong": {
+      "buildings": {
+        "compressed_bytes": 1057435777,
+        "files_touched": 4,
+        "row_groups_total": 80384,
+        "row_groups_touched": 272,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 10521253,
+        "uncompressed_bytes": 1911981781
+      },
+      "land_use": {
+        "compressed_bytes": 20365069,
+        "files_touched": 2,
+        "row_groups_total": 3968,
+        "row_groups_touched": 5,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 66476,
+        "uncompressed_bytes": 30029806
+      },
+      "places": {
+        "compressed_bytes": 64465615,
+        "files_touched": 2,
+        "row_groups_total": 6912,
+        "row_groups_touched": 29,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 635310,
+        "uncompressed_bytes": 133001999
+      },
+      "roads": {
+        "compressed_bytes": 107394154,
+        "files_touched": 1,
+        "row_groups_total": 16384,
+        "row_groups_touched": 37,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 800277,
+        "uncompressed_bytes": 181910920
+      }
+    },
+    "north_central": {
+      "buildings": {
+        "compressed_bytes": 588874269,
+        "files_touched": 5,
+        "row_groups_total": 80384,
+        "row_groups_touched": 155,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 5989471,
+        "uncompressed_bytes": 1103243858
+      },
+      "land_use": {
+        "compressed_bytes": 20954741,
+        "files_touched": 3,
+        "row_groups_total": 3968,
+        "row_groups_touched": 5,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 70155,
+        "uncompressed_bytes": 30373119
+      },
+      "places": {
+        "compressed_bytes": 24784861,
+        "files_touched": 3,
+        "row_groups_total": 6912,
+        "row_groups_touched": 10,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 240652,
+        "uncompressed_bytes": 53856999
+      },
+      "roads": {
+        "compressed_bytes": 131068296,
+        "files_touched": 2,
+        "row_groups_total": 16384,
+        "row_groups_touched": 42,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 920065,
+        "uncompressed_bytes": 211016380
+      }
+    },
+    "north_east": {
+      "buildings": {
+        "compressed_bytes": 1792954039,
+        "files_touched": 6,
+        "row_groups_total": 80384,
+        "row_groups_touched": 473,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 18227507,
+        "uncompressed_bytes": 3327087716
+      },
+      "land_use": {
+        "compressed_bytes": 36178803,
+        "files_touched": 3,
+        "row_groups_total": 3968,
+        "row_groups_touched": 9,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 126328,
+        "uncompressed_bytes": 54597613
+      },
+      "places": {
+        "compressed_bytes": 84040149,
+        "files_touched": 1,
+        "row_groups_total": 6912,
+        "row_groups_touched": 37,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 831530,
+        "uncompressed_bytes": 172981803
+      },
+      "roads": {
+        "compressed_bytes": 298717313,
+        "files_touched": 3,
+        "row_groups_total": 16384,
+        "row_groups_touched": 100,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 2176324,
+        "uncompressed_bytes": 494121728
+      }
+    },
+    "north_west": {
+      "buildings": {
+        "compressed_bytes": 303598792,
+        "files_touched": 2,
+        "row_groups_total": 80384,
+        "row_groups_touched": 79,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 2969419,
+        "uncompressed_bytes": 569143245
+      },
+      "land_use": {
+        "compressed_bytes": 20858831,
+        "files_touched": 3,
+        "row_groups_total": 3968,
+        "row_groups_touched": 5,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 67434,
+        "uncompressed_bytes": 29935272
+      },
+      "places": {
+        "compressed_bytes": 11365897,
+        "files_touched": 1,
+        "row_groups_total": 6912,
+        "row_groups_touched": 5,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 111533,
+        "uncompressed_bytes": 23500128
+      },
+      "roads": {
+        "compressed_bytes": 125385981,
+        "files_touched": 1,
+        "row_groups_total": 16384,
+        "row_groups_touched": 21,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 438598,
+        "uncompressed_bytes": 175418016
+      }
+    },
+    "south_central_highlands": {
+      "buildings": {
+        "compressed_bytes": 781188145,
+        "files_touched": 3,
+        "row_groups_total": 80384,
+        "row_groups_touched": 200,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 7769837,
+        "uncompressed_bytes": 1421523140
+      },
+      "land_use": {
+        "compressed_bytes": 24879530,
+        "files_touched": 3,
+        "row_groups_total": 3968,
+        "row_groups_touched": 6,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 82737,
+        "uncompressed_bytes": 36750012
+      },
+      "places": {
+        "compressed_bytes": 24221588,
+        "files_touched": 1,
+        "row_groups_total": 6912,
+        "row_groups_touched": 10,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 237817,
+        "uncompressed_bytes": 50347650
+      },
+      "roads": {
+        "compressed_bytes": 151184126,
+        "files_touched": 3,
+        "row_groups_total": 16384,
+        "row_groups_touched": 43,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 927617,
+        "uncompressed_bytes": 236108639
+      }
+    },
+    "south_east": {
+      "buildings": {
+        "compressed_bytes": 944486902,
+        "files_touched": 4,
+        "row_groups_total": 80384,
+        "row_groups_touched": 242,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 9362048,
+        "uncompressed_bytes": 1708300207
+      },
+      "land_use": {
+        "compressed_bytes": 21530915,
+        "files_touched": 3,
+        "row_groups_total": 3968,
+        "row_groups_touched": 5,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 71200,
+        "uncompressed_bytes": 31471131
+      },
+      "places": {
+        "compressed_bytes": 71409729,
+        "files_touched": 2,
+        "row_groups_total": 6912,
+        "row_groups_touched": 32,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 705424,
+        "uncompressed_bytes": 147605900
+      },
+      "roads": {
+        "compressed_bytes": 161066831,
+        "files_touched": 2,
+        "row_groups_total": 16384,
+        "row_groups_touched": 58,
+        "row_groups_without_stats": 0,
+        "rows_upper_bound": 1246753,
+        "uncompressed_bytes": 273316806
+      }
+    }
+  },
+  "release": "2026-11-18.0",
+  "schema": 1,
+  "theme_unions": {
+    "buildings": {
+      "compressed_bytes": 5160831536,
+      "files_touched": 14,
+      "row_groups_total": 80384,
+      "row_groups_touched": 1341,
+      "row_groups_without_stats": 0,
+      "rows_upper_bound": 51814604,
+      "uncompressed_bytes": 9497777806
+    },
+    "land_use": {
+      "compressed_bytes": 86598669,
+      "files_touched": 4,
+      "row_groups_total": 3968,
+      "row_groups_touched": 19,
+      "row_groups_without_stats": 0,
+      "rows_upper_bound": 259363,
+      "uncompressed_bytes": 128958976
+    },
+    "places": {
+      "compressed_bytes": 213518184,
+      "files_touched": 3,
+      "row_groups_total": 6912,
+      "row_groups_touched": 94,
+      "row_groups_without_stats": 0,
+      "rows_upper_bound": 2103390,
+      "uncompressed_bytes": 445520639
+    },
+    "roads": {
+      "compressed_bytes": 778184096,
+      "files_touched": 5,
+      "row_groups_total": 16384,
+      "row_groups_touched": 239,
+      "row_groups_without_stats": 0,
+      "rows_upper_bound": 5167724,
+      "uncompressed_bytes": 1252447441
+    }
+  }
+}

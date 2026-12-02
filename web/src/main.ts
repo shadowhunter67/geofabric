@@ -106,6 +106,10 @@ const S = {
   tab: "query",
   selected: null as GeoJSON.Feature | null,
   liveRequery: false,
+  /** The last run of the active layer was refused with "zoom in": the next camera move runs it again, live re-query or not. */
+  zoomGated: false,
+  /** The view the last run of a partitioned source asked for: leaving it makes the shown result incomplete. */
+  askedView: null as { source: string; bbox: number[] } | null,
   limit: 20000,
   kind: "features",
   filter: { column: "", op: "eq", value: "" },
@@ -428,10 +432,18 @@ let moveTimer: number | undefined;
 map.on("moveend", () => {
   window.clearTimeout(moveTimer);
   moveTimer = window.setTimeout(() => {
-    if (S.liveRequery && S.cur) void run();
+    if (S.cur && (S.liveRequery || S.zoomGated || leftAskedView())) void run();
     void refreshContext();
   }, 250);
 });
+/** A partitioned source was only asked about one view; true when the camera now shows something outside it. */
+function leftAskedView(): boolean {
+  const asked = S.askedView;
+  if (!asked || !S.cur?.partitioned || asked.source !== S.cur.id) return false;
+  const [x0, y0, x1, y1] = viewportBBox();
+  const [a0, b0, a1, b1] = asked.bbox;
+  return x0 < a0 - 1e-9 || y0 < b0 - 1e-9 || x1 > a1 + 1e-9 || y1 > b1 + 1e-9;
+}
 function setData(id: string, data: GeoJSON.FeatureCollection) {
   (map.getSource(id) as maplibregl.GeoJSONSource | undefined)?.setData(data);
 }
@@ -457,6 +469,7 @@ async function loadSources() {
     S.catalog = catalog;
     if (DEV()) void loadPostgis();
     if (STATIC_PROFILE) void evaluateDemoCapabilities();
+    addOverview();
     renderLeft();
     // real buildings over the real basemap when the Overture subset is present; else the small synthetic file
     const first = S.sources.find((s) => s.id === params.get("source") && !s.error) ?? S.sources.find((s) => s.id === "overture_buildings_vn_south" && !s.error) ?? S.sources.find((s) => s.id === "overture_buildings" && !s.error) ?? S.sources.find((s) => s.id === "clustered_10mb_spatial") ?? S.sources.find((s) => !s.error);
@@ -467,6 +480,27 @@ async function loadSources() {
   }
 }
 
+/** Province outlines for the country view: below its max zoom no shard layer is allowed to load, so the map would be empty. */
+function addOverview() {
+  const o = S.catalog?.overview;
+  if (!o || map.getSource("overview")) return;
+  map.addSource("overview", { type: "geojson", data: o.url });
+  const colour = css.getPropertyValue("--accent").trim() || "#0f766e";
+  const before = stackAnchor("admin");
+  map.addLayer({ id: "overview-fill", type: "fill", source: "overview", maxzoom: o.max_zoom, paint: { "fill-color": colour, "fill-opacity": 0.06 } }, before);
+  map.addLayer({ id: "overview-line", type: "line", source: "overview", maxzoom: o.max_zoom, paint: { "line-color": colour, "line-width": 1 } }, before);
+  renderAttribution();
+}
+/** Credits of what is on screen: the visible context layers, plus the overview while the zoom still draws it. */
+function renderAttribution() {
+  if (!S.catalog) return;
+  const visible = S.catalog.datasets.filter((d) => sourceIdOf(d) && sourceIdOf(d) !== S.cur?.id && (S.layers[d.id]?.visible ?? false)).map((d) => d.id);
+  const o = S.catalog.overview;
+  if (o && map.getZoom() < o.max_zoom) visible.push(o.dataset);
+  const text = attributionText(S.catalog, visible);
+  attributionEl.textContent = visible.length ? `${t("catalog.data_credit")}: ${text}` : "";
+  attributionEl.title = text; attributionEl.setAttribute("aria-label", text);
+}
 async function selectSource(s: SourceMeta) {
   S.settling = true;
   try { await openSource(s); } finally { S.settling = false; }
@@ -574,9 +608,10 @@ async function run() {
   }
   placement.ensureFreshProbe();
   const runHandle = latestRun.start();
-  S.busy = true; setRunDisabled(true); setStatus("status.running");
+  S.busy = true; S.zoomGated = false; setRunDisabled(true); setStatus("status.running");
   try {
     const req = currentRequest();
+    S.askedView = { source: req.source, bbox: req.bbox };
     S.lastLimit = req.limit;
     S.lastChosen = S.engine !== "auto";
     const { result, sampling } = await placedRepresentative(req, req.limit, runHandle.signal);
@@ -586,10 +621,12 @@ async function run() {
   } catch (e) {
     if (!runHandle.isCurrent() || isAbortError(e)) return;
     if (String(e).includes("zoom_in_required")) {
+      S.zoomGated = true;
       setStatus("status.zoom_in");
       log(String(e));
       return;
     }
+    S.askedView = null; // nothing is shown for this view: a move must not count as "left it"
     log(String(e), true);
     // an unreachable layer is not a crash: say what happened; the other layers and the map keep working
     const noSafePlan = String(e).includes("NO_SAFE_PLAN"); // result-policy-v1: the full result cannot be delivered; the log keeps the planner's own explanation
@@ -969,10 +1006,7 @@ async function refreshContextOnce(): Promise<void> {
     }
     renderLeft();
   }
-  const visible = candidates.map((d) => d.id);
-  const text = attributionText(S.catalog, visible);
-  attributionEl.textContent = visible.length ? `${t("catalog.data_credit")}: ${text}` : "";
-  attributionEl.title = text; attributionEl.setAttribute("aria-label", text);
+  renderAttribution();
 }
 // ---------- tabs ----------
 function tabList(): [string, Key][] {

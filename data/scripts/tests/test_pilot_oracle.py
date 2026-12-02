@@ -21,6 +21,8 @@ import pilot_oracle as oracle
 import quadtree_partition as quadtree
 
 
+REGIONS = ("hanoi", "da_nang", "buon_ma_thuot", "mekong_can_tho", "hcmc")
+
 class PilotOracleTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -46,7 +48,7 @@ class PilotOracleTest(unittest.TestCase):
                 """
             )
             paths = []
-            for region_index, region in enumerate(oracle.REGIONS):
+            for region_index, region in enumerate(REGIONS):
                 connection.execute("DELETE FROM features")
                 connection.execute(
                     """
@@ -106,7 +108,7 @@ class PilotOracleTest(unittest.TestCase):
                     "overture_release": "synthetic-release",
                     "regions": {
                         region: [111.97, 15.97, 112.03, 16.03]
-                        for region in oracle.REGIONS
+                        for region in REGIONS
                     },
                 }
             ),
@@ -124,7 +126,7 @@ class PilotOracleTest(unittest.TestCase):
         try:
             paths = [
                 self.raw / "buildings" / f"{region}.parquet"
-                for region in oracle.REGIONS
+                for region in REGIONS
             ]
             relation = oracle._raw_relation(paths, dedupe=False)
             window = [111.9898, 15.9898, 111.9902, 15.9902]
@@ -219,7 +221,7 @@ class PilotOracleTest(unittest.TestCase):
         self.assertIn(owner, straddle["expected"]["shards"])
         self.assertTrue(oracle._crosses_owner_border(crossing, owner))
 
-        for region in oracle.REGIONS:
+        for region in REGIONS:
             entry = regions["regions"][region]
             self.assertEqual(entry["center"], [112.0, 16.0])
             self.assertEqual(
@@ -233,7 +235,7 @@ class PilotOracleTest(unittest.TestCase):
             out, max_counts={"overture_buildings": 0}
         )
         self.assertEqual(document["windows"], [])
-        self.assertEqual(len(document["skipped"]), len(oracle.REGIONS) * 3)
+        self.assertEqual(len(document["skipped"]), len(REGIONS) * 3)
         self.assertTrue(all(item["reason"] for item in document["skipped"]))
 
 

@@ -1,0 +1,97 @@
+{
+  "attribution": "attribution.html",
+  "datasets": {
+    "overture_admin": {
+      "bbox": [
+        102.14385223388672,
+        8.179065704345703,
+        109.6709976196289,
+        23.39269256591797
+      ],
+      "bytes": 1541,
+      "manifest_url": "demo/partitions/overture_admin.json",
+      "min_zoom": 8,
+      "partitions": 2,
+      "rows": 128,
+      "sha256": "b73d1996765d23a3d973eb8bc9889ad0b56c8ab06220a14292958bdfbedf640a"
+    },
+    "overture_buildings": {
+      "bbox": [
+        105.6495132446289,
+        9.89901065826416,
+        108.33399200439453,
+        16.19695472717285
+      ],
+      "bytes": 12037,
+      "manifest_url": "demo/partitions/overture_buildings.json",
+      "min_zoom": 14,
+      "partitions": 18,
+      "rows": 1072485,
+      "sha256": "00340f20ef82d6c301fbea3e52b10847f2d5db320049944cbd1fe608aa53ae61"
+    },
+    "overture_landuse": {
+      "bbox": [
+        105.646484375,
+        9.907271385192871,
+        108.33865356445312,
+        16.190000534057617
+      ],
+      "bytes": 1544,
+      "manifest_url": "demo/partitions/overture_landuse.json",
+      "min_zoom": 11,
+      "partitions": 2,
+      "rows": 3897,
+      "sha256": "8eb32792768980a3be54a513dc80c67473fb5c9dc64c42f8cef84e8d341bd135"
+    },
+    "overture_places": {
+      "bbox": [
+        105.64998626708984,
+        9.900408744812012,
+        108.33174896240234,
+        16.200000762939453
+      ],
+      "bytes": 1019,
+      "manifest_url": "demo/partitions/overture_places.json",
+      "min_zoom": 12,
+      "partitions": 1,
+      "rows": 106662,
+      "sha256": "d4e0d9299186cbc016367b6101aeee0ea5eb49bf9c6f852d9b2f39e30e615ed1"
+    },
+    "overture_transport": {
+      "bbox": [
+        105.61772155761719,
+        9.87824821472168,
+        109.28707885742188,
+        16.776350021362305
+      ],
+      "bytes": 1635,
+      "manifest_url": "demo/partitions/overture_transport.json",
+      "min_zoom": 11,
+      "partitions": 2,
+      "rows": 84515,
+      "sha256": "ed65c2164afd48cb4e80900598090a9bcd689cf830862d829f78e04542e5b375"
+    }
+  },
+  "files": {},
+  "host": {
+    "base_url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/",
+    "commit": "275e198bd9fc461c246a86dac93859b445e59994",
+    "kind": "jsdelivr-github",
+    "range": true
+  },
+  "license": "ODbL-1.0 (derived database; attribution required, see docs/DATA-LICENSES.md)",
+  "note": "Plain GeoParquet shards. The files carry a .zip suffix so that CDNs and static hosts do not transfer-compress them: a compressed representation breaks HTTP byte ranges.",
+  "overture_release": "2026-09-23.1",
+  "overview": {
+    "bytes": 214300,
+    "dataset": "overture_admin",
+    "features": 34,
+    "max_zoom": 8,
+    "sha256": "0343bdab5b8f7d23a64af8e541aec59230b6b7e02c3aa5c3383e36ddc1019b2a",
+    "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overview/provinces.geojson"
+  },
+  "pack": "geofabric-public-demo-pilot",
+  "schema": 3,
+  "total_bytes": 120483124,
+  "version": "v2"
+}

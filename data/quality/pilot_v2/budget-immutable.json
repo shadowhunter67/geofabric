@@ -1,0 +1,149 @@
+{
+  "startup": {
+    "requests": 2,
+    "by_status": {
+      "200": 2
+    },
+    "range_requests": 0,
+    "whole_file_gets": 2,
+    "head_requests": 0,
+    "bytes_sent": 235061,
+    "by_dataset": {
+      "overview": {
+        "requests": 1,
+        "range_requests": 0,
+        "whole_file_gets": 1,
+        "bytes_sent": 214300,
+        "files": 1,
+        "file_list": [
+          "/v2/overview/provinces.geojson"
+        ]
+      },
+      "overture_buildings": {
+        "requests": 1,
+        "range_requests": 0,
+        "whole_file_gets": 1,
+        "bytes_sent": 20761,
+        "files": 1,
+        "file_list": [
+          "/v2/overture_buildings/partitions.json"
+        ]
+      }
+    },
+    "view": {
+      "status": "Zoom in to load detailed data",
+      "source": "overture_buildings",
+      "rows": null,
+      "coverage": null,
+      "zoom": 3.9545508236640847,
+      "context": {}
+    }
+  },
+  "hanoi_first": {
+    "requests": 24,
+    "by_status": {
+      "206": 24
+    },
+    "range_requests": 24,
+    "whole_file_gets": 0,
+    "head_requests": 2,
+    "bytes_sent": 2997751,
+    "by_dataset": {
+      "overture_buildings": {
+        "requests": 24,
+        "range_requests": 24,
+        "whole_file_gets": 0,
+        "bytes_sent": 2997751,
+        "files": 1,
+        "file_list": [
+          "/v2/overture_buildings/q212031101.parquet.zip"
+        ]
+      }
+    },
+    "view": {
+      "status": "3,046 results · 116 ms · duckdb-wasm",
+      "source": "overture_buildings",
+      "rows": 3046,
+      "coverage": "complete",
+      "zoom": 15.5,
+      "context": {}
+    }
+  },
+  "da_nang_first": {
+    "requests": 42,
+    "by_status": {
+      "206": 42
+    },
+    "range_requests": 42,
+    "whole_file_gets": 0,
+    "head_requests": 2,
+    "bytes_sent": 4810747,
+    "by_dataset": {
+      "overture_buildings": {
+        "requests": 42,
+        "range_requests": 42,
+        "whole_file_gets": 0,
+        "bytes_sent": 4810747,
+        "files": 1,
+        "file_list": [
+          "/v2/overture_buildings/q21100001.parquet.zip"
+        ]
+      }
+    },
+    "view": {
+      "status": "4,779 results · 256 ms · duckdb-wasm",
+      "source": "overture_buildings",
+      "rows": 4779,
+      "coverage": "complete",
+      "zoom": 15.5,
+      "context": {}
+    }
+  },
+  "hanoi_repeat": {
+    "requests": 3,
+    "by_status": {
+      "206": 3
+    },
+    "range_requests": 3,
+    "whole_file_gets": 0,
+    "head_requests": 2,
+    "bytes_sent": 8,
+    "by_dataset": {
+      "overture_buildings": {
+        "requests": 3,
+        "range_requests": 3,
+        "whole_file_gets": 0,
+        "bytes_sent": 8,
+        "files": 1,
+        "file_list": [
+          "/v2/overture_buildings/q212031101.parquet.zip"
+        ]
+      }
+    },
+    "view": {
+      "status": "3,046 results · 101 ms · duckdb-wasm",
+      "source": "overture_buildings",
+      "rows": 3046,
+      "coverage": "complete",
+      "zoom": 15.5,
+      "context": {}
+    }
+  },
+  "country": {
+    "requests": 0,
+    "by_status": {},
+    "range_requests": 0,
+    "whole_file_gets": 0,
+    "head_requests": 0,
+    "bytes_sent": 0,
+    "by_dataset": {},
+    "view": {
+      "status": "Zoom in to load detailed data",
+      "source": "overture_buildings",
+      "rows": 3046,
+      "coverage": "complete",
+      "zoom": 5,
+      "context": {}
+    }
+  }
+}

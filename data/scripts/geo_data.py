@@ -34,15 +34,23 @@ GROUP_ORDER = {
 }
 
 
+# Written into the manifest directory by other tools; not dataset manifests (git-ignored local files).
+LOCAL_FILES = {"postgis-sources.json"}
+
+
+def manifest_paths() -> list[Path]:
+    """Every dataset manifest: the JSON files that are neither private (``_``) nor local tool output."""
+
+    return [path for path in sorted(MANIFESTS.glob("*.json")) if not path.name.startswith("_") and path.name not in LOCAL_FILES]
+
+
 def all_manifests(ids: list[str] | None = None) -> list[tuple[Path, dict[str, Any]]]:
     """Load every manifest first so commands cannot operate on invalid metadata."""
 
     manifests: list[tuple[Path, dict[str, Any]]] = []
     errors: list[str] = []
 
-    for path in sorted(MANIFESTS.glob("*.json")):
-        if path.name.startswith("_"):
-            continue
+    for path in manifest_paths():
         try:
             manifests.append((path, load(path)))
         except (OSError, ValueError, json.JSONDecodeError) as error:
@@ -334,9 +342,7 @@ def command_validate(_: argparse.Namespace) -> int:
     manifests: list[tuple[Path, dict[str, Any]]] = []
     errors: list[str] = []
 
-    for path in sorted(MANIFESTS.glob("*.json")):
-        if path.name.startswith("_"):
-            continue
+    for path in manifest_paths():
         try:
             manifests.append((path, load(path)))
         except (OSError, ValueError, json.JSONDecodeError) as error:

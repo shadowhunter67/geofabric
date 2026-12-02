@@ -1,0 +1,859 @@
+{
+  "schema": 1,
+  "windows": [
+    {
+      "id": "overture_buildings-da_nang-single-1",
+      "expected": {
+        "count": 1055,
+        "ids_sha256": "29f2799dcc27fa772cd3c8780360cf7653cc76c2f6de7a07a3fa604439ee7737",
+        "shards": [
+          "q211000013"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 1055,
+        "ids": 1055,
+        "distinct": 1055,
+        "ids_sha256": "29f2799dcc27fa772cd3c8780360cf7653cc76c2f6de7a07a3fa604439ee7737",
+        "selected": [
+          "q211000013"
+        ],
+        "estimated_bytes": 4901370,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q211000013.parquet.zip"
+        ],
+        "ms": 1580.1000000238419
+      }
+    },
+    {
+      "id": "overture_buildings-da_nang-single-2",
+      "expected": {
+        "count": 4853,
+        "ids_sha256": "1db7c8bd984d46786a9a793f257c6e63dd9864cbe4ca7af4ad89f4e4c80ca4b7",
+        "shards": [
+          "q211000010"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 4853,
+        "ids": 4853,
+        "distinct": 4853,
+        "ids_sha256": "1db7c8bd984d46786a9a793f257c6e63dd9864cbe4ca7af4ad89f4e4c80ca4b7",
+        "selected": [
+          "q211000010"
+        ],
+        "estimated_bytes": 5014561,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q211000010.parquet.zip"
+        ],
+        "ms": 150.60000002384186
+      }
+    },
+    {
+      "id": "overture_buildings-da_nang-multi-1",
+      "expected": {
+        "count": 14680,
+        "ids_sha256": "7f7e71a37a861c8862d4d2e54feafdf4301c5aaacb5a9f8c3cb6a05838f86ae7",
+        "shards": [
+          "q211000010",
+          "q211000011"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 14680,
+        "ids": 14680,
+        "distinct": 14680,
+        "ids_sha256": "7f7e71a37a861c8862d4d2e54feafdf4301c5aaacb5a9f8c3cb6a05838f86ae7",
+        "selected": [
+          "q211000010",
+          "q211000011"
+        ],
+        "estimated_bytes": 12708877,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q211000010.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q211000011.parquet.zip"
+        ],
+        "ms": 311.6999999284744
+      }
+    },
+    {
+      "id": "overture_buildings-da_nang-multi-2",
+      "expected": {
+        "count": 7928,
+        "ids_sha256": "e873afbf00f1fc19e5361f315820d8d24a908b58fe2121ba96925d473b7cc0ed",
+        "shards": [
+          "q0332",
+          "q21100000"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 7928,
+        "ids": 7928,
+        "distinct": 7928,
+        "ids_sha256": "e873afbf00f1fc19e5361f315820d8d24a908b58fe2121ba96925d473b7cc0ed",
+        "selected": [
+          "q0332",
+          "q21100000"
+        ],
+        "estimated_bytes": 15290139,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q0332.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q21100000.parquet.zip"
+        ],
+        "ms": 155
+      }
+    },
+    {
+      "id": "overture_buildings-da_nang-straddle-1",
+      "expected": {
+        "count": 7,
+        "ids_sha256": "a5e12393149849bd7fda065a05347be4cca9a4cca034159837c6259e7dc25a21",
+        "shards": [
+          "q211000011",
+          "q211000013"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 7,
+        "ids": 7,
+        "distinct": 7,
+        "ids_sha256": "a5e12393149849bd7fda065a05347be4cca9a4cca034159837c6259e7dc25a21",
+        "selected": [
+          "q211000011",
+          "q211000013"
+        ],
+        "estimated_bytes": 12595686,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q211000011.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q211000013.parquet.zip"
+        ],
+        "ms": 81.10000002384186
+      }
+    },
+    {
+      "id": "overture_buildings-da_nang-straddle-2",
+      "expected": {
+        "count": 2,
+        "ids_sha256": "7d75b01360b5b395ecc39610758b9133af47d5541a265c1161cdd2bcdc848216",
+        "shards": [
+          "q0332",
+          "q211000010"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 2,
+        "ids": 2,
+        "distinct": 2,
+        "ids_sha256": "7d75b01360b5b395ecc39610758b9133af47d5541a265c1161cdd2bcdc848216",
+        "selected": [
+          "q0332",
+          "q211000010"
+        ],
+        "estimated_bytes": 15933552,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q0332.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q211000010.parquet.zip"
+        ],
+        "ms": 146.5
+      }
+    },
+    {
+      "id": "overture_buildings-buon_ma_thuot-single-1",
+      "expected": {
+        "count": 995,
+        "ids_sha256": "6bb721073ac808f445aba2aa1fa95164d6e9736c213b6457bb8059a0d4bbb07e",
+        "shards": [
+          "q032"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 995,
+        "ids": 995,
+        "distinct": 995,
+        "ids_sha256": "6bb721073ac808f445aba2aa1fa95164d6e9736c213b6457bb8059a0d4bbb07e",
+        "selected": [
+          "q032"
+        ],
+        "estimated_bytes": 4605867,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q032.parquet.zip"
+        ],
+        "ms": 67.5
+      }
+    },
+    {
+      "id": "overture_buildings-buon_ma_thuot-single-2",
+      "expected": {
+        "count": 8327,
+        "ids_sha256": "639c121de875455f93ebcfbfe76b661b3f78e83687783216e2e1776667de8076",
+        "shards": [
+          "q03300202"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 8327,
+        "ids": 8327,
+        "distinct": 8327,
+        "ids_sha256": "639c121de875455f93ebcfbfe76b661b3f78e83687783216e2e1776667de8076",
+        "selected": [
+          "q03300202"
+        ],
+        "estimated_bytes": 11881402,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300202.parquet.zip"
+        ],
+        "ms": 169.39999997615814
+      }
+    },
+    {
+      "id": "overture_buildings-buon_ma_thuot-multi-1",
+      "expected": {
+        "count": 15872,
+        "ids_sha256": "021aa35bdc259385a5776c7292d5e1693cdcccf433901412e4be17de5169ac3f",
+        "shards": [
+          "q03300200",
+          "q03300201",
+          "q03300202",
+          "q03300203"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 15872,
+        "ids": 15872,
+        "distinct": 15872,
+        "ids_sha256": "021aa35bdc259385a5776c7292d5e1693cdcccf433901412e4be17de5169ac3f",
+        "selected": [
+          "q03300200",
+          "q03300201",
+          "q03300202",
+          "q03300203"
+        ],
+        "estimated_bytes": 15856023,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300200.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300201.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300202.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300203.parquet.zip"
+        ],
+        "ms": 341
+      }
+    },
+    {
+      "id": "overture_buildings-buon_ma_thuot-multi-2",
+      "expected": {
+        "count": 11826,
+        "ids_sha256": "56d694e8fb872cdc4458f17d9012ae72e48dbfc8000bf15ffc6b8dce032ff9dd",
+        "shards": [
+          "q03300200",
+          "q03300201",
+          "q03300202",
+          "q03300203"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 11826,
+        "ids": 11826,
+        "distinct": 11826,
+        "ids_sha256": "56d694e8fb872cdc4458f17d9012ae72e48dbfc8000bf15ffc6b8dce032ff9dd",
+        "selected": [
+          "q03300200",
+          "q03300201",
+          "q03300202",
+          "q03300203"
+        ],
+        "estimated_bytes": 15856023,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300200.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300201.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300202.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300203.parquet.zip"
+        ],
+        "ms": 189.60000002384186
+      }
+    },
+    {
+      "id": "overture_buildings-buon_ma_thuot-straddle-1",
+      "expected": {
+        "count": 5,
+        "ids_sha256": "2d61ce3887a97d00b5d58ba1584adfae38525232bb9a8be22c74c5323004e152",
+        "shards": [
+          "q032",
+          "q0330022"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 5,
+        "ids": 5,
+        "distinct": 5,
+        "ids_sha256": "2d61ce3887a97d00b5d58ba1584adfae38525232bb9a8be22c74c5323004e152",
+        "selected": [
+          "q032",
+          "q0330022"
+        ],
+        "estimated_bytes": 6726336,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q032.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q0330022.parquet.zip"
+        ],
+        "ms": 66.39999997615814
+      }
+    },
+    {
+      "id": "overture_buildings-buon_ma_thuot-straddle-2",
+      "expected": {
+        "count": 1,
+        "ids_sha256": "30dc28f8231b10ae0ce8a6dd0c80724b945d54b512cb097cbe023487872e3cb4",
+        "shards": [
+          "q03300200",
+          "q03300202"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 1,
+        "ids": 1,
+        "distinct": 1,
+        "ids_sha256": "30dc28f8231b10ae0ce8a6dd0c80724b945d54b512cb097cbe023487872e3cb4",
+        "selected": [
+          "q03300200",
+          "q03300202"
+        ],
+        "estimated_bytes": 13928815,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300200.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q03300202.parquet.zip"
+        ],
+        "ms": 75.79999995231628
+      }
+    },
+    {
+      "id": "overture_buildings-mekong_can_tho-single-1",
+      "expected": {
+        "count": 7623,
+        "ids_sha256": "2542d5563e2a32981bb19f4346199d334141ae0d59b86998cd98bd44debe24fc",
+        "shards": [
+          "q0300"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 7623,
+        "ids": 7623,
+        "distinct": 7623,
+        "ids_sha256": "2542d5563e2a32981bb19f4346199d334141ae0d59b86998cd98bd44debe24fc",
+        "selected": [
+          "q0300"
+        ],
+        "estimated_bytes": 11619185,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q0300.parquet.zip"
+        ],
+        "ms": 159.89999997615814
+      }
+    },
+    {
+      "id": "overture_buildings-mekong_can_tho-single-2",
+      "expected": {
+        "count": 15427,
+        "ids_sha256": "b224366f5f538fb988c5cee3738237e9c023ec2789e2f89ce3b47fbe5655a587",
+        "shards": [
+          "q0302111"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 15427,
+        "ids": 15427,
+        "distinct": 15427,
+        "ids_sha256": "b224366f5f538fb988c5cee3738237e9c023ec2789e2f89ce3b47fbe5655a587",
+        "selected": [
+          "q0302111"
+        ],
+        "estimated_bytes": 14357988,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q0302111.parquet.zip"
+        ],
+        "ms": 191.5
+      }
+    },
+    {
+      "id": "overture_buildings-mekong_can_tho-multi-1",
+      "expected": {
+        "count": 11556,
+        "ids_sha256": "4330bb3fe372c99a64e60589250ce585f6f0b78b663e516b300064f99ec6793a",
+        "shards": [
+          "q0300",
+          "q0302110"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 11556,
+        "ids": 11556,
+        "distinct": 11556,
+        "ids_sha256": "4330bb3fe372c99a64e60589250ce585f6f0b78b663e516b300064f99ec6793a",
+        "selected": [
+          "q0300",
+          "q0302110"
+        ],
+        "estimated_bytes": 22706562,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q0300.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q0302110.parquet.zip"
+        ],
+        "ms": 240
+      }
+    },
+    {
+      "id": "overture_buildings-mekong_can_tho-multi-2",
+      "expected": {
+        "count": 5917,
+        "ids_sha256": "7028701eb979522f6797d7539cc162824bc3e177be7645137fbcbc445e523d92",
+        "shards": [
+          "q0300",
+          "q0302111"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 5917,
+        "ids": 5917,
+        "distinct": 5917,
+        "ids_sha256": "7028701eb979522f6797d7539cc162824bc3e177be7645137fbcbc445e523d92",
+        "selected": [
+          "q0300",
+          "q0302111"
+        ],
+        "estimated_bytes": 25977173,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q0300.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q0302111.parquet.zip"
+        ],
+        "ms": 1251.8999999761581
+      }
+    },
+    {
+      "id": "overture_buildings-mekong_can_tho-straddle-1",
+      "expected": {
+        "count": 3,
+        "ids_sha256": "9a4f7e58a6023f80eb8ef1c61a3e151637bd837127e59752cc8b3dce8b806839",
+        "shards": [
+          "q0300",
+          "q0302111"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 3,
+        "ids": 3,
+        "distinct": 3,
+        "ids_sha256": "9a4f7e58a6023f80eb8ef1c61a3e151637bd837127e59752cc8b3dce8b806839",
+        "selected": [
+          "q0300",
+          "q0302111"
+        ],
+        "estimated_bytes": 25977173,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q0300.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q0302111.parquet.zip"
+        ],
+        "ms": 76.30000007152557
+      }
+    },
+    {
+      "id": "overture_buildings-mekong_can_tho-straddle-2",
+      "expected": {
+        "count": 1,
+        "ids_sha256": "cadc0dabb65622c8c8aa0eb669f30a9761f476d6066275d4b856d5bc0f7e0b90",
+        "shards": [
+          "q0302110",
+          "q0302111"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 1,
+        "ids": 1,
+        "distinct": 1,
+        "ids_sha256": "cadc0dabb65622c8c8aa0eb669f30a9761f476d6066275d4b856d5bc0f7e0b90",
+        "selected": [
+          "q0302110",
+          "q0302111"
+        ],
+        "estimated_bytes": 25445365,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_buildings/q0302110.parquet.zip",
+          "http://127.0.0.1:8890/v2/overture_buildings/q0302111.parquet.zip"
+        ],
+        "ms": 60.5
+      }
+    },
+    {
+      "id": "overture_transport-mekong_can_tho-single-1",
+      "expected": {
+        "count": 17,
+        "ids_sha256": "3ad768f353dc095a9887cac50328e313e438a9ff3887220f22674cb76925f974",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 17,
+        "ids": 17,
+        "distinct": 17,
+        "ids_sha256": "3ad768f353dc095a9887cac50328e313e438a9ff3887220f22674cb76925f974",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 8069833,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_transport/q.parquet.zip"
+        ],
+        "ms": 79.19999992847443
+      }
+    },
+    {
+      "id": "overture_transport-mekong_can_tho-single-2",
+      "expected": {
+        "count": 7,
+        "ids_sha256": "7d5c1d5d0c1bdeb43d1857cfc4d1485ac5a836c9117d7945b108047db4bde3e2",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 7,
+        "ids": 7,
+        "distinct": 7,
+        "ids_sha256": "7d5c1d5d0c1bdeb43d1857cfc4d1485ac5a836c9117d7945b108047db4bde3e2",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 8069833,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_transport/q.parquet.zip"
+        ],
+        "ms": 59.700000047683716
+      }
+    },
+    {
+      "id": "overture_places-da_nang-single-1",
+      "expected": {
+        "count": 4081,
+        "ids_sha256": "bcf3607fcdc4f93ee01f8adbbc8203498e87f28b8e1f639f8479979e4a4a7991",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 4081,
+        "ids": 4081,
+        "distinct": 4081,
+        "ids_sha256": "bcf3607fcdc4f93ee01f8adbbc8203498e87f28b8e1f639f8479979e4a4a7991",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 7321357,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_places/q.parquet.zip"
+        ],
+        "ms": 125.60000002384186
+      }
+    },
+    {
+      "id": "overture_places-da_nang-single-2",
+      "expected": {
+        "count": 3186,
+        "ids_sha256": "27f2165623cad32f47c02d1f8f347743b5df0c84af6aa83ae5c4e9464c7b1440",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 3186,
+        "ids": 3186,
+        "distinct": 3186,
+        "ids_sha256": "27f2165623cad32f47c02d1f8f347743b5df0c84af6aa83ae5c4e9464c7b1440",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 7321357,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_places/q.parquet.zip"
+        ],
+        "ms": 129
+      }
+    },
+    {
+      "id": "overture_places-buon_ma_thuot-single-1",
+      "expected": {
+        "count": 3473,
+        "ids_sha256": "1148f9cb15224cbd0ef7f4dd1fed517680d5a27c728e395bcb2f75fa6ea90a99",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 3473,
+        "ids": 3473,
+        "distinct": 3473,
+        "ids_sha256": "1148f9cb15224cbd0ef7f4dd1fed517680d5a27c728e395bcb2f75fa6ea90a99",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 7321357,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_places/q.parquet.zip"
+        ],
+        "ms": 95.30000007152557
+      }
+    },
+    {
+      "id": "overture_places-buon_ma_thuot-single-2",
+      "expected": {
+        "count": 3361,
+        "ids_sha256": "5167ca912cf42dfbdf9933d59f946566955e6c9768e0d10cc7b61c001c5e5914",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 3361,
+        "ids": 3361,
+        "distinct": 3361,
+        "ids_sha256": "5167ca912cf42dfbdf9933d59f946566955e6c9768e0d10cc7b61c001c5e5914",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 7321357,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_places/q.parquet.zip"
+        ],
+        "ms": 78
+      }
+    },
+    {
+      "id": "overture_places-mekong_can_tho-single-1",
+      "expected": {
+        "count": 2225,
+        "ids_sha256": "64f296ac87618b69b2b0cd7bf71451f08d55dbe2cba036a8d44ac72947a825e2",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 2225,
+        "ids": 2225,
+        "distinct": 2225,
+        "ids_sha256": "64f296ac87618b69b2b0cd7bf71451f08d55dbe2cba036a8d44ac72947a825e2",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 7321357,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_places/q.parquet.zip"
+        ],
+        "ms": 54.799999952316284
+      }
+    },
+    {
+      "id": "overture_places-mekong_can_tho-single-2",
+      "expected": {
+        "count": 3618,
+        "ids_sha256": "3f9de4b55bef8a93d0b8ec4bfb808cfd6995e7234cbffd11a24b8cd9d6b3f6a2",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 3618,
+        "ids": 3618,
+        "distinct": 3618,
+        "ids_sha256": "3f9de4b55bef8a93d0b8ec4bfb808cfd6995e7234cbffd11a24b8cd9d6b3f6a2",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 7321357,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_places/q.parquet.zip"
+        ],
+        "ms": 66.39999997615814
+      }
+    },
+    {
+      "id": "overture_landuse-da_nang-single-1",
+      "expected": {
+        "count": 2,
+        "ids_sha256": "9c20f901ab37bde6f89bcf0cbd9c9837a610a69c4cce2095f7f6c58eaf0bc624",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 2,
+        "ids": 2,
+        "distinct": 2,
+        "ids_sha256": "9c20f901ab37bde6f89bcf0cbd9c9837a610a69c4cce2095f7f6c58eaf0bc624",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 831598,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
+        ],
+        "ms": 26.299999952316284
+      }
+    },
+    {
+      "id": "overture_landuse-buon_ma_thuot-single-1",
+      "expected": {
+        "count": 14,
+        "ids_sha256": "2025c686521cbbc27d5a5e28ed19470d984fbf2c0fec8989391cb96ab3ff4878",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 14,
+        "ids": 14,
+        "distinct": 14,
+        "ids_sha256": "2025c686521cbbc27d5a5e28ed19470d984fbf2c0fec8989391cb96ab3ff4878",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 831598,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
+        ],
+        "ms": 8.299999952316284
+      }
+    },
+    {
+      "id": "overture_landuse-buon_ma_thuot-single-2",
+      "expected": {
+        "count": 9,
+        "ids_sha256": "2bdad4d1f25a9cb36f3d01a7f5e79288978b9bbfb751ec8ee77cad849305c6e8",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 9,
+        "ids": 9,
+        "distinct": 9,
+        "ids_sha256": "2bdad4d1f25a9cb36f3d01a7f5e79288978b9bbfb751ec8ee77cad849305c6e8",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 831598,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
+        ],
+        "ms": 10.399999976158142
+      }
+    },
+    {
+      "id": "overture_landuse-mekong_can_tho-single-1",
+      "expected": {
+        "count": 498,
+        "ids_sha256": "4c4fe74e0eb76876e5a823a6f0e81ac9942e322451f276a70a17e0cb7bf9d4ee",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 498,
+        "ids": 498,
+        "distinct": 498,
+        "ids_sha256": "4c4fe74e0eb76876e5a823a6f0e81ac9942e322451f276a70a17e0cb7bf9d4ee",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 831598,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
+        ],
+        "ms": 10.299999952316284
+      }
+    },
+    {
+      "id": "overture_landuse-mekong_can_tho-single-2",
+      "expected": {
+        "count": 218,
+        "ids_sha256": "15461554019bf4f182ae0490226184c371d717e2bd595c22c5db3315381491c1",
+        "shards": [
+          "q"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "rows": 218,
+        "ids": 218,
+        "distinct": 218,
+        "ids_sha256": "15461554019bf4f182ae0490226184c371d717e2bd595c22c5db3315381491c1",
+        "selected": [
+          "q"
+        ],
+        "estimated_bytes": 831598,
+        "coverage": "complete",
+        "urls": [
+          "http://127.0.0.1:8890/v2/overture_landuse/q.parquet.zip"
+        ],
+        "ms": 10.899999976158142
+      }
+    }
+  ]
+}
