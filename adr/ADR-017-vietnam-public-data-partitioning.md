@@ -86,3 +86,15 @@ Still open for Accepted: the hosting decision and one exercise against the publi
 ## Correction: jsDelivr limits (2026-12-01)
 
 The 50 MB figure in "Hosting constraints" is not the documented limit. The jsDelivr README, section "Restrictions" (https://github.com/jsdelivr/jsdelivr#restrictions, read 2026-12-01): "Packages larger than 150 MB or single files larger than 20 MB (in the case of GitHub) are not supported by default"; a higher limit is requested by opening an issue there. The pilot as built is 493 MB with 7 files over 20 MB (largest 29.1 MB), so it **cannot be published on GitHub + jsDelivr under the default limits** and was not published. The 25 MB leaf budget (decision 1) and `MAX_SHARD_BYTES` in `make_pilot_pack.py` are both above that file limit and have to follow whichever host is chosen. Splitting the data over several repositories to stay under the package limit was not done.
+
+## Pilot published (2026-12-02)
+
+Chosen after the correction above: a three-window pilot (Da Nang, Buon Ma Thuot, Can Tho) that fits GitHub + jsDelivr's default limits.
+
+* **Data:** https://github.com/shadowhunter67/geofabric-pilot-data, commit `275e198bd9fc461c246a86dac93859b445e59994` (tag `v2`), ODbL 1.0, 26 data files, 120.7 MB in the package, largest file 14.4 MB. Served at `https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@<commit>/v2/...`.
+* **App side:** `data/public-pilot/` (`pack.json`, `sources.json`, `catalog.json`, `partitions/*.json`). The partition manifests name the data commit, so they ship with the app rather than in that commit. Reproduce: `subset_pilot.py` -> `build_partitions.py` (target 15 MB, hard cap 19.5 MB; buildings with 5,000-row groups) -> `make_pilot_pack.py --mode published --bundle-manifests`.
+* **Host check:** all 26 files on the pinned URLs: ranged HEAD and GET answer 206 with a matching `Content-Range`, no `Content-Encoding`, CORS allows the Pages origin, Parquet magic at both ends, SHA-256 of the served bytes equals the manifest (`data/quality/pilot_v2/host_verification.json`). A cold edge needed about two minutes for the last files.
+* **End to end over the CDN:** the app served locally with its data read from jsDelivr: 33/33 (31 oracle windows from the three regions, the zoom gate and the empty window). Query time over the real network: median 1.18 s, P90 2.7 s, max 3.7 s (a single machine; the first read of a cold edge is included).
+* **Not done:** the public Pages site still shows the Ho Chi Minh City demo. Switching it to the pilot is a separate decision (`pages.yml`, `GF_DEMO_DIR=data/public-pilot`).
+
+ADR-017 stays Proposed: one host exercised, 120 MB is a pilot, not the country.

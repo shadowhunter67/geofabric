@@ -1,0 +1,54 @@
+{
+  "bbox": [
+    105.646484375,
+    9.907271385192871,
+    108.33865356445312,
+    16.190000534057617
+  ],
+  "data_version": "v2",
+  "dataset": "overture_landuse",
+  "min_zoom": 11,
+  "partition_scheme": "adaptive-quadtree-v1",
+  "partitions": [
+    {
+      "bbox": [
+        108.01586151123047,
+        12.63985538482666,
+        108.33865356445312,
+        16.155649185180664
+      ],
+      "bytes": 24591,
+      "crs": "OGC:CRS84",
+      "density": 2.6434738853056094,
+      "format": "GeoParquet",
+      "id": "L",
+      "kind": "oversize",
+      "license": "ODbL-1.0",
+      "rows": 3,
+      "sha256": "799ec8f28786c86adb4be28decf8ac91a0979f950da85cf05840f2dcfa9a2270",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_landuse/L.parquet.zip"
+    },
+    {
+      "bbox": [
+        105.646484375,
+        9.907271385192871,
+        108.30935668945312,
+        16.190000534057617
+      ],
+      "bytes": 831598,
+      "crs": "OGC:CRS84",
+      "density": 232.7540610988812,
+      "format": "GeoParquet",
+      "id": "q",
+      "kind": "regular",
+      "license": "ODbL-1.0",
+      "rows": 3894,
+      "sha256": "481dea01d609a4e1f9a6f14fa84e45be8e5803c3e341d0b768303a673fd7e22e",
+      "source_release": "2026-09-23.1",
+      "url": "https://gcore.jsdelivr.net/gh/shadowhunter67/geofabric-pilot-data@275e198bd9fc461c246a86dac93859b445e59994/v2/overture_landuse/q.parquet.zip"
+    }
+  ],
+  "rows": 3897,
+  "schema": 3
+}
