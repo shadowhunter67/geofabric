@@ -42,6 +42,12 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => window.__gf.probeRuntime("test"));
 });
 
+// The gateway is shared by the whole suite and remembers failures per (engine, source): the tests below report crashes and a "deterministic"
+// failure on clustered_10mb_spatial. Leave nothing behind, or a later spec that uses that file finds the browser rejected ("failed before").
+test.afterEach(async ({ page }) => {
+  await post(page, "/api/state/reset");
+});
+
 test("runtime probe: runs in the real browser, passes the required checks and is stored by the planner", async ({ page }) => {
   const probe = await page.evaluate(() => window.__gf.state.probe!);
   console.log("PROBE " + JSON.stringify(probe.checks.map((c) => `${c.name}=${c.ok}${c.ok ? "" : " (" + c.detail.slice(0, 80) + ")"}`)));

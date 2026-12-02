@@ -90,7 +90,8 @@ test.describe("representative rendering (real buildings, basemap blocked)", () =
     const server = await post(page, "/api/query", { ...req, engine: "duckdb", browser: false });
     expect(server.status).toBe(200);
     const planned = await post(page, "/api/query", { ...req, engine: "duckdb-wasm", browser: true });
-    test.skip(planned.json.placement !== "browser", "the planner did not offer the browser for this file");
+    // not a skip: an earlier spec that leaves a failure recorded for this file (shared gateway) must fail here, not silently remove the check
+    expect(planned.json.placement, JSON.stringify(planned.json.physical?.decisions?.slice(-3))).toBe("browser");
     const browser = await page.evaluate((r) => (window as unknown as { __gf: GF }).__gf.resolvePlacement(r), planned.json);
     expect(browser.rows_total).toBe(server.json.rows_total);
     expect(browser.result_digest?.sha256).toBe(server.json.result_digest.sha256);
