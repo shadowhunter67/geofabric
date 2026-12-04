@@ -1,4 +1,4 @@
-import { expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
 /** Open the app and wait for the first analysis (it runs automatically when the first dataset is selected). */
@@ -6,11 +6,21 @@ export async function openApp(page: Page, o: { mode?: "explorer" | "developer"; 
   // the basemap tiles come from a public server: tests never depend on it (map.spec.ts serves its own style)
   if (o.tiles !== "network") await page.route(/tiles\.openfreemap\.org/, (r) => r.abort());
   await page.goto(`/?e2e=1&mode=${o.mode ?? "developer"}&lang=${o.lang ?? "en"}&source=${o.source ?? "clustered_10mb_spatial"}`);
-  if (o.wait !== false) {
-    await expect(page.getByTestId("status")).toContainText(/results|kết quả/, { timeout: 60_000 });
-    // opening a dataset = first query + (when its features are too small to see) a focus query on the densest area
-    await page.waitForFunction(() => (window as unknown as { __gf: { state: { settling: boolean; busy: boolean } } }).__gf.state.settling === false, undefined, { timeout: 90_000 });
-  }
+  if (o.wait !== false) await firstResult(page);
+}
+
+/** Wait for the first analysis to finish. */
+export async function firstResult(page: Page) {
+  await expect(page.getByTestId("status")).toContainText(/results|kết quả/, { timeout: 60_000 });
+  // opening a dataset = first query + (when its features are too small to see) a focus query on the densest area
+  await page.waitForFunction(() => (window as unknown as { __gf: { state: { settling: boolean; busy: boolean } } }).__gf.state.settling === false, undefined, { timeout: 90_000 });
+}
+
+/** Open the app on a Vietnam-pack dataset: skip the test BEFORE waiting when the pack is absent (the requested dataset then never yields a result). */
+export async function openPackApp(page: Page, o: Parameters<typeof openApp>[1] = {}) {
+  await openApp(page, { ...o, wait: false });
+  test.skip(!(await packPresent(page)), "the Vietnam data pack is not on this machine (data/local + the Overture buildings subset; run: python data/scripts/geo_data.py bootstrap \"Ho Chi Minh City\" --run)");
+  await firstResult(page);
 }
 
 /** Is the Vietnam data pack on this machine (data/local + the Overture buildings subset)? It is not in CI: specs that need it skip. */
