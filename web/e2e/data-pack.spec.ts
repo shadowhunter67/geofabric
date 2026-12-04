@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
-import { openApp } from "./helpers.ts";
+import { openApp, packPresent } from "./helpers.ts";
 
 // The Vietnam data pack in the product UI: catalog, layers, type-specific inspector, demo workflows. Uses the real pack in
 // data/local (skipped when it is not there); the basemap is blocked, the data layers do not depend on it.
@@ -16,15 +16,6 @@ type GF = {
 };
 const G = "(window as unknown as { __gf: any }).__gf";
 void G;
-
-async function packPresent(page: Page): Promise<boolean> {
-  return page.evaluate(async () => {
-    const r = await fetch("/api/catalog");
-    if (!r.ok) return false;
-    const c = (await r.json()) as { datasets: { id: string; present: boolean }[] };
-    return ["overture_buildings_vn_south", "overture_transport_hcm", "overture_places_hcm", "overture_admin_hcm"].every((id) => c.datasets.some((d) => d.id === id && d.present));
-  });
-}
 
 async function goTo(page: Page, center: [number, number], zoom: number) {
   await page.evaluate(([c, z]) => (window as unknown as { __gf: GF }).__gf.map.jumpTo({ center: c, zoom: z }), [center, zoom] as const);

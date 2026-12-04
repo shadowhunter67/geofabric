@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import * as fs from "node:fs";
-import { openApp, tab } from "./helpers.ts";
+import { openApp, packPresent, tab } from "./helpers.ts";
 
 // Explorer / Developer product UI: language, progressive disclosure, layout at desktop sizes, accessibility.
 
@@ -15,6 +15,7 @@ test.describe("Explorer mode (Vietnamese by default)", () => {
   test.beforeEach(async ({ page }) => { await openApp(page, { mode: "explorer", lang: "vi" }); });
 
   test("loads, lists friendly dataset names, no engine jargon anywhere on screen", async ({ page }) => {
+    test.skip(!(await packPresent(page)), "the Vietnam data pack is not on this machine (Explorer lists only real datasets)");
     await expect(page.locator("header")).toContainText("Khám phá");
     const names = await page.getByTestId("dataset").locator(".name").allInnerTexts();
     for (const n of ["Tòa nhà", "Đường giao thông", "Ranh giới hành chính", "Địa điểm"]) expect(names).toContain(n);
@@ -63,6 +64,7 @@ test.describe("Explorer mode (Vietnamese by default)", () => {
   });
 
   test("dataset details expand on request; raw ids stay out of Explorer", async ({ page }) => {
+    test.skip(!(await packPresent(page)), "the Vietnam data pack is not on this machine (Explorer lists only real datasets)");
     const item = page.locator('[data-testid="dataset"][data-id="overture_transport_hcm"]');
     await expect(item.getByTestId("dataset-detail")).toHaveCount(0);
     await item.getByRole("button", { name: /Chi tiết/ }).click();

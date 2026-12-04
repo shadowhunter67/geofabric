@@ -13,6 +13,16 @@ export async function openApp(page: Page, o: { mode?: "explorer" | "developer"; 
   }
 }
 
+/** Is the Vietnam data pack on this machine (data/local + the Overture buildings subset)? It is not in CI: specs that need it skip. */
+export async function packPresent(page: Page): Promise<boolean> {
+  return page.evaluate(async () => {
+    const r = await fetch("/api/catalog");
+    if (!r.ok) return false;
+    const c = (await r.json()) as { datasets: { id: string; present: boolean }[] };
+    return ["overture_buildings_vn_south", "overture_transport_hcm", "overture_places_hcm", "overture_admin_hcm"].every((id) => c.datasets.some((d) => d.id === id && d.present));
+  });
+}
+
 export const tab = (page: Page, id: "query" | "results" | "execution" | "profile" | "logs") => page.getByTestId(`tab-${id}`);
 
 /** Run a query template through the gateway from inside the page (same origin as the UI). */
