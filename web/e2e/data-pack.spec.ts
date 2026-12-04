@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
-import { openApp } from "./helpers.ts";
+import { openApp, openPackApp } from "./helpers.ts";
 
 // The Vietnam data pack in the product UI: catalog, layers, type-specific inspector, demo workflows. Uses the real pack in
 // data/local (skipped when it is not there); the basemap is blocked, the data layers do not depend on it.
@@ -16,15 +16,6 @@ type GF = {
 };
 const G = "(window as unknown as { __gf: any }).__gf";
 void G;
-
-async function packPresent(page: Page): Promise<boolean> {
-  return page.evaluate(async () => {
-    const r = await fetch("/api/catalog");
-    if (!r.ok) return false;
-    const c = (await r.json()) as { datasets: { id: string; present: boolean }[] };
-    return ["overture_buildings_vn_south", "overture_transport_hcm", "overture_places_hcm", "overture_admin_hcm"].every((id) => c.datasets.some((d) => d.id === id && d.present));
-  });
-}
 
 async function goTo(page: Page, center: [number, number], zoom: number) {
   await page.evaluate(([c, z]) => (window as unknown as { __gf: GF }).__gf.map.jumpTo({ center: c, zoom: z }), [center, zoom] as const);
@@ -46,8 +37,7 @@ const toggle = (page: Page, id: string) => page.locator(`[data-testid="dataset"]
 
 test.describe("data pack (Explorer, Vietnamese)", () => {
   test.beforeEach(async ({ page }) => {
-    await openApp(page, { mode: "explorer", lang: "vi", source: "overture_buildings_vn_south" });
-    test.skip(!(await packPresent(page)), "the Vietnam data pack is not in data/local (run: python data/scripts/geo_data.py bootstrap \"Ho Chi Minh City\" --run)");
+    await openPackApp(page, { mode: "explorer", lang: "vi", source: "overture_buildings_vn_south" });
   });
 
   test("catalog groups with friendly names; no file names or raw ids in Explorer", async ({ page }) => {
@@ -178,8 +168,7 @@ test.describe("data pack (Explorer, Vietnamese)", () => {
 
 test.describe("demo workflows (Explorer, Vietnamese; every query goes through the gateway planner)", () => {
   test.beforeEach(async ({ page }) => {
-    await openApp(page, { mode: "explorer", lang: "vi", source: "overture_buildings_vn_south" });
-    test.skip(!(await packPresent(page)), "the Vietnam data pack is not in data/local");
+    await openPackApp(page, { mode: "explorer", lang: "vi", source: "overture_buildings_vn_south" });
   });
   const run = async (page: Page, id: string) => {
     await page.getByTestId("tab-query").click();
@@ -233,8 +222,7 @@ test.describe("demo workflows (Explorer, Vietnamese; every query goes through th
 });
 
 test("English shows the same demos and groups", async ({ page }) => {
-  await openApp(page, { mode: "explorer", lang: "en", source: "overture_buildings_vn_south" });
-  test.skip(!(await packPresent(page)), "the Vietnam data pack is not in data/local");
+  await openPackApp(page, { mode: "explorer", lang: "en", source: "overture_buildings_vn_south" });
   const names = await page.getByTestId("dataset").locator(".name").allInnerTexts();
   for (const n of ["Buildings", "Roads", "Administrative boundaries", "Places", "Land use", "Terrain elevation"]) expect(names).toContain(n);
   await page.getByTestId("tab-query").click();
@@ -242,8 +230,7 @@ test("English shows the same demos and groups", async ({ page }) => {
 });
 
 test("Developer mode adds the benchmark datasets (Explorer never lists them)", async ({ page }) => {
-  await openApp(page, { mode: "developer", lang: "en", source: "overture_buildings_vn_south" });
-  test.skip(!(await packPresent(page)), "the Vietnam data pack is not in data/local");
+  await openPackApp(page, { mode: "developer", lang: "en", source: "overture_buildings_vn_south" });
   await expect(page.locator('[data-testid="dataset"][data-id="clustered_10mb_spatial"]')).toBeVisible();
   await expect(page.locator("aside.left .catalog-group", { hasText: "Benchmark" })).toBeVisible();
   const roads = page.locator('[data-testid="dataset"][data-id="overture_transport_hcm"]');

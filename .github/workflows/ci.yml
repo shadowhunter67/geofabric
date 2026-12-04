@@ -119,6 +119,66 @@ jobs:
           cargo run -q -p geo-engine-duckdb --example probe --no-default-features || true
           for i in 1 2 3; do cargo test -q -p geo-runtime --test semi_join --no-default-features -- --nocapture --test-threads=1 2>&1 | tail -25 || true; done
 
+  gateway-e2e:
+    # The full-stack profile in a real browser: the gateway (DuckDB server engine) serving the built UI, driven by Playwright (web/e2e).
+    # Data: only the synthetic 10mb files. The Vietnam pack (data/local) and the 1.45 GB Overture subset are not on the runner, so the specs that
+    # need them skip with a reason; PostGIS is not configured (blanked by e2e/gateway-env.ts).
+    name: Gateway browser tests (Playwright, full-stack profile)
+    needs: guard
+    # Windows: the verified prebuilt libduckdb is the Windows archive (same reason as the rust job); the runner ships Google Chrome
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Synthetic test data (10mb only) and the DuckDB spatial extension
+        run: |
+          python -m pip install pyarrow "duckdb==1.5.6" numpy
+          python benchmarks/gen_synthetic.py --size 10mb --out benchmarks/data
+          python -c "import duckdb; duckdb.connect().execute('INSTALL spatial')"
+      - name: Fetch and verify the prebuilt libduckdb (sha256-pinned)
+        shell: bash
+        run: |
+          python tools/duckdb_prebuilt.py
+          lib="$(python tools/duckdb_prebuilt.py --env | sed -E 's/^export DUCKDB_LIB_DIR="([^"]+)".*/\1/')"
+          echo "DUCKDB_LIB_DIR=$lib" >> "$GITHUB_ENV"
+          echo "$lib" >> "$GITHUB_PATH"
+      - name: Build the gateway (the binary the suite runs; global-setup checks it is built from this commit)
+        run: cargo build -p geo-gateway --no-default-features
+      - name: Build the UI (full-stack profile)
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - name: Browser tests
+        working-directory: web
+        shell: bash
+        env:
+          GATEWAY_BIN: target\debug\geo-gateway.exe
+          GF_E2E_DATA: benchmarks/data
+          PW_CHANNEL: chrome
+        run: npx playwright test
+      - name: Upload the Playwright results when the tests failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gateway-e2e-results
+          path: web/test-results/
+          retention-days: 7
+
   duckdb-repro:
     # CI flake investigation: DuckDB start-up alone (no GeoFabric code beyond the crate build), many connections, with and without threads and a
     # pre-installed extension. If this never fails while the test suite does, the problem is not DuckDB start-up.
